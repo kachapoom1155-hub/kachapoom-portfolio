@@ -1,9 +1,14 @@
-# wrangler files
+# wrangler & secret files (never serve publicly)
 .wrangler
+.env
+.env.*
+.dev.vars
 .dev.vars*
-!.dev.vars.example
-.env*
-!.env.example
+*.txt
+worker.js
+wrangler.jsonc
+.gitignore
+.assetsignore
 /_worker.js
 /_routes.json
 /functions
@@ -11,6 +16,3 @@ node_modules
 .git
 .DS_Store
 .npmrc
-.gitignore
-.assetsignore
-wrangler.jsonc

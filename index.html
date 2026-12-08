@@ -636,13 +636,13 @@
                 </ul>
                 <div class="project-links">
                   <a
-                    href="https://www.tiktok.com/search?q=EnglishWithPoom"
+                    href="https://www.tiktok.com/@englishwithpoom"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="project-action-btn"
                     data-channel-link="englishWithPoom"
                   >
-                    TikTok &nearr;
+                    @englishwithpoom &nearr;
                   </a>
                   <button
                     type="button"
@@ -911,28 +911,28 @@
           <!-- Channel & Direct Contact Cards -->
           <div class="channels-grid">
             <a
-              href="https://www.tiktok.com/search?q=EnglishWithPoom"
+              href="https://www.tiktok.com/@englishwithpoom"
               target="_blank"
               rel="noopener noreferrer"
               class="channel-card"
               data-channel-link="englishWithPoom"
             >
               <div>
-                <p class="channel-name">EnglishWithPoom</p>
+                <p class="channel-name">EnglishWithPoom (@englishwithpoom)</p>
                 <p class="channel-meta" data-i18n="contact.ch1Meta">~14,500 Followers &bull; TikTok &amp; Lemon8</p>
               </div>
               <span class="channel-arrow" aria-hidden="true">&nearr;</span>
             </a>
 
             <a
-              href="https://www.tiktok.com/search?q=%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%B0"
+              href="https://www.tiktok.com/@kaowmaowanimez"
               target="_blank"
               rel="noopener noreferrer"
               class="channel-card"
               data-channel-link="animeTrivia"
             >
               <div>
-                <p class="channel-name">รู้หรือไม่อนิเมะ</p>
+                <p class="channel-name">รู้หรือไม่อนิเมะ (@kaowmaowanimez)</p>
                 <p class="channel-meta" data-i18n="contact.ch2Meta">~33,000 Followers &bull; Anime Trivia</p>
               </div>
               <span class="channel-arrow" aria-hidden="true">&nearr;</span>
@@ -1094,6 +1094,126 @@
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================================
+       Interactive "Digital Twin" AI Career Chat Widget
+       ========================================================================= -->
+  <div class="chat-widget" id="chat-widget">
+    <!-- Chat Dialog Panel -->
+    <section
+      class="chat-panel glass-card"
+      id="chat-panel"
+      role="dialog"
+      aria-modal="false"
+      aria-label="Kachapoom Digital Twin AI Chat"
+      hidden
+    >
+      <header class="chat-header">
+        <div class="chat-header-profile">
+          <div class="chat-avatar-wrap">
+            <img
+              class="chat-avatar"
+              src="./assets/images/profile-hero.jpg"
+              alt="Kachapoom"
+              width="38"
+              height="38"
+              loading="lazy"
+            />
+            <span class="chat-online-dot" aria-hidden="true"></span>
+          </div>
+          <div class="chat-header-info">
+            <h2 class="chat-title" data-i18n="chat.title">Kachapoom &bull; Digital Twin</h2>
+            <p class="chat-subtitle" data-i18n="chat.subtitle">AI Career &amp; Portfolio Assistant</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chat-reset-btn"
+            aria-label="Reset conversation"
+            title="New conversation"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="chat-icon-btn"
+            id="chat-close-btn"
+            aria-label="Close chat"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+      <!-- Bilingual Clickable Starter Prompt Chips -->
+      <div class="chat-starters" id="chat-starters">
+        <button type="button" class="chat-starter-chip" data-chat-starter="1" data-i18n="chat.starter1">
+          Tell me about your major switch
+        </button>
+        <button type="button" class="chat-starter-chip" data-chat-starter="2" data-i18n="chat.starter2">
+          What channels do you run?
+        </button>
+        <button type="button" class="chat-starter-chip" data-chat-starter="3" data-i18n="chat.starter3">
+          What freelance services do you offer?
+        </button>
+      </div>
+
+      <form class="chat-form" id="chat-form" novalidate>
+        <input
+          type="text"
+          class="chat-input"
+          id="chat-input"
+          maxlength="1000"
+          autocomplete="off"
+          placeholder="Ask me about Kachapoom..."
+          aria-label="Type your message"
+        />
+        <button
+          type="submit"
+          class="chat-send-btn"
+          id="chat-send-btn"
+          aria-label="Send message"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Floating Action Button (Bottom-Right Corner) -->
+    <button
+      type="button"
+      class="chat-fab"
+      id="chat-fab"
+      aria-expanded="false"
+      aria-controls="chat-panel"
+    >
+      <span class="chat-fab-avatar-wrap" aria-hidden="true">
+        <img
+          class="chat-fab-avatar"
+          src="./assets/images/profile-hero.jpg"
+          alt=""
+          width="28"
+          height="28"
+          loading="lazy"
+        />
+        <span class="chat-online-dot chat-online-dot--sm"></span>
+      </span>
+      <span class="chat-fab-label" data-i18n="chat.fabLabel">Ask My Digital Twin</span>
+    </button>
+  </div>
 
   <!-- =========================================================================
        Click-to-Enlarge Lightbox Modal

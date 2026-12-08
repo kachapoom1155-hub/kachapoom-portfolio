@@ -19,8 +19,8 @@
    * Update with your direct TikTok / Lemon8 profile URLs anytime.
    */
   var CHANNEL_LINKS = {
-    englishWithPoom: "https://www.tiktok.com/search?q=EnglishWithPoom",
-    animeTrivia: "https://www.tiktok.com/search?q=%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%B0",
+    englishWithPoom: "https://www.tiktok.com/@englishwithpoom",
+    animeTrivia: "https://www.tiktok.com/@kaowmaowanimez",
   };
 
   /**
@@ -389,6 +389,19 @@
 
       "footer.copy": "Kachapoom. Crafted for clarity, speed, and lasting impact.",
       "footer.top": "Back to top ↑",
+
+      "chat.fabLabel": "Ask My Digital Twin",
+      "chat.title": "Kachapoom • Digital Twin",
+      "chat.subtitle": "AI Career & Portfolio Assistant",
+      "chat.welcome":
+        "Hi! I'm Kachapoom's Digital Twin. Ask me about my Liberal Arts (English) journey, content channels, workshops & awards, or freelance services!",
+      "chat.placeholder": "Ask me anything about Kachapoom...",
+      "chat.starter1": "Tell me about your major switch",
+      "chat.starter2": "What channels do you run?",
+      "chat.starter3": "What freelance services do you offer?",
+      "chat.error":
+        "Sorry, I couldn't reach the AI right now. Please try again or email Kachapoom1155@gmail.com.",
+      "chat.retry": "Retry",
     },
 
     th: {
@@ -559,6 +572,19 @@
 
       "footer.copy": "คชาภูมิ (Kachapoom) • ออกแบบเพื่อความชัดเจน รวดเร็ว และคุณค่าที่ยั่งยืน",
       "footer.top": "กลับขึ้นด้านบน ↑",
+
+      "chat.fabLabel": "คุยกับ Digital Twin ของผม",
+      "chat.title": "คชาภูมิ • Digital Twin",
+      "chat.subtitle": "ผู้ช่วย AI แนะนำตัวและผลงาน",
+      "chat.welcome":
+        "สวัสดีครับ! ผมคือ Digital Twin ของคชาภูมิ ถามเรื่องเส้นทางการเรียน ช่องคอนเทนต์ รางวัล หรือบริการฟรีแลนซ์ได้เลยครับ",
+      "chat.placeholder": "พิมพ์คำถามเกี่ยวกับคชาภูมิได้เลย...",
+      "chat.starter1": "เล่าเรื่องการย้ายคณะ 2 ครั้งหน่อย",
+      "chat.starter2": "ทำช่องอะไรบ้างและมีผู้ติดตามเท่าไหร่?",
+      "chat.starter3": "รับงานฟรีแลนซ์ด้านไหนบ้าง?",
+      "chat.error":
+        "ขออภัยครับ ระบบเชื่อมต่อ AI ไม่สำเร็จในขณะนี้ กรุณาลองอีกครั้ง หรือติดต่อที่ Kachapoom1155@gmail.com ได้เลยครับ",
+      "chat.retry": "ลองอีกครั้ง",
     },
   };
 
@@ -2459,6 +2485,7 @@
 
       Gallery.refreshLanguage();
       ServiceInquiry.refreshLanguage();
+      DigitalTwinChat.refreshLanguage();
 
       if (persist) {
         try {
@@ -2563,6 +2590,287 @@
   }
 
   /* =========================================================================
+     10b. Interactive "Digital Twin" AI Career Chat Widget
+     ========================================================================= */
+  var DigitalTwinChat = (function () {
+    var API_ENDPOINT = "/api/chat";
+    var MAX_HISTORY = 8;
+
+    var panelEl = null;
+    var fabEl = null;
+    var closeBtnEl = null;
+    var resetBtnEl = null;
+    var messagesEl = null;
+    var startersEl = null;
+    var formEl = null;
+    var inputEl = null;
+    var sendBtnEl = null;
+
+    var history = [];
+    var isSending = false;
+    var isOpen = false;
+    var welcomeBubbleEl = null;
+
+    function scrollToBottom() {
+      if (messagesEl) {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+    }
+
+    /**
+     * Safely formats multiline text into DOM text nodes + <br> elements,
+     * turning Kachapoom1155@gmail.com into a clickable mailto link.
+     */
+    function appendFormattedText(container, text) {
+      var lines = String(text || "").split(/\r?\n/);
+      lines.forEach(function (line, lineIdx) {
+        if (lineIdx > 0) {
+          container.appendChild(document.createElement("br"));
+        }
+        var parts = line.split(/(Kachapoom1155@gmail\.com)/gi);
+        parts.forEach(function (part) {
+          if (/^Kachapoom1155@gmail\.com$/i.test(part)) {
+            var a = document.createElement("a");
+            a.href = "mailto:Kachapoom1155@gmail.com";
+            a.textContent = part;
+            container.appendChild(a);
+          } else if (part) {
+            container.appendChild(document.createTextNode(part));
+          }
+        });
+      });
+    }
+
+    function appendMessage(role, text) {
+      if (!messagesEl) return null;
+      var wrapper = document.createElement("div");
+      wrapper.className = "chat-msg chat-msg--" + role;
+
+      var bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      appendFormattedText(bubble, text);
+
+      wrapper.appendChild(bubble);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+      return bubble;
+    }
+
+    function appendWelcome() {
+      if (!messagesEl) return;
+      messagesEl.innerHTML = "";
+      welcomeBubbleEl = appendMessage("assistant", t("chat.welcome"));
+    }
+
+    function showTypingIndicator() {
+      if (!messagesEl) return null;
+      var wrapper = document.createElement("div");
+      wrapper.className = "chat-msg chat-msg--assistant";
+      wrapper.setAttribute("data-chat-typing", "true");
+
+      var bubble = document.createElement("div");
+      bubble.className = "chat-bubble chat-typing";
+      bubble.setAttribute("aria-label", "Typing...");
+      for (var i = 0; i < 3; i++) {
+        var dot = document.createElement("span");
+        dot.className = "chat-typing-dot";
+        bubble.appendChild(dot);
+      }
+
+      wrapper.appendChild(bubble);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+      return wrapper;
+    }
+
+    function appendErrorWithRetry(failedPrompt) {
+      if (!messagesEl) return;
+      var wrapper = document.createElement("div");
+      wrapper.className = "chat-msg chat-msg--assistant chat-msg--error";
+
+      var bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      appendFormattedText(bubble, t("chat.error"));
+
+      var retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "chat-retry-btn";
+      retryBtn.textContent = t("chat.retry");
+      retryBtn.addEventListener("click", function () {
+        wrapper.remove();
+        sendPrompt(failedPrompt, true);
+      });
+
+      wrapper.appendChild(bubble);
+      wrapper.appendChild(retryBtn);
+      messagesEl.appendChild(wrapper);
+      scrollToBottom();
+    }
+
+    function setSendingState(sending) {
+      isSending = sending;
+      if (sendBtnEl) sendBtnEl.disabled = sending;
+      if (inputEl) inputEl.disabled = sending;
+    }
+
+    function sendPrompt(rawText, isRetry) {
+      var text = String(rawText || "").trim().slice(0, 1000);
+      if (!text || isSending) return;
+
+      if (startersEl) startersEl.hidden = true;
+      if (!isRetry) {
+        appendMessage("user", text);
+      }
+      if (inputEl) inputEl.value = "";
+
+      setSendingState(true);
+      var typingNode = showTypingIndicator();
+      var historyPayload = history.slice(-MAX_HISTORY);
+
+      fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          history: historyPayload,
+          lang: currentLang,
+        }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (typingNode) typingNode.remove();
+          if (!result.ok || !result.data || !result.data.reply) {
+            appendErrorWithRetry(text);
+            return;
+          }
+          var replyText = String(result.data.reply).trim();
+          appendMessage("assistant", replyText);
+          history.push({ role: "user", content: text });
+          history.push({ role: "assistant", content: replyText });
+          if (history.length > MAX_HISTORY) {
+            history = history.slice(-MAX_HISTORY);
+          }
+        })
+        .catch(function () {
+          if (typingNode) typingNode.remove();
+          appendErrorWithRetry(text);
+        })
+        .finally(function () {
+          setSendingState(false);
+          if (isOpen && inputEl) {
+            inputEl.focus();
+          }
+        });
+    }
+
+    function setOpen(nextOpen) {
+      if (!panelEl || !fabEl) return;
+      isOpen = nextOpen;
+      fabEl.setAttribute("aria-expanded", String(nextOpen));
+
+      if (nextOpen) {
+        panelEl.hidden = false;
+        window.requestAnimationFrame(function () {
+          panelEl.classList.add("is-open");
+        });
+        scrollToBottom();
+        if (inputEl) {
+          window.setTimeout(function () {
+            inputEl.focus();
+          }, 80);
+        }
+      } else {
+        panelEl.classList.remove("is-open");
+        window.setTimeout(function () {
+          if (!isOpen) panelEl.hidden = true;
+        }, 200);
+      }
+    }
+
+    function resetConversation() {
+      if (isSending) return;
+      history = [];
+      appendWelcome();
+      if (startersEl) startersEl.hidden = false;
+      if (inputEl) inputEl.focus();
+    }
+
+    function refreshLanguage() {
+      if (inputEl) {
+        inputEl.setAttribute("placeholder", t("chat.placeholder"));
+      }
+      if (welcomeBubbleEl && history.length === 0) {
+        welcomeBubbleEl.textContent = "";
+        appendFormattedText(welcomeBubbleEl, t("chat.welcome"));
+      }
+    }
+
+    function init() {
+      panelEl = document.getElementById("chat-panel");
+      fabEl = document.getElementById("chat-fab");
+      closeBtnEl = document.getElementById("chat-close-btn");
+      resetBtnEl = document.getElementById("chat-reset-btn");
+      messagesEl = document.getElementById("chat-messages");
+      startersEl = document.getElementById("chat-starters");
+      formEl = document.getElementById("chat-form");
+      inputEl = document.getElementById("chat-input");
+      sendBtnEl = document.getElementById("chat-send-btn");
+
+      if (!panelEl || !fabEl) return;
+
+      appendWelcome();
+      refreshLanguage();
+
+      fabEl.addEventListener("click", function () {
+        setOpen(!isOpen);
+      });
+
+      if (closeBtnEl) {
+        closeBtnEl.addEventListener("click", function () {
+          setOpen(false);
+          fabEl.focus();
+        });
+      }
+
+      if (resetBtnEl) {
+        resetBtnEl.addEventListener("click", resetConversation);
+      }
+
+      if (startersEl) {
+        startersEl.querySelectorAll("[data-chat-starter]").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            var promptText = chip.textContent ? chip.textContent.trim() : "";
+            if (promptText) sendPrompt(promptText, false);
+          });
+        });
+      }
+
+      if (formEl) {
+        formEl.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (inputEl) sendPrompt(inputEl.value, false);
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && isOpen) {
+          setOpen(false);
+          fabEl.focus();
+        }
+      });
+    }
+
+    return {
+      init: init,
+      refreshLanguage: refreshLanguage,
+    };
+  })();
+
+  /* =========================================================================
      11. Bootstrap
      ========================================================================= */
   function initApp() {
@@ -2570,6 +2878,7 @@
     Navigation.init();
     Gallery.init();
     ServiceInquiry.init();
+    DigitalTwinChat.init();
     I18n.init();
     CopyEmail.init();
     initPrintAndChannels();
