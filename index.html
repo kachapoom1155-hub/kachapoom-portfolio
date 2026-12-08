@@ -1,89 +1,107 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Personal portfolio website — editorial layout base structure."
+    content="Kachapoom — Content Creator bridging languages, education, and technology."
   />
-  <title>Portfolio — Editorial Base</title>
+  <title>Kachapoom — Content Creator | Languages • Education • Tech</title>
 
-  <!-- Editorial typography: Newsreader (serif headings), Inter (UI/body), JetBrains Mono (indices/meta) -->
+  <!-- Tech Display, Sans, Mono & Native Thai Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!--
-    Prevent dark/light flash before first paint.
-    Reads saved preference from localStorage or falls back to OS preference.
-  -->
+  <!-- Early Theme (Dark Default) & Language Preference Hydration -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("portfolio-theme");
-        var prefersDark =
-          window.matchMedia &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved || (prefersDark ? "dark" : "light");
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        var theme = savedTheme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", theme);
+
+        var savedLang = localStorage.getItem("portfolio-lang");
+        var lang = savedLang === "th" ? "th" : "en";
+        document.documentElement.setAttribute("lang", lang);
       } catch (e) {
-        // Fallback silently to default light theme if storage is unavailable
+        document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body id="top">
-  <!-- Accessibility Skip Link -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to main content</a>
 
   <!-- =========================================================================
        Sticky Top Navigation Bar
        ========================================================================= -->
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <!-- Brand / Name Placeholder -->
-      <a href="#top" class="brand" aria-label="Back to top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Your Name</span>
+      <a href="#top" class="brand" aria-label="Kachapoom — Back to top">
+        <span class="brand-mark" aria-hidden="true">KP</span>
+        <span class="brand-name" data-i18n="brand.short">Kachapoom</span>
       </a>
 
-      <!-- Primary Desktop Navigation -->
+      <!-- Desktop Navigation -->
       <nav class="primary-nav" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#experience">Experience &amp; Activities</a></li>
-          <li><a class="nav-link" href="#projects">Projects</a></li>
-          <li><a class="nav-link" href="#gallery">Gallery</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
+          <li><a class="nav-link" href="#experience" data-i18n="nav.experience">Experience &amp; Activities</a></li>
+          <li><a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
-      <!-- Header Utility Controls (Theme Toggle + Mobile Menu Button) -->
+      <!-- Utility Controls: Prominent EN | TH Switcher + Subtle Theme Toggle + Mobile Menu -->
       <div class="header-actions">
+        <div
+          class="lang-toggle"
+          id="lang-toggle"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            type="button"
+            class="lang-option is-active"
+            data-lang-btn="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-option"
+            data-lang-btn="th"
+            aria-pressed="false"
+          >
+            TH
+          </button>
+        </div>
+
         <button
           type="button"
           class="icon-button theme-toggle"
           id="theme-toggle"
-          aria-label="Switch color theme"
-          aria-pressed="false"
+          aria-label="Toggle color theme"
+          aria-pressed="true"
           title="Toggle dark / light mode"
         >
-          <!-- Sun Icon (shown in dark mode to switch to light) -->
           <svg
             class="icon icon-sun"
             viewBox="0 0 24 24"
-            width="18"
-            height="18"
+            width="17"
+            height="17"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.75"
+            stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -98,15 +116,14 @@
             <path d="m6.34 17.66-1.41 1.41"></path>
             <path d="m19.07 4.93-1.41 1.41"></path>
           </svg>
-          <!-- Moon Icon (shown in light mode to switch to dark) -->
           <svg
             class="icon icon-moon"
             viewBox="0 0 24 24"
-            width="18"
-            height="18"
+            width="17"
+            height="17"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.75"
+            stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -126,11 +143,11 @@
           <svg
             class="icon icon-menu"
             viewBox="0 0 24 24"
-            width="20"
-            height="20"
+            width="19"
+            height="19"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.75"
+            stroke-width="1.8"
             stroke-linecap="round"
             aria-hidden="true"
           >
@@ -141,11 +158,11 @@
           <svg
             class="icon icon-close"
             viewBox="0 0 24 24"
-            width="20"
-            height="20"
+            width="19"
+            height="19"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.75"
+            stroke-width="1.8"
             stroke-linecap="round"
             aria-hidden="true"
           >
@@ -160,11 +177,11 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="container">
         <ul class="mobile-nav-list">
-          <li><a class="mobile-nav-link" href="#about">About</a></li>
-          <li><a class="mobile-nav-link" href="#experience">Experience &amp; Activities</a></li>
-          <li><a class="mobile-nav-link" href="#projects">Projects</a></li>
-          <li><a class="mobile-nav-link" href="#gallery">Gallery</a></li>
-          <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
+          <li><a class="mobile-nav-link" href="#about" data-i18n="nav.about">About</a></li>
+          <li><a class="mobile-nav-link" href="#experience" data-i18n="nav.experience">Experience &amp; Activities</a></li>
+          <li><a class="mobile-nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="mobile-nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a class="mobile-nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
     </nav>
@@ -174,258 +191,408 @@
        Main Content
        ========================================================================= -->
   <main id="main-content">
-    <!-- Hero / Editorial Introduction (Placeholder) -->
+    <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero-inner">
-          <p class="eyebrow">Portfolio · Phase 1 Placeholder</p>
-          <h1 id="hero-heading" class="hero-title">
-            Your Name — <em>Headline &amp; positioning statement placeholder.</em>
-          </h1>
-          <p class="hero-lead">
-            A concise two-to-three line editorial introduction will go here, highlighting
-            your discipline, current focus, and what brings your work together.
+          <p class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Personal Hub</span>
           </p>
+
+          <h1 id="hero-heading" class="hero-name gradient-text" data-i18n="hero.name">
+            Kachapoom
+          </h1>
+
+          <div class="hero-headline-row">
+            <p class="hero-role" data-i18n="hero.headline">Content Creator</p>
+            <span class="hero-pillars" data-i18n="hero.pillars">Languages &bull; Education &bull; Tech</span>
+          </div>
+
+          <p class="hero-lead" data-i18n="hero.hook">
+            Bridging languages, education, and technology&mdash;building meaningful stories and
+            digital projects that outlast the moment.
+          </p>
+
           <div class="hero-actions">
-            <a href="#projects" class="button button-primary">Selected Projects</a>
-            <a href="#contact" class="button button-ghost">Get in Touch</a>
+            <a href="#projects" class="button button-primary" data-i18n="hero.ctaPrimary">
+              View My Work
+            </a>
+            <a href="#contact" class="button button-ghost" data-i18n="hero.ctaSecondary">
+              Get in Touch
+            </a>
+          </div>
+
+          <!-- Quick Snapshot Metrics -->
+          <div class="hero-stats" aria-label="Key highlights">
+            <div class="hero-stat">
+              <span class="hero-stat-value">47.5K+</span>
+              <span class="hero-stat-label" data-i18n="hero.statFollowers">Combined Followers</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">EN / TH / ZH</span>
+              <span class="hero-stat-label" data-i18n="hero.statLanguages">Multilingual Focus</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">2&times;</span>
+              <span class="hero-stat-label" data-i18n="hero.statTeaching">Volunteer Teaching</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">125+</span>
+              <span class="hero-stat-label" data-i18n="hero.statArchive">Visual Archive Photos</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         Section 01: About (Placeholder)
+         Section 01: About Me & Core Skills
          ======================================================================= -->
     <section id="about" class="section" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">01</span>
-          <div class="section-title-group">
-            <h2 id="about-heading" class="section-title">About</h2>
-            <p class="section-subtitle">Background, perspective, and core focus areas.</p>
-          </div>
+          <span class="section-kicker" data-i18n="about.kicker">01 // About &amp; Skills</span>
+          <h2 id="about-heading" class="section-title" data-i18n="about.title">
+            About Me &amp; Core Skills
+          </h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">
+            Thinking like a builder, communicating like a storyteller.
+          </p>
         </div>
 
-        <div class="about-grid">
-          <!-- Portrait Placeholder Slot -->
-          <figure class="about-media">
-            <div class="media-placeholder media-placeholder--portrait" role="img" aria-label="Portrait image placeholder">
-              <span class="placeholder-label">Portrait Placeholder</span>
-              <span class="placeholder-hint">4 : 5 · assets/images/</span>
-            </div>
-            <figcaption class="media-caption">Optional portrait caption placeholder.</figcaption>
-          </figure>
+        <!-- Personal Story Card -->
+        <article class="glass-card about-story-card">
+          <p class="about-story-text" data-i18n="about.story">
+            My academic path took two major turns: I started in English Literature, switched to
+            Software Engineering during the COVID-19 remote-work wave, and ultimately returned
+            to English Literature when I realized the environment wasn't where I belonged. That
+            journey taught me both how to think like a builder and how to communicate like a
+            storyteller. To me, life is a journey toward an inevitable end&mdash;so what truly
+            defines us is the knowledge, work, and impact we leave behind for future generations.
+          </p>
 
-          <!-- Editorial Bio Placeholder Copy -->
-          <div class="about-content">
-            <p class="prose-lead">
-              Opening bio paragraph placeholder — ready for your story, background, and
-              what motivates your work.
-            </p>
-            <p class="prose">
-              Second paragraph placeholder — space for your academic or professional
-              journey, areas of curiosity, community involvement, or creative approach.
-            </p>
-
-            <!-- Structured Editorial Metadata Placeholders -->
-            <dl class="meta-grid">
-              <div class="meta-item">
-                <dt class="meta-label">Location</dt>
-                <dd class="meta-value">City, Country (Placeholder)</dd>
-              </div>
-              <div class="meta-item">
-                <dt class="meta-label">Focus</dt>
-                <dd class="meta-value">Primary Discipline / Interest</dd>
-              </div>
-              <div class="meta-item">
-                <dt class="meta-label">Education</dt>
-                <dd class="meta-value">Institution &amp; Field (Placeholder)</dd>
-              </div>
-              <div class="meta-item">
-                <dt class="meta-label">Availability</dt>
-                <dd class="meta-value">Status / Open to Opportunities</dd>
-              </div>
-            </dl>
+          <div class="about-journey-pills" aria-label="Academic journey">
+            <span class="journey-pill" data-i18n="about.path1">English Literature</span>
+            <span class="journey-arrow" aria-hidden="true">&rarr;</span>
+            <span class="journey-pill" data-i18n="about.path2">Software Engineering</span>
+            <span class="journey-arrow" aria-hidden="true">&rarr;</span>
+            <span class="journey-pill" data-i18n="about.path3">English Literature &amp; Tech Creator</span>
           </div>
+        </article>
+
+        <!-- 3 Core Skill Cards -->
+        <div class="skills-grid">
+          <!-- Skill Card 1 -->
+          <article class="glass-card skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6"></path>
+                <path d="m4 14 6-6 2-3"></path>
+                <path d="M2 5h12"></path>
+                <path d="M7 2h1"></path>
+                <path d="m22 22-5-10-5 10"></path>
+                <path d="M14 18h6"></path>
+              </svg>
+            </div>
+            <h3 class="skill-title" data-i18n="skills.card1.title">
+              Languages &amp; Communication
+            </h3>
+            <ul class="skill-tags">
+              <li class="tag tag--accent" data-i18n="skills.card1.item1">English</li>
+              <li class="tag tag--accent" data-i18n="skills.card1.item2">Thai</li>
+              <li class="tag" data-i18n="skills.card1.item3">Mandarin (Studying)</li>
+              <li class="tag" data-i18n="skills.card1.item4">Translation &amp; Interpretation</li>
+              <li class="tag" data-i18n="skills.card1.item5">Public Speaking</li>
+            </ul>
+          </article>
+
+          <!-- Skill Card 2 -->
+          <article class="glass-card skill-card">
+            <div class="skill-icon skill-icon--indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </div>
+            <h3 class="skill-title" data-i18n="skills.card2.title">
+              Education &amp; Content Creation
+            </h3>
+            <ul class="skill-tags">
+              <li class="tag tag--indigo" data-i18n="skills.card2.item1">Teaching &amp; Coaching</li>
+              <li class="tag tag--indigo" data-i18n="skills.card2.item2">Educational Short-Form Video</li>
+              <li class="tag" data-i18n="skills.card2.item3">Scriptwriting</li>
+            </ul>
+          </article>
+
+          <!-- Skill Card 3 -->
+          <article class="glass-card skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-title" data-i18n="skills.card3.title">
+              Technical &amp; Creative
+            </h3>
+            <ul class="skill-tags">
+              <li class="tag tag--accent" data-i18n="skills.card3.item1">Web Development</li>
+              <li class="tag" data-i18n="skills.card3.item2">Hardware &amp; Electronics</li>
+              <li class="tag" data-i18n="skills.card3.item3">Music &amp; Audio Production</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         Section 02: Experience & Activities (Placeholder)
+         Section 02: Experience, Channels & Activities
          ======================================================================= -->
     <section id="experience" class="section" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">02</span>
-          <div class="section-title-group">
-            <h2 id="experience-heading" class="section-title">Experience &amp; Activities</h2>
-            <p class="section-subtitle">Roles, workshops, leadership, and community contributions.</p>
-          </div>
+          <span class="section-kicker" data-i18n="experience.kicker">02 // Experience &amp; Channels</span>
+          <h2 id="experience-heading" class="section-title" data-i18n="experience.title">
+            Experience, Channels &amp; Activities
+          </h2>
+          <p class="section-subtitle" data-i18n="experience.subtitle">
+            Building educational communities online and leading cross-cultural initiatives on campus.
+          </p>
         </div>
 
-        <!-- Editorial Ledger List (Placeholder Entries) -->
-        <ol class="ledger-list">
-          <li class="ledger-item">
-            <div class="ledger-period">YYYY — Present</div>
-            <div class="ledger-body">
-              <div class="ledger-heading-row">
-                <h3 class="ledger-role">Role or Program Title Placeholder</h3>
-                <span class="tag">Experience</span>
-              </div>
-              <p class="ledger-org">Organization / Institution Placeholder · Location</p>
-              <p class="ledger-summary">
-                Brief summary placeholder describing your key responsibilities, outcomes,
-                or collaborative impact in this role.
-              </p>
+        <div class="milestones-grid">
+          <!-- Milestone 1 -->
+          <article class="glass-card milestone-card">
+            <div class="milestone-top">
+              <span class="milestone-metric" data-i18n="exp.m1.metric">~14,500 Followers</span>
+              <span class="milestone-kind" data-i18n="exp.m1.kind">Content Channel</span>
             </div>
-          </li>
+            <h3 class="milestone-title">EnglishWithPoom</h3>
+            <p class="milestone-desc" data-i18n="exp.m1.desc">
+              Educational English content channel teaching practical English through engaging short-form videos.
+            </p>
+          </article>
 
-          <li class="ledger-item">
-            <div class="ledger-period">YYYY — YYYY</div>
-            <div class="ledger-body">
-              <div class="ledger-heading-row">
-                <h3 class="ledger-role">Workshop / Leadership Activity Placeholder</h3>
-                <span class="tag">Activity</span>
-              </div>
-              <p class="ledger-org">Initiative / Cohort Name Placeholder · Location</p>
-              <p class="ledger-summary">
-                Brief summary placeholder highlighting workshops facilitated, ambassador
-                programs, fellowships, or student leadership work.
-              </p>
+          <!-- Milestone 2 -->
+          <article class="glass-card milestone-card">
+            <div class="milestone-top">
+              <span class="milestone-metric milestone-metric--indigo" data-i18n="exp.m2.metric">~33,000 Followers</span>
+              <span class="milestone-kind" data-i18n="exp.m2.kind">Edutainment Channel</span>
             </div>
-          </li>
+            <h3 class="milestone-title">รู้หรือไม่อนิเมะ</h3>
+            <p class="milestone-desc" data-i18n="exp.m2.desc">
+              Anime trivia &amp; &ldquo;Did You Know?&rdquo; educational entertainment channel blending curiosity with concise storytelling.
+            </p>
+          </article>
 
-          <li class="ledger-item">
-            <div class="ledger-period">YYYY</div>
-            <div class="ledger-body">
-              <div class="ledger-heading-row">
-                <h3 class="ledger-role">Earlier Role or Recognition Placeholder</h3>
-                <span class="tag">Recognition</span>
-              </div>
-              <p class="ledger-org">Organization / Event Placeholder · Location</p>
-              <p class="ledger-summary">
-                Brief summary placeholder ready to be replaced with your milestone or
-                community contribution details.
-              </p>
+          <!-- Milestone 3 -->
+          <article class="glass-card milestone-card">
+            <div class="milestone-top">
+              <span class="milestone-metric" data-i18n="exp.m3.metric">2&times; Outreach</span>
+              <span class="milestone-kind" data-i18n="exp.m3.kind">Education &amp; Volunteering</span>
             </div>
-          </li>
-        </ol>
+            <h3 class="milestone-title" data-i18n="exp.m3.title">
+              Elementary School Volunteer Teaching (2x)
+            </h3>
+            <p class="milestone-desc" data-i18n="exp.m3.desc">
+              Designed and delivered interactive English lessons and engaging classroom activities for elementary school students on two occasions.
+            </p>
+          </article>
+
+          <!-- Milestone 4 -->
+          <article class="glass-card milestone-card">
+            <div class="milestone-top">
+              <span class="milestone-metric milestone-metric--indigo" data-i18n="exp.m4.metric">Youth Ambassador</span>
+              <span class="milestone-kind" data-i18n="exp.m4.kind">Leadership &amp; Awards</span>
+            </div>
+            <h3 class="milestone-title" data-i18n="exp.m4.title">
+              Young Ambassador Workshop &amp; Student Leadership
+            </h3>
+            <p class="milestone-desc" data-i18n="exp.m4.desc">
+              Active participant in MFU Young Ambassador workshops, bilingual MC &amp; interpreting roles, university activities, and international award programs.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         Section 03: Projects (Placeholder)
+         Section 03: Featured Projects & Awards
          ======================================================================= -->
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">03</span>
-          <div class="section-title-group">
-            <h2 id="projects-heading" class="section-title">Projects</h2>
-            <p class="section-subtitle">Selected works, case studies, and experiments.</p>
-          </div>
+          <span class="section-kicker" data-i18n="projects.kicker">03 // Featured Highlights</span>
+          <h2 id="projects-heading" class="section-title" data-i18n="projects.title">
+            Featured Projects &amp; Awards
+          </h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">
+            Concrete leadership milestones, international awards, and educational media &amp; web builds.
+          </p>
         </div>
 
-        <!-- Responsive 2-Column Editorial Project Grid -->
         <div class="projects-grid">
-          <article class="project-card">
-            <div class="media-placeholder media-placeholder--landscape" role="img" aria-label="Project 01 cover placeholder">
-              <span class="placeholder-label">Project Cover 01</span>
-              <span class="placeholder-hint">16 : 10</span>
-            </div>
+          <!-- Project 01 -->
+          <article class="glass-card project-card">
+            <button
+              type="button"
+              class="project-thumb-btn"
+              data-open-lightbox-src="assets/images/portfolio/young-ambassador-workshop10.jpg"
+              aria-label="Inspect Young Ambassador Workshop photo"
+            >
+              <img
+                class="project-thumb"
+                src="assets/images/portfolio/young-ambassador-workshop10.jpg"
+                alt="MFU Young Ambassador Workshop"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="project-index-badge">01 &bull; 2023</span>
+            </button>
             <div class="project-card-body">
-              <div class="project-meta">
-                <span>01</span>
-                <span>Year Placeholder</span>
-              </div>
-              <h3 class="project-title">Project Title Placeholder</h3>
-              <p class="project-summary">
-                One-to-two sentence overview placeholder summarizing the problem, approach,
-                and outcome of this project.
+              <h3 class="project-title" data-i18n="proj.p1.title">
+                MFU Young Ambassador &amp; Youth Workshops
+              </h3>
+              <p class="project-summary" data-i18n="proj.p1.desc">
+                Certified Mae Fah Luang University Young Ambassador leading youth workshops, international campus tours, and cross-cultural student exchange programs.
               </p>
               <div class="project-footer">
-                <ul class="tag-list" aria-label="Project tags">
-                  <li class="tag">Category</li>
-                  <li class="tag">Tool / Method</li>
+                <ul class="skill-tags">
+                  <li class="tag tag--accent" data-i18n="proj.p1.tag1">Leadership</li>
+                  <li class="tag" data-i18n="proj.p1.tag2">Workshop</li>
                 </ul>
-                <a href="#contact" class="text-link" aria-disabled="true">Details soon &rarr;</a>
+                <button
+                  type="button"
+                  class="project-action-btn"
+                  data-open-lightbox-src="assets/images/portfolio/young-ambassador-workshop10.jpg"
+                  data-i18n="proj.inspect"
+                >
+                  Inspect Photo &nearr;
+                </button>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="media-placeholder media-placeholder--landscape" role="img" aria-label="Project 02 cover placeholder">
-              <span class="placeholder-label">Project Cover 02</span>
-              <span class="placeholder-hint">16 : 10</span>
-            </div>
+          <!-- Project 02 -->
+          <article class="glass-card project-card">
+            <button
+              type="button"
+              class="project-thumb-btn"
+              data-open-lightbox-src="assets/images/portfolio/ams-sdgs-02.jpg"
+              aria-label="Inspect AIMS SDGs Workshop photo"
+            >
+              <img
+                class="project-thumb"
+                src="assets/images/portfolio/ams-sdgs-02.jpg"
+                alt="AIMS Student Virtual Workshop on SDGs"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="project-index-badge">02 &bull; 2022</span>
+            </button>
             <div class="project-card-body">
-              <div class="project-meta">
-                <span>02</span>
-                <span>Year Placeholder</span>
-              </div>
-              <h3 class="project-title">Project Title Placeholder</h3>
-              <p class="project-summary">
-                One-to-two sentence overview placeholder summarizing the problem, approach,
-                and outcome of this project.
+              <h3 class="project-title" data-i18n="proj.p2.title">
+                AIMS SDGs Workshop &mdash; Most Active Participant
+              </h3>
+              <p class="project-summary" data-i18n="proj.p2.desc">
+                Represented MFU at the international AIMS Virtual Workshop (&ldquo;Empowering Young Change-Makers on SDGs&rdquo;), earning the Most Active Participant certificate.
               </p>
               <div class="project-footer">
-                <ul class="tag-list" aria-label="Project tags">
-                  <li class="tag">Category</li>
-                  <li class="tag">Tool / Method</li>
+                <ul class="skill-tags">
+                  <li class="tag tag--indigo" data-i18n="proj.p2.tag1">Award</li>
+                  <li class="tag" data-i18n="proj.p2.tag2">SDGs &amp; Global</li>
                 </ul>
-                <a href="#contact" class="text-link" aria-disabled="true">Details soon &rarr;</a>
+                <button
+                  type="button"
+                  class="project-action-btn"
+                  data-open-lightbox-src="assets/images/portfolio/ams-sdgs-02.jpg"
+                  data-i18n="proj.inspect"
+                >
+                  Inspect Photo &nearr;
+                </button>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="media-placeholder media-placeholder--landscape" role="img" aria-label="Project 03 cover placeholder">
-              <span class="placeholder-label">Project Cover 03</span>
-              <span class="placeholder-hint">16 : 10</span>
-            </div>
+          <!-- Project 03 -->
+          <article class="glass-card project-card">
+            <button
+              type="button"
+              class="project-thumb-btn"
+              data-open-lightbox-src="assets/images/portfolio/mc-for-aa-map.jpg"
+              aria-label="Inspect AA-MAP English MC photo"
+            >
+              <img
+                class="project-thumb"
+                src="assets/images/portfolio/mc-for-aa-map.jpg"
+                alt="English MC at AA-MAP Networking Space"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="project-index-badge">03 &bull; Stage</span>
+            </button>
             <div class="project-card-body">
-              <div class="project-meta">
-                <span>03</span>
-                <span>Year Placeholder</span>
-              </div>
-              <h3 class="project-title">Project Title Placeholder</h3>
-              <p class="project-summary">
-                One-to-two sentence overview placeholder summarizing the problem, approach,
-                and outcome of this project.
+              <h3 class="project-title" data-i18n="proj.p3.title">
+                Bilingual MC, Interpreting &amp; Thailand Biennale
+              </h3>
+              <p class="project-summary" data-i18n="proj.p3.desc">
+                Hosted international stages including AA-MAP Networking Space, interpreted at Doi Tung &amp; university forums, and received Thailand Biennale recognition.
               </p>
               <div class="project-footer">
-                <ul class="tag-list" aria-label="Project tags">
-                  <li class="tag">Category</li>
-                  <li class="tag">Tool / Method</li>
+                <ul class="skill-tags">
+                  <li class="tag tag--accent" data-i18n="proj.p3.tag1">English MC</li>
+                  <li class="tag" data-i18n="proj.p3.tag2">Interpreting</li>
                 </ul>
-                <a href="#contact" class="text-link" aria-disabled="true">Details soon &rarr;</a>
+                <button
+                  type="button"
+                  class="project-action-btn"
+                  data-open-lightbox-src="assets/images/portfolio/mc-for-aa-map.jpg"
+                  data-i18n="proj.inspect"
+                >
+                  Inspect Photo &nearr;
+                </button>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="media-placeholder media-placeholder--landscape" role="img" aria-label="Project 04 cover placeholder">
-              <span class="placeholder-label">Project Cover 04</span>
-              <span class="placeholder-hint">16 : 10</span>
-            </div>
+          <!-- Project 04 -->
+          <article class="glass-card project-card">
+            <button
+              type="button"
+              class="project-thumb-btn"
+              data-open-lightbox-src="assets/images/portfolio/teaching-english-01.jpg"
+              aria-label="Inspect Elementary Volunteer English Teaching photo"
+            >
+              <img
+                class="project-thumb"
+                src="assets/images/portfolio/teaching-english-01.jpg"
+                alt="Volunteer English teaching with elementary school students"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="project-index-badge">04 &bull; Media &amp; Web</span>
+            </button>
             <div class="project-card-body">
-              <div class="project-meta">
-                <span>04</span>
-                <span>Year Placeholder</span>
-              </div>
-              <h3 class="project-title">Project Title Placeholder</h3>
-              <p class="project-summary">
-                One-to-two sentence overview placeholder summarizing the problem, approach,
-                and outcome of this project.
+              <h3 class="project-title" data-i18n="proj.p4.title">
+                Educational Media Channels &amp; Personal Web Hub
+              </h3>
+              <p class="project-summary" data-i18n="proj.p4.desc">
+                Combining classroom volunteer teaching with 47.5K+ followers across EnglishWithPoom and รู้หรือไม่อนิเมะ, plus custom static web builds deployed on Cloudflare Pages.
               </p>
               <div class="project-footer">
-                <ul class="tag-list" aria-label="Project tags">
-                  <li class="tag">Category</li>
-                  <li class="tag">Tool / Method</li>
+                <ul class="skill-tags">
+                  <li class="tag tag--indigo" data-i18n="proj.p4.tag1">Edutainment</li>
+                  <li class="tag" data-i18n="proj.p4.tag2">Web Dev</li>
                 </ul>
-                <a href="#contact" class="text-link" aria-disabled="true">Details soon &rarr;</a>
+                <button
+                  type="button"
+                  class="project-action-btn"
+                  data-open-lightbox-src="assets/images/portfolio/teaching-english-01.jpg"
+                  data-i18n="proj.inspect"
+                >
+                  Inspect Photo &nearr;
+                </button>
               </div>
             </div>
           </article>
@@ -434,24 +601,24 @@
     </section>
 
     <!-- =======================================================================
-         Section 04: Gallery (Masonry + Click-to-Enlarge Lightbox)
+         Section 04: Smart Visual Gallery (125 Categorized EN/TH Photos)
          ======================================================================= -->
     <section id="gallery" class="section" aria-labelledby="gallery-heading">
       <div class="container">
         <div class="section-header section-header--split">
-          <div class="section-header-main">
-            <span class="section-index">04</span>
-            <div class="section-title-group">
-              <h2 id="gallery-heading" class="section-title">Gallery</h2>
-              <p class="section-subtitle">
-                Visual archive — click any photograph to inspect full size.
-              </p>
-            </div>
+          <div>
+            <span class="section-kicker" data-i18n="gallery.kicker">04 // Visual Archive</span>
+            <h2 id="gallery-heading" class="section-title" data-i18n="gallery.title">
+              Smart Visual Gallery
+            </h2>
+            <p class="section-subtitle" data-i18n="gallery.subtitle">
+              Browse workshops, campus leadership, awards, and cross-cultural moments. Click any photo to enlarge.
+            </p>
           </div>
           <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
         </div>
 
-        <!-- Editorial Category Filter Bar (Populated by js/main.js) -->
+        <!-- Category Filter Tabs (EN / TH translated dynamically) -->
         <div
           class="gallery-filters"
           id="gallery-filters"
@@ -459,76 +626,123 @@
           aria-label="Filter gallery by category"
         ></div>
 
-        <!--
-          Responsive Masonry Gallery Grid
-          Populated from js/main.js using images in assets/images/portfolio/
-        -->
+        <!-- Responsive Masonry Photo Grid -->
         <div class="gallery-masonry" id="gallery-grid" role="list"></div>
 
-        <!-- Progressive Load-More Controls (Populated by js/main.js) -->
+        <!-- Progressive Load More / Show All Controls -->
         <div class="gallery-controls" id="gallery-controls" hidden></div>
 
         <noscript>
-          <p class="prose">
-            Enable JavaScript to view the interactive photo gallery and lightbox.
+          <p class="section-subtitle">
+            Please enable JavaScript to browse the interactive photo gallery and lightbox.
           </p>
         </noscript>
       </div>
     </section>
 
     <!-- =======================================================================
-         Section 05: Contact (Placeholder)
+         Section 05: Contact & Freelance Availability
          ======================================================================= -->
     <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">05</span>
-          <div class="section-title-group">
-            <h2 id="contact-heading" class="section-title">Contact</h2>
-            <p class="section-subtitle">Inquiries, collaborations, and conversations.</p>
-          </div>
+          <span class="section-kicker" data-i18n="contact.kicker">05 // Contact &amp; Collabs</span>
+          <h2 id="contact-heading" class="section-title" data-i18n="contact.title">
+            Contact &amp; Freelance Availability
+          </h2>
         </div>
 
-        <div class="contact-card">
-          <h3 class="contact-headline">
-            Let&rsquo;s connect — <em>contact callout placeholder.</em>
-          </h3>
-          <p class="contact-note">
-            Short closing invitation placeholder with your preferred way to reach out for
-            collaborations, speaking, workshops, or new projects.
+        <div class="glass-card contact-shell">
+          <p class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="contact.status">Freelancer &mdash; Available for Projects</span>
           </p>
 
-          <div class="contact-actions">
-            <a href="mailto:hello@example.com" class="button button-primary">
-              hello@example.com
+          <h3 class="contact-headline" data-i18n="contact.headline">
+            Let&rsquo;s build something meaningful together.
+          </h3>
+
+          <p class="contact-note" data-i18n="contact.note">
+            Open for bilingual content creation, English/Thai MC &amp; interpreting, educational
+            collaborations, and modern web projects.
+          </p>
+
+          <div class="email-action-row">
+            <a
+              href="mailto:Kachapoom1155@gmail.com"
+              class="email-pill"
+              aria-label="Send email to Kachapoom1155@gmail.com"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Kachapoom1155@gmail.com</span>
             </a>
+
+            <button
+              type="button"
+              class="button button-primary"
+              id="copy-email-btn"
+              data-email="Kachapoom1155@gmail.com"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="contact.copyBtn">Copy Email</span>
+            </button>
           </div>
 
-          <ul class="social-list" aria-label="Social links placeholder">
-            <li><a class="social-link" href="#contact">LinkedIn &nearr;</a></li>
-            <li><a class="social-link" href="#contact">GitHub &nearr;</a></li>
-            <li><a class="social-link" href="#contact">Instagram &nearr;</a></li>
-            <li><a class="social-link" href="#contact">Resume / CV &nearr;</a></li>
-          </ul>
+          <!-- Channel & Direct Contact Cards -->
+          <div class="channels-grid">
+            <a href="#experience" class="channel-card">
+              <div>
+                <p class="channel-name">EnglishWithPoom</p>
+                <p class="channel-meta" data-i18n="contact.ch1Meta">~14,500 Followers &bull; English Edutainment</p>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <a href="#experience" class="channel-card">
+              <div>
+                <p class="channel-name">รู้หรือไม่อนิเมะ</p>
+                <p class="channel-meta" data-i18n="contact.ch2Meta">~33,000 Followers &bull; Anime Trivia</p>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <a href="mailto:Kachapoom1155@gmail.com" class="channel-card">
+              <div>
+                <p class="channel-name" data-i18n="contact.ch3Title">Direct Email</p>
+                <p class="channel-meta">Kachapoom1155@gmail.com</p>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =========================================================================
-       Minimal Editorial Footer
+       Footer
        ========================================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">
-        &copy; <span id="current-year">2026</span> Your Name. All rights reserved.
+      <p>
+        &copy; <span id="current-year">2026</span>
+        <span data-i18n="footer.copy">Kachapoom. Crafted for clarity, speed, and lasting impact.</span>
       </p>
-      <a href="#top" class="footer-top-link">Back to top &uarr;</a>
+      <a href="#top" class="footer-top-link" data-i18n="footer.top">Back to top &uarr;</a>
     </div>
   </footer>
 
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <!-- =========================================================================
-       Lightbox Modal (Click-to-Enlarge Gallery Viewer)
+       Click-to-Enlarge Lightbox Modal
        ========================================================================= -->
   <div
     class="lightbox"
@@ -541,7 +755,6 @@
     <div class="lightbox-backdrop" data-lightbox-close></div>
 
     <div class="lightbox-dialog">
-      <!-- Top Bar: Counter + Close -->
       <div class="lightbox-toolbar">
         <span class="lightbox-counter" id="lightbox-counter" aria-live="polite">1 / 1</span>
         <button
@@ -551,23 +764,13 @@
           aria-label="Close lightbox"
           data-lightbox-close
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
 
-      <!-- Main Image Stage + Prev/Next Controls -->
       <div class="lightbox-stage">
         <button
           type="button"
@@ -575,17 +778,7 @@
           id="lightbox-prev"
           aria-label="Previous image"
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
@@ -604,17 +797,7 @@
           id="lightbox-next"
           aria-label="Next image"
         >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
@@ -622,7 +805,6 @@
     </div>
   </div>
 
-  <!-- Main Script -->
   <script src="js/main.js" defer></script>
 </body>
 </html>

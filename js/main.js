@@ -1,919 +1,1347 @@
 /**
- * Personal Portfolio — Main Script
+ * Kachapoom Personal Hub — Main Script
  * ---------------------------------------------------------------------------
  * Modules:
- *   1. Gallery Manifest (all 125 optimized local photos in assets/images/portfolio/)
- *   2. Theme Controller (dark/light mode persisted in localStorage)
- *   3. Navigation Controller (sticky header state, mobile drawer, active link)
- *   4. Responsive Masonry Gallery, Category Filter & Lightbox Modal
+ *   1. Bilingual EN / TH Translation Dictionary
+ *   2. Curated 125-Photo Bilingual Gallery Manifest
+ *   3. Language Controller (EN | TH persisted in localStorage)
+ *   4. Theme Controller (Dark default, persisted in localStorage)
+ *   5. Navigation Controller (sticky header, mobile drawer, active link)
+ *   6. Smart Visual Gallery, Category Filters & Click-to-Enlarge Lightbox
+ *   7. One-Click Copy Email with Toast Feedback
  */
 
 (function () {
   "use strict";
 
   /* =========================================================================
-     1. Gallery Manifest
-     Edit any `title` or fill in the `caption` field below to customize
-     descriptions displayed on gallery cards and inside the lightbox modal.
+     1. Bilingual Translation Dictionary (EN / TH)
      ========================================================================= */
-  var GALLERY_FOLDER = "assets/images/portfolio/";
+  var TRANSLATIONS = {
+    en: {
+      "page.title": "Kachapoom — Content Creator | Languages • Education • Tech",
+      "a11y.skip": "Skip to main content",
+      "brand.short": "Kachapoom",
+
+      "nav.about": "About",
+      "nav.experience": "Experience & Activities",
+      "nav.projects": "Projects",
+      "nav.gallery": "Gallery",
+      "nav.contact": "Contact",
+
+      "hero.eyebrow": "Personal Hub",
+      "hero.name": "Kachapoom",
+      "hero.headline": "Content Creator",
+      "hero.pillars": "Languages • Education • Tech",
+      "hero.hook":
+        "Bridging languages, education, and technology—building meaningful stories and digital projects that outlast the moment.",
+      "hero.ctaPrimary": "View My Work",
+      "hero.ctaSecondary": "Get in Touch",
+      "hero.statFollowers": "Combined Followers",
+      "hero.statLanguages": "Multilingual Focus",
+      "hero.statTeaching": "Volunteer Teaching",
+      "hero.statArchive": "Visual Archive Photos",
+
+      "about.kicker": "01 // About & Skills",
+      "about.title": "About Me & Core Skills",
+      "about.subtitle": "Thinking like a builder, communicating like a storyteller.",
+      "about.story":
+        "My academic path took two major turns: I started in English Literature, switched to Software Engineering during the COVID-19 remote-work wave, and ultimately returned to English Literature when I realized the environment wasn't where I belonged. That journey taught me both how to think like a builder and how to communicate like a storyteller. To me, life is a journey toward an inevitable end—so what truly defines us is the knowledge, work, and impact we leave behind for future generations.",
+      "about.path1": "English Literature",
+      "about.path2": "Software Engineering",
+      "about.path3": "English Literature & Tech Creator",
+
+      "skills.card1.title": "Languages & Communication",
+      "skills.card1.item1": "English",
+      "skills.card1.item2": "Thai",
+      "skills.card1.item3": "Mandarin (Studying)",
+      "skills.card1.item4": "Translation & Interpretation",
+      "skills.card1.item5": "Public Speaking",
+
+      "skills.card2.title": "Education & Content Creation",
+      "skills.card2.item1": "Teaching & Coaching",
+      "skills.card2.item2": "Educational Short-Form Video",
+      "skills.card2.item3": "Scriptwriting",
+
+      "skills.card3.title": "Technical & Creative",
+      "skills.card3.item1": "Web Development",
+      "skills.card3.item2": "Hardware & Electronics",
+      "skills.card3.item3": "Music & Audio Production",
+
+      "experience.kicker": "02 // Experience & Channels",
+      "experience.title": "Experience, Channels & Activities",
+      "experience.subtitle":
+        "Building educational communities online and leading cross-cultural initiatives on campus.",
+
+      "exp.m1.metric": "~14,500 Followers",
+      "exp.m1.kind": "Content Channel",
+      "exp.m1.desc":
+        "Educational English content channel teaching practical English through engaging short-form videos.",
+
+      "exp.m2.metric": "~33,000 Followers",
+      "exp.m2.kind": "Edutainment Channel",
+      "exp.m2.desc":
+        "Anime trivia & 'Did You Know?' educational entertainment channel blending curiosity with concise storytelling.",
+
+      "exp.m3.metric": "2× Outreach",
+      "exp.m3.kind": "Education & Volunteering",
+      "exp.m3.title": "Elementary School Volunteer Teaching (2x)",
+      "exp.m3.desc":
+        "Designed and delivered interactive English lessons and engaging classroom activities for elementary school students on two occasions.",
+
+      "exp.m4.metric": "Youth Ambassador",
+      "exp.m4.kind": "Leadership & Awards",
+      "exp.m4.title": "Young Ambassador Workshop & Student Leadership",
+      "exp.m4.desc":
+        "Active participant in youth ambassador workshops, university activities, bilingual MC & interpreting roles, and award programs.",
+
+      "projects.kicker": "03 // Featured Highlights",
+      "projects.title": "Featured Projects & Awards",
+      "projects.subtitle":
+        "Concrete leadership milestones, international awards, and educational media & web builds.",
+      "proj.inspect": "Inspect Photo ↗",
+
+      "proj.p1.title": "MFU Young Ambassador & Youth Workshops",
+      "proj.p1.desc":
+        "Certified Mae Fah Luang University Young Ambassador leading youth workshops, international campus tours, and cross-cultural student exchange programs.",
+      "proj.p1.tag1": "Leadership",
+      "proj.p1.tag2": "Workshop",
+
+      "proj.p2.title": "AIMS SDGs Workshop — Most Active Participant",
+      "proj.p2.desc":
+        "Represented MFU at the international AIMS Virtual Workshop ('Empowering Young Change-Makers on SDGs'), earning the Most Active Participant certificate.",
+      "proj.p2.tag1": "Award",
+      "proj.p2.tag2": "SDGs & Global",
+
+      "proj.p3.title": "Bilingual MC, Interpreting & Thailand Biennale",
+      "proj.p3.desc":
+        "Hosted international stages including AA-MAP Networking Space, interpreted at Doi Tung & university forums, and received Thailand Biennale recognition.",
+      "proj.p3.tag1": "English MC",
+      "proj.p3.tag2": "Interpreting",
+
+      "proj.p4.title": "Educational Media Channels & Personal Web Hub",
+      "proj.p4.desc":
+        "Combining classroom volunteer teaching with 47.5K+ followers across EnglishWithPoom and รู้หรือไม่อนิเมะ, plus custom static web builds deployed on Cloudflare Pages.",
+      "proj.p4.tag1": "Edutainment",
+      "proj.p4.tag2": "Web Dev",
+
+      "gallery.kicker": "04 // Visual Archive",
+      "gallery.title": "Smart Visual Gallery",
+      "gallery.subtitle":
+        "Browse workshops, campus leadership, awards, and cross-cultural moments. Click any photo to enlarge.",
+
+      "contact.kicker": "05 // Contact & Collabs",
+      "contact.title": "Contact & Freelance Availability",
+      "contact.status": "Freelancer — Available for Projects",
+      "contact.headline": "Let's build something meaningful together.",
+      "contact.note":
+        "Open for bilingual content creation, English/Thai MC & interpreting, educational collaborations, and modern web projects.",
+      "contact.copyBtn": "Copy Email",
+      "contact.copied": "Copied!",
+      "contact.copiedToast": "Email copied to clipboard: Kachapoom1155@gmail.com",
+      "contact.ch1Meta": "~14,500 Followers • English Edutainment",
+      "contact.ch2Meta": "~33,000 Followers • Anime Trivia",
+      "contact.ch3Title": "Direct Email",
+
+      "footer.copy": "Kachapoom. Crafted for clarity, speed, and lasting impact.",
+      "footer.top": "Back to top ↑",
+    },
+
+    th: {
+      "page.title": "คชาภูมิ (Kachapoom) — Content Creator | ภาษา • การศึกษา • เทคโนโลยี",
+      "a11y.skip": "ข้ามไปยังเนื้อหาหลัก",
+      "brand.short": "คชาภูมิ",
+
+      "nav.about": "เกี่ยวกับฉัน",
+      "nav.experience": "ประสบการณ์และกิจกรรม",
+      "nav.projects": "ผลงานเด่น",
+      "nav.gallery": "แกลเลอรี",
+      "nav.contact": "ติดต่อ",
+
+      "hero.eyebrow": "พอร์ตโฟลิโอส่วนตัว",
+      "hero.name": "คชาภูมิ (Kachapoom)",
+      "hero.headline": "Content Creator",
+      "hero.pillars": "ภาษา • การศึกษา • เทคโนโลยี",
+      "hero.hook":
+        "เชื่อมโยงภาษา การศึกษา และเทคโนโลยีเข้าด้วยกัน เพื่อสร้างสรรค์เรื่องราวและผลงานดิจิทัลที่มีคุณค่าส่งต่อให้คนรุ่นหลัง",
+      "hero.ctaPrimary": "ดูผลงานของฉัน",
+      "hero.ctaSecondary": "ติดต่องาน",
+      "hero.statFollowers": "ผู้ติดตามรวมทุกช่องทาง",
+      "hero.statLanguages": "ทักษะหลายภาษา",
+      "hero.statTeaching": "จิตอาสาสอนโรงเรียนประถม",
+      "hero.statArchive": "คลังภาพกิจกรรมและผลงาน",
+
+      "about.kicker": "01 // เกี่ยวกับฉันและทักษะหลัก",
+      "about.title": "เรื่องราวและทักษะหลัก",
+      "about.subtitle": "ผสานมุมมองของนักพัฒนากับศิลปะของนักสื่อสาร",
+      "about.story":
+        "เส้นทางการเรียนของผมผ่านการเปลี่ยนสายมาถึง 2 ครั้ง จากเอกวรรณคดีอังกฤษ สู่สาขาวิศวกรรมซอฟต์แวร์ในช่วงกระแส Work from Home ยุคโควิด-19 ก่อนจะตัดสินใจกลับมาเรียนวรรณคดีอังกฤษอีกครั้งเมื่อพบว่าสภาพแวดล้อมเดิมไม่ใช่ตัวตนที่แท้จริง ประสบการณ์นี้ทำให้ผมมีทั้งมุมมองของนักพัฒนาและนักสื่อสาร สำหรับผม ชีวิตคือการเดินทางไปสู่จุดหมายปลายทางอย่างความตาย สิ่งที่มีความหมายที่สุดจึงไม่ใช่แค่จุดหมาย แต่คือผลงานและคุณค่าที่เราทิ้งไว้ให้คนรุ่นหลัง",
+      "about.path1": "วรรณคดีอังกฤษ",
+      "about.path2": "วิศวกรรมซอฟต์แวร์",
+      "about.path3": "วรรณคดีอังกฤษและครีเอเตอร์สายเทค",
+
+      "skills.card1.title": "ภาษาและการสื่อสาร",
+      "skills.card1.item1": "ภาษาอังกฤษ",
+      "skills.card1.item2": "ภาษาไทย",
+      "skills.card1.item3": "ภาษาจีนกลาง (กำลังศึกษา)",
+      "skills.card1.item4": "การแปลและงานล่าม",
+      "skills.card1.item5": "การพูดในที่สาธารณะและพิธีกร",
+
+      "skills.card2.title": "การศึกษาและการสร้างคอนเทนต์",
+      "skills.card2.item1": "การสอนและโค้ชชิ่ง",
+      "skills.card2.item2": "วิดีโอสั้นเพื่อการศึกษา",
+      "skills.card2.item3": "การเขียนสคริปต์เล่าเรื่อง",
+
+      "skills.card3.title": "เทคโนโลยีและความคิดสร้างสรรค์",
+      "skills.card3.item1": "การพัฒนาเว็บไซต์",
+      "skills.card3.item2": "ฮาร์ดแวร์และอิเล็กทรอนิกส์",
+      "skills.card3.item3": "ดนตรีและการผลิตเสียง",
+
+      "experience.kicker": "02 // ประสบการณ์ ช่องทาง และกิจกรรม",
+      "experience.title": "ประสบการณ์ ช่องทาง และกิจกรรมเด่น",
+      "experience.subtitle":
+        "สร้างคอมมูนิตี้ความรู้บนโลกออนไลน์ ควบคู่กับบทบาทผู้นำและกิจกรรมนานาชาติในมหาวิทยาลัย",
+
+      "exp.m1.metric": "ผู้ติดตาม ~14,500 คน",
+      "exp.m1.kind": "ช่องคอนเทนต์การศึกษา",
+      "exp.m1.desc":
+        "ช่องให้ความรู้ภาษาอังกฤษที่สอนการใช้งานจริงผ่านวิดีโอสั้นที่เข้าใจง่ายและสนุกสนาน",
+
+      "exp.m2.metric": "ผู้ติดตาม ~33,000 คน",
+      "exp.m2.kind": "ช่อง Edutainment",
+      "exp.m2.desc":
+        "ช่องเกร็ดความรู้และเรื่องน่ารู้จากอนิเมะ สไตล์ 'รู้หรือไม่?' ที่ผสานความบันเทิงเข้ากับการเล่าเรื่องกระชับฉับไว",
+
+      "exp.m3.metric": "จิตอาสา 2 ครั้ง",
+      "exp.m3.kind": "การศึกษาและจิตอาสา",
+      "exp.m3.title": "จิตอาสาสอนภาษาอังกฤษโรงเรียนประถม (2 ครั้ง)",
+      "exp.m3.desc":
+        "ออกแบบแผนการสอนและจัดกิจกรรมภาษาอังกฤษแบบมีส่วนร่วมให้แก่นักเรียนระดับประถมศึกษาทั้งหมด 2 โอกาส",
+
+      "exp.m4.metric": "ทูตเยาวชน มฟล.",
+      "exp.m4.kind": "ภาวะผู้นำและรางวัล",
+      "exp.m4.title": "เวิร์กชอปทูตเยาวชนและบทบาทผู้นำนักศึกษา",
+      "exp.m4.desc":
+        "มีส่วนร่วมอย่างต่อเนื่องในเวิร์กชอปทูตเยาวชน กิจกรรมนานาชาติของมหาวิทยาลัย บทบาทพิธีกร/ล่ามสองภาษา และโครงการรับรางวัลต่าง ๆ",
+
+      "projects.kicker": "03 // ผลงานและรางวัลเด่น",
+      "projects.title": "ผลงานเด่นและรางวัลความภาคภูมิใจ",
+      "projects.subtitle":
+        "ผลงานจริงจากโครงการผู้นำ รางวัลระดับนานาชาติ ช่องสื่อการศึกษา และโปรเจกต์เว็บไซต์",
+      "proj.inspect": "ดูภาพขยาย ↗",
+
+      "proj.p1.title": "ทูตเยาวชน มฟล. (MFU Young Ambassador) และเวิร์กชอป",
+      "proj.p1.desc":
+        "ทูตเยาวชนมหาวิทยาลัยแม่ฟ้าหลวง ร่วมจัดเวิร์กชอปพัฒนาศักยภาพ นำชมวิทยาเขต และต้อนรับคณะนักศึกษาแลกเปลี่ยนนานาชาติ",
+      "proj.p1.tag1": "ภาวะผู้นำ",
+      "proj.p1.tag2": "เวิร์กชอป",
+
+      "proj.p2.title": "AIMS SDGs Workshop — รางวัลผู้เข้าร่วมกิจกรรมยอดเยี่ยม",
+      "proj.p2.desc":
+        "ตัวแทนมหาวิทยาลัยแม่ฟ้าหลวงในเวทีนานาชาติ AIMS Student Virtual Workshop หัวข้อ SDGs พร้อมรับเกียรติบัตร Most Active Participant",
+      "proj.p2.tag1": "รางวัลนานาชาติ",
+      "proj.p2.tag2": "SDGs",
+
+      "proj.p3.title": "พิธีกรสองภาษา งานล่าม และเกียรติบัตร Thailand Biennale",
+      "proj.p3.desc":
+        "ทำหน้าที่พิธีกรภาษาอังกฤษบนเวที AA-MAP Networking Space ปฏิบัติหน้าที่ล่าม ณ ดอยตุง และได้รับเกียรติบัตรจากงาน Thailand Biennale เชียงราย",
+      "proj.p3.tag1": "พิธีกรภาษาอังกฤษ",
+      "proj.p3.tag2": "งานล่าม",
+
+      "proj.p4.title": "สื่อการศึกษาออนไลน์และเว็บไซต์พอร์ตโฟลิโอ",
+      "proj.p4.desc":
+        "ต่อยอดประสบการณ์สอนจิตอาสาสู่ช่อง EnglishWithPoom และ รู้หรือไม่อนิเมะ ที่มีผู้ติดตามรวมกว่า 47.5K พร้อมพัฒนาเว็บส่วนตัวบน Cloudflare Pages",
+      "proj.p4.tag1": "สื่อการศึกษา",
+      "proj.p4.tag2": "พัฒนาเว็บ",
+
+      "gallery.kicker": "04 // คลังภาพผลงาน",
+      "gallery.title": "แกลเลอรีภาพกิจกรรมและผลงาน",
+      "gallery.subtitle":
+        "เลือกดูภาพเวิร์กชอป กิจกรรมมหาวิทยาลัย รางวัล และผลงานตามหมวดหมู่ คลิกที่ภาพเพื่อขยายเต็มจอ",
+
+      "contact.kicker": "05 // ติดต่องานและร่วมงาน",
+      "contact.title": "ติดต่องานและสถานะฟรีแลนซ์",
+      "contact.status": "ฟรีแลนซ์ — พร้อมรับงาน",
+      "contact.headline": "มาร่วมสร้างสรรค์ผลงานที่มีคุณค่าไปด้วยกัน",
+      "contact.note":
+        "เปิดรับงานสร้างคอนเทนต์สองภาษา พิธีกร/ล่ามภาษาอังกฤษ–ไทย โปรเจกต์ด้านการศึกษา และพัฒนาเว็บไซต์สมัยใหม่",
+      "contact.copyBtn": "คัดลอกอีเมล",
+      "contact.copied": "คัดลอกแล้ว!",
+      "contact.copiedToast": "คัดลอกอีเมลแล้ว: Kachapoom1155@gmail.com",
+      "contact.ch1Meta": "ผู้ติดตาม ~14,500 คน • สอนภาษาอังกฤษ",
+      "contact.ch2Meta": "ผู้ติดตาม ~33,000 คน • เกร็ดความรู้อนิเมะ",
+      "contact.ch3Title": "ส่งอีเมลโดยตรง",
+
+      "footer.copy": "คชาภูมิ (Kachapoom) • ออกแบบเพื่อความชัดเจน รวดเร็ว และคุณค่าที่ยั่งยืน",
+      "footer.top": "กลับขึ้นด้านบน ↑",
+    },
+  };
+
+  var CATEGORY_META = {
+    all: { en: "All", th: "ทั้งหมด" },
+    workshops: { en: "Workshops & Leadership", th: "เวิร์กชอปและผู้นำ" },
+    university: { en: "University Activities", th: "กิจกรรมมหาวิทยาลัย" },
+    awards: { en: "Awards & Projects", th: "รางวัลและผลงาน" },
+  };
+
+  var CATEGORY_ORDER = ["all", "workshops", "university", "awards"];
+
+  /* =========================================================================
+     2. Curated 125-Photo Bilingual Gallery Manifest
+     ========================================================================= */
   var INITIAL_VISIBLE_COUNT = 24;
   var LOAD_MORE_STEP = 24;
 
   var GALLERY_ITEMS = [
     {
         "src": "assets/images/portfolio/young-ambassador-workshop10.jpg",
-        "title": "Young Ambassador Workshop",
-        "alt": "Young Ambassador Workshop — featured portfolio photograph",
-        "caption": "",
-        "category": "Workshops & Ambassador",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop",
+        "titleTh": "เวิร์กชอปทูตเยาวชน (Young Ambassador Workshop)",
+        "captionEn": "Featured group moment from the Mae Fah Luang University Young Ambassador leadership workshop.",
+        "captionTh": "ภาพความประทับใจจากกิจกรรมเวิร์กชอปพัฒนาศักยภาพทูตเยาวชน มหาวิทยาลัยแม่ฟ้าหลวง",
         "featured": true
     },
     {
-        "src": "assets/images/portfolio/mfu-young-ambassador-2023.jpg",
-        "title": "MFU Young Ambassador 2023",
-        "alt": "MFU Young Ambassador 2023",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-certification.jpg",
-        "title": "Young Ambassador Certification",
-        "alt": "Young Ambassador Certification",
-        "caption": "",
-        "category": "Certificates & Recognition"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop01.jpg",
-        "title": "Young Ambassador Workshop 01",
-        "alt": "Young Ambassador Workshop 01",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop02.jpg",
-        "title": "Young Ambassador Workshop 02",
-        "alt": "Young Ambassador Workshop 02",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop03.jpg",
-        "title": "Young Ambassador Workshop 03",
-        "alt": "Young Ambassador Workshop 03",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop04.jpg",
-        "title": "Young Ambassador Workshop 04",
-        "alt": "Young Ambassador Workshop 04",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop05.jpg",
-        "title": "Young Ambassador Workshop 05",
-        "alt": "Young Ambassador Workshop 05",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop06.jpg",
-        "title": "Young Ambassador Workshop 06",
-        "alt": "Young Ambassador Workshop 06",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop07.jpg",
-        "title": "Young Ambassador Workshop 07",
-        "alt": "Young Ambassador Workshop 07",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop08-2.jpg",
-        "title": "Young Ambassador Workshop 08 (Alt)",
-        "alt": "Young Ambassador Workshop 08 (Alt)",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop08.jpg",
-        "title": "Young Ambassador Workshop 08",
-        "alt": "Young Ambassador Workshop 08",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/young-ambassador-workshop09.jpg",
-        "title": "Young Ambassador Workshop 09",
-        "alt": "Young Ambassador Workshop 09",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/aims-2022-participant.jpg",
-        "title": "AIMS 2022 Participant",
-        "alt": "AIMS 2022 Participant",
-        "caption": "",
-        "category": "Certificates & Recognition"
-    },
-    {
-        "src": "assets/images/portfolio/aims-the-most-active-2022.jpg",
-        "title": "AIMS Most Active Award 2022",
-        "alt": "AIMS Most Active Award 2022",
-        "caption": "",
-        "category": "Certificates & Recognition"
-    },
-    {
         "src": "assets/images/portfolio/ams-sdgs-02.jpg",
-        "title": "AMS SDGs 02",
-        "alt": "AMS SDGs 02",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/ams-sdgs-05.png",
-        "title": "AMS SDGs 05",
-        "alt": "AMS SDGs 05",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/being-a-liaison-for-paccon-2023.jpg",
-        "title": "Liaison Officer — PACCON 2023",
-        "alt": "Liaison Officer — PACCON 2023",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/being-a-staff-at-signing-activity-01.jpg",
-        "title": "Signing Ceremony Staff 01",
-        "alt": "Signing Ceremony Staff 01",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/being-a-staff-at-signing-activity-02-with-the-president-and-vice-president.jpg",
-        "title": "Signing Ceremony Staff 02 with the President and Vice President",
-        "alt": "Signing Ceremony Staff 02 with the President and Vice President",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/being-a-thai-eng-buddy.jpg",
-        "title": "Being a Thaieng Buddy",
-        "alt": "Being a Thaieng Buddy",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/being-a-thai-eng-mc-for-an-international-students-activities.jpg",
-        "title": "Being a Thaieng MC for an International Students Activities",
-        "alt": "Being a Thaieng MC for an International Students Activities",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/being-a-volunteer01.jpg",
-        "title": "Event Volunteer 01",
-        "alt": "Event Volunteer 01",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/being-an-english-mc-for-aa-map.jpg",
-        "title": "English MC — Aamap",
-        "alt": "English MC — Aamap",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/candidate-thai-yunnan-virtual-exchange-2022.png",
-        "title": "Candidate Thaiyunnan Virtual Exchange 2022",
-        "alt": "Candidate Thaiyunnan Virtual Exchange 2022",
-        "caption": "",
-        "category": "Certificates & Recognition"
-    },
-    {
-        "src": "assets/images/portfolio/chiangrai-discovery-2024.jpg",
-        "title": "Chiang Rai Discovery 2024",
-        "alt": "Chiang Rai Discovery 2024",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc01.jpg",
-        "title": "Dormitory Committee — English MC 01",
-        "alt": "Dormitory Committee — English MC 01",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc02.jpg",
-        "title": "Dormitory Committee — English MC 02",
-        "alt": "Dormitory Committee — English MC 02",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc03.jpg",
-        "title": "Dormitory Committee — English MC 03",
-        "alt": "Dormitory Committee — English MC 03",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/dorm-commitee-ceritifcate.jpg",
-        "title": "Dormitory Committee Certificate",
-        "alt": "Dormitory Committee Certificate",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/interpreter-doi-tung-1.jpg",
-        "title": "Doi Tung Interpreter 1",
-        "alt": "Doi Tung Interpreter 1",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/interpreter-doi-tung-2.jpg",
-        "title": "Doi Tung Interpreter 2",
-        "alt": "Doi Tung Interpreter 2",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
+        "category": "awards",
+        "titleEn": "AIMS SDGs Virtual Workshop — Live Presentation",
+        "titleTh": "นำเสนอแนวคิดด้าน SDGs ในเวทีนานาชาติ AIMS",
+        "captionEn": "Presenting youth sustainability ideas live on Zoom during the AIMS SDGs international workshop.",
+        "captionTh": "นำเสนอและแลกเปลี่ยนมุมมองเยาวชนด้านการพัฒนาที่ยั่งยืน (SDGs) ร่วมกับนักศึกษานานาชาติ"
     },
     {
         "src": "assets/images/portfolio/mc-for-aa-map.jpg",
-        "title": "MC for Aamap",
-        "alt": "MC for Aamap",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students01.jpg",
-        "title": "International Students Pick-Up 01",
-        "alt": "International Students Pick-Up 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students02.jpg",
-        "title": "International Students Pick-Up 02",
-        "alt": "International Students Pick-Up 02",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students03.jpg",
-        "title": "International Students Pick-Up 03",
-        "alt": "International Students Pick-Up 03",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students04.jpg",
-        "title": "International Students Pick-Up 04",
-        "alt": "International Students Pick-Up 04",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students05.jpg",
-        "title": "International Students Pick-Up 05",
-        "alt": "International Students Pick-Up 05",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students06.jpg",
-        "title": "International Students Pick-Up 06",
-        "alt": "International Students Pick-Up 06",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-international-students07.jpg",
-        "title": "International Students Pick-Up 07",
-        "alt": "International Students Pick-Up 07",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-taiwanese-students01.jpg",
-        "title": "Taiwanese Students Pick-Up 01",
-        "alt": "Taiwanese Students Pick-Up 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-taiwanese-students02.jpg",
-        "title": "Taiwanese Students Pick-Up 02",
-        "alt": "Taiwanese Students Pick-Up 02",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-taiwanese-students03.jpg",
-        "title": "Taiwanese Students Pick-Up 03",
-        "alt": "Taiwanese Students Pick-Up 03",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/pick-up-taiwanese-students04.jpg",
-        "title": "Taiwanese Students Pick-Up 04",
-        "alt": "Taiwanese Students Pick-Up 04",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-chiangrai-discovery-2025-01.jpg",
-        "title": "Chiang Rai Discovery Staff 2025 01",
-        "alt": "Chiang Rai Discovery Staff 2025 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-chiangrai-discovery-international-students-being-a-tour-guide-chiang-rai-tour-01.jpg",
-        "title": "Chiang Rai Discovery — International Tour Guide 01",
-        "alt": "Chiang Rai Discovery — International Tour Guide 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-chiangrai-discovery-international-students-being-a-tour-guide-chiang-rai-tour-02.jpg",
-        "title": "Chiang Rai Discovery — International Tour Guide 02",
-        "alt": "Chiang Rai Discovery — International Tour Guide 02",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-chiangrai-tour-2024-01.jpg",
-        "title": "Chiang Rai Cultural Tour Staff 2024 01",
-        "alt": "Chiang Rai Cultural Tour Staff 2024 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-christmas-2023.jpg",
-        "title": "Christmas Event Staff 2023",
-        "alt": "Christmas Event Staff 2023",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour01.jpg",
-        "title": "Female Ambassador Campus Tour 01",
-        "alt": "Female Ambassador Campus Tour 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour02.jpg",
-        "title": "Female Ambassador Campus Tour 02",
-        "alt": "Female Ambassador Campus Tour 02",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour03.jpg",
-        "title": "Female Ambassador Campus Tour 03",
-        "alt": "Female Ambassador Campus Tour 03",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour04.jpg",
-        "title": "Female Ambassador Campus Tour 04",
-        "alt": "Female Ambassador Campus Tour 04",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour05.jpg",
-        "title": "Female Ambassador Campus Tour 05",
-        "alt": "Female Ambassador Campus Tour 05",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour06.jpg",
-        "title": "Female Ambassador Campus Tour 06",
-        "alt": "Female Ambassador Campus Tour 06",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour07.jpg",
-        "title": "Female Ambassador Campus Tour 07",
-        "alt": "Female Ambassador Campus Tour 07",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour08.jpg",
-        "title": "Female Ambassador Campus Tour 08",
-        "alt": "Female Ambassador Campus Tour 08",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour09.jpg",
-        "title": "Female Ambassador Campus Tour 09",
-        "alt": "Female Ambassador Campus Tour 09",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour10.jpg",
-        "title": "Female Ambassador Campus Tour 10",
-        "alt": "Female Ambassador Campus Tour 10",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour11.jpg",
-        "title": "Female Ambassador Campus Tour 11",
-        "alt": "Female Ambassador Campus Tour 11",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour12.jpg",
-        "title": "Female Ambassador Campus Tour 12",
-        "alt": "Female Ambassador Campus Tour 12",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour14.jpg",
-        "title": "Female Ambassador Campus Tour 14",
-        "alt": "Female Ambassador Campus Tour 14",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour15.jpg",
-        "title": "Female Ambassador Campus Tour 15",
-        "alt": "Female Ambassador Campus Tour 15",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour16.jpg",
-        "title": "Female Ambassador Campus Tour 16",
-        "alt": "Female Ambassador Campus Tour 16",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour17.jpg",
-        "title": "Female Ambassador Campus Tour 17",
-        "alt": "Female Ambassador Campus Tour 17",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour18.jpg",
-        "title": "Female Ambassador Campus Tour 18",
-        "alt": "Female Ambassador Campus Tour 18",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour19.jpg",
-        "title": "Female Ambassador Campus Tour 19",
-        "alt": "Female Ambassador Campus Tour 19",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-food-exchange-01.jpg",
-        "title": "Cultural Food Exchange Staff 01",
-        "alt": "Cultural Food Exchange Staff 01",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-holloween-both-2023.jpg",
-        "title": "Halloween Booth Staff 2023",
-        "alt": "Halloween Booth Staff 2023",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-human-trafficing-being-an-eng-interpreter01.jpg",
-        "title": "Anti-Human Trafficking Session — English Interpreter 01",
-        "alt": "Anti-Human Trafficking Session — English Interpreter 01",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/staff-human-trafficing-being-an-eng-interpreter02-2.jpg",
-        "title": "Anti-Human Trafficking Session — English Interpreter 02 (Alt)",
-        "alt": "Anti-Human Trafficking Session — English Interpreter 02 (Alt)",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/staff-human-trafficing-being-an-eng-interpreter02.jpg",
-        "title": "Anti-Human Trafficking Session — English Interpreter 02",
-        "alt": "Anti-Human Trafficking Session — English Interpreter 02",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/staff-international-students-mahidol-being-a-tour-guide.jpg",
-        "title": "Mahidol International Students — Tour Guide",
-        "alt": "Mahidol International Students — Tour Guide",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-international-students-mahidol-being-an-interpreter01.jpg",
-        "title": "Mahidol International Students — Interpreter 01",
-        "alt": "Mahidol International Students — Interpreter 01",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/staff-international-students-mahidol-being-an-interpreter02.jpg",
-        "title": "Mahidol International Students — Interpreter 02",
-        "alt": "Mahidol International Students — Interpreter 02",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
-    },
-    {
-        "src": "assets/images/portfolio/staff-members-international-students-mahidol.jpg",
-        "title": "Mahidol International Students — Staff Team",
-        "alt": "Mahidol International Students — Staff Team",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-orientation-international-students-being-a-tour-guide-campus-tour.jpg",
-        "title": "International Student Orientation — Campus Tour Guide",
-        "alt": "International Student Orientation — Campus Tour Guide",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-taiwanese-students-being-a-staff-taking-care-of-them.jpg",
-        "title": "Taiwanese Students Exchange — Host Staff",
-        "alt": "Taiwanese Students Exchange — Host Staff",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-01.jpg",
-        "title": "Thai Cultural Workshop — English MC & Organizer 01",
-        "alt": "Thai Cultural Workshop — English MC & Organizer 01",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-02.jpg",
-        "title": "Thai Cultural Workshop — English MC & Organizer 02",
-        "alt": "Thai Cultural Workshop — English MC & Organizer 02",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-03.jpg",
-        "title": "Thai Cultural Workshop — English MC & Organizer 03",
-        "alt": "Thai Cultural Workshop — English MC & Organizer 03",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-04.jpg",
-        "title": "Thai Cultural Workshop — English MC & Organizer 04",
-        "alt": "Thai Cultural Workshop — English MC & Organizer 04",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-05.jpg",
-        "title": "Thai Cultural Workshop — English MC & Organizer 05",
-        "alt": "Thai Cultural Workshop — English MC & Organizer 05",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-06.jpg",
-        "title": "Thai Cultural Workshop — English MC & Organizer 06",
-        "alt": "Thai Cultural Workshop — English MC & Organizer 06",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-cultural-workshop-tag.jpg",
-        "title": "Thai Cultural Workshop — Staff Badge",
-        "alt": "Thai Cultural Workshop — Staff Badge",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-lanna-02.jpg",
-        "title": "Thai Lanna Cultural Staff 02",
-        "alt": "Thai Lanna Cultural Staff 02",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-thai-lanna.webp",
-        "title": "Thai Lanna Cultural Staff",
-        "alt": "Thai Lanna Cultural Staff",
-        "caption": "",
-        "category": "Cultural & Campus Tours"
-    },
-    {
-        "src": "assets/images/portfolio/staff-the-1st-nsu-net-presidents-forum.jpg",
-        "title": "Staff the 1st Nsunet Presidents Forum",
-        "alt": "Staff the 1st Nsunet Presidents Forum",
-        "caption": "",
-        "category": "Leadership, MC & Interpreting"
+        "category": "workshops",
+        "titleEn": "English MC — AA-MAP Networking Space (On Stage)",
+        "titleTh": "พิธีกรภาษาอังกฤษงาน AA-MAP Networking Space (บนเวที)",
+        "captionEn": "Serving as bilingual English Master of Ceremonies for the Australia Awards / AA-MAP Networking Space.",
+        "captionTh": "ทำหน้าที่พิธีกรดำเนินรายการภาษาอังกฤษในงาน AA-MAP Networking Space ร่วมกับเครือข่ายนานาชาติ"
     },
     {
         "src": "assets/images/portfolio/teaching-english-01.jpg",
-        "title": "Teaching English 01",
-        "alt": "Teaching English 01",
-        "caption": "",
-        "category": "Workshops & Ambassador"
+        "category": "workshops",
+        "titleEn": "Elementary School Volunteer English Teaching 01",
+        "titleTh": "อาสาสมัครสอนภาษาอังกฤษโรงเรียนประถม 01",
+        "captionEn": "Designing and leading interactive classroom English games and lessons for elementary school students.",
+        "captionTh": "ออกแบบและจัดกิจกรรมสอนภาษาอังกฤษแบบมีส่วนร่วมให้แก่นักเรียนระดับประถมศึกษา"
     },
     {
-        "src": "assets/images/portfolio/teaching-english-02.jpg",
-        "title": "Teaching English 02",
-        "alt": "Teaching English 02",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/thai-cultural-workshop-group-photo.jpg",
-        "title": "Thai Cultural Workshop Group Photo",
-        "alt": "Thai Cultural Workshop Group Photo",
-        "caption": "",
-        "category": "Workshops & Ambassador"
-    },
-    {
-        "src": "assets/images/portfolio/thai-cultural-workshop-surroudning.jpg",
-        "title": "Thai Cultural Workshop Surroundings",
-        "alt": "Thai Cultural Workshop Surroundings",
-        "caption": "",
-        "category": "Workshops & Ambassador"
+        "src": "assets/images/portfolio/mfu-young-ambassador-2023.jpg",
+        "category": "awards",
+        "titleEn": "MFU Young Ambassador 2023 Recognition",
+        "titleTh": "พิธีมอบเกียรติบัตร MFU Young Ambassador 2023",
+        "captionEn": "Receiving official recognition on stage as a Mae Fah Luang University Young Ambassador (2023).",
+        "captionTh": "รับมอบเกียรติบัตรเชิดชูเกียรติในฐานะทูตเยาวชนมหาวิทยาลัยแม่ฟ้าหลวง ประจำปี 2023"
     },
     {
         "src": "assets/images/portfolio/thailand-biennale-certificate.jpg",
-        "title": "Thailand Biennale Certificate",
-        "alt": "Thailand Biennale Certificate",
-        "caption": "",
-        "category": "Certificates & Recognition"
+        "category": "awards",
+        "titleEn": "Thailand Biennale Chiang Rai Certificate",
+        "titleTh": "พิธีรับเกียรติบัตรโครงการ Thailand Biennale เชียงราย",
+        "captionEn": "Receiving official certification for contributing to Thailand Biennale in Chiang Rai.",
+        "captionTh": "รับมอบเกียรติบัตรจากการมีส่วนร่วมสนับสนุนงานศิลปกรรมร่วมสมัยนานาชาติ Thailand Biennale เชียงราย"
     },
     {
-        "src": "assets/images/portfolio/1700063617837.jpg",
-        "title": "Portfolio Moment 01",
-        "alt": "Portfolio Moment 01",
-        "caption": "",
-        "category": "Moments"
+        "src": "assets/images/portfolio/aims-the-most-active-2022.jpg",
+        "category": "awards",
+        "titleEn": "AIMS 2022 — Most Active Participant Award",
+        "titleTh": "รางวัลผู้เข้าร่วมกิจกรรมยอดเยี่ยม AIMS 2022",
+        "captionEn": "Honored as Most Active Participant in the AIMS Student Virtual Workshop on Sustainable Development Goals.",
+        "captionTh": "ได้รับคัดเลือกเป็นผู้เข้าร่วมกิจกรรมยอดเยี่ยม (Most Active Participant) ในโครงการ AIMS SDGs 2022"
     },
     {
-        "src": "assets/images/portfolio/1700063647345.jpg",
-        "title": "Portfolio Moment 02",
-        "alt": "Portfolio Moment 02",
-        "caption": "",
-        "category": "Moments"
+        "src": "assets/images/portfolio/interpreter-doi-tung-1.jpg",
+        "category": "workshops",
+        "titleEn": "Official Roundtable Interpreter — Doi Tung 01",
+        "titleTh": "ล่ามแปลภาษาในการประชุม ณ ดอยตุง 01",
+        "captionEn": "Providing Thai–English consecutive interpretation during an official roundtable conference at Doi Tung.",
+        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาไทย–อังกฤษในการประชุมหารืออย่างเป็นทางการ ณ ดอยตุง"
     },
     {
-        "src": "assets/images/portfolio/1700063650345.jpg",
-        "title": "Portfolio Moment 03",
-        "alt": "Portfolio Moment 03",
-        "caption": "",
-        "category": "Moments"
+        "src": "assets/images/portfolio/candidate-thai-yunnan-virtual-exchange-2022.png",
+        "category": "awards",
+        "titleEn": "Chiang Rai – Yunnan Youth Virtual Exchange (Selected)",
+        "titleTh": "ผู้ได้รับคัดเลือกโครงการแลกเปลี่ยนเยาวชน เชียงราย–ยูนนาน 2022",
+        "captionEn": "Selected among top candidates for the Chiang Rai – Yunnan Sister Cities Youth Virtual Exchange 2022.",
+        "captionTh": "รายชื่อผู้ได้รับคัดเลือกเข้าร่วมโครงการแลกเปลี่ยนเยาวชนบ้านพี่เมืองน้อง เชียงราย–ยูนนาน ปี 2022"
     },
     {
-        "src": "assets/images/portfolio/1749980678905.jpg",
-        "title": "Portfolio Moment 04",
-        "alt": "Portfolio Moment 04",
-        "caption": "",
-        "category": "Moments"
+        "src": "assets/images/portfolio/staff-the-1st-nsu-net-presidents-forum.jpg",
+        "category": "workshops",
+        "titleEn": "1st NSU-Net Presidents' Forum — Event Staff",
+        "titleTh": "ทีมงานประชุมอธิการบดีเครือข่ายมหาวิทยาลัย NSU-Net ครั้งที่ 1",
+        "captionEn": "Supporting operations at The 1st NSU-Net Presidents' Forum ('Sustainable Networking for a Better Future Together').",
+        "captionTh": "ร่วมปฏิบัติหน้าที่ทีมงานในงานประชุมอธิการบดีเครือข่ายมหาวิทยาลัยภาคเหนือตอนบน NSU-Net ครั้งที่ 1"
     },
     {
-        "src": "assets/images/portfolio/1749980679854.jpg",
-        "title": "Portfolio Moment 05",
-        "alt": "Portfolio Moment 05",
-        "caption": "",
-        "category": "Moments"
+        "src": "assets/images/portfolio/young-ambassador-certification.jpg",
+        "category": "awards",
+        "titleEn": "Young Ambassador Certification Ceremony",
+        "titleTh": "พิธีรับประกาศนียบัตรทูตเยาวชน",
+        "captionEn": "Awarded the MFU Young Ambassador certificate for leadership and university representation.",
+        "captionTh": "รับมอบประกาศนียบัตรทูตเยาวชน มหาวิทยาลัยแม่ฟ้าหลวง จากการมีส่วนร่วมด้านผู้นำและกิจกรรมนักศึกษา"
     },
     {
-        "src": "assets/images/portfolio/1749980686129.jpg",
-        "title": "Portfolio Moment 06",
-        "alt": "Portfolio Moment 06",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980687294.jpg",
-        "title": "Portfolio Moment 07",
-        "alt": "Portfolio Moment 07",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980688010.jpg",
-        "title": "Portfolio Moment 08",
-        "alt": "Portfolio Moment 08",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980693399.jpg",
-        "title": "Portfolio Moment 09",
-        "alt": "Portfolio Moment 09",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980694055.jpg",
-        "title": "Portfolio Moment 10",
-        "alt": "Portfolio Moment 10",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980695107.jpg",
-        "title": "Portfolio Moment 11",
-        "alt": "Portfolio Moment 11",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980695767.jpg",
-        "title": "Portfolio Moment 12",
-        "alt": "Portfolio Moment 12",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980696513.jpg",
-        "title": "Portfolio Moment 13",
-        "alt": "Portfolio Moment 13",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980701304.jpg",
-        "title": "Portfolio Moment 14",
-        "alt": "Portfolio Moment 14",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980702950.jpg",
-        "title": "Portfolio Moment 15",
-        "alt": "Portfolio Moment 15",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980704019.jpg",
-        "title": "Portfolio Moment 16",
-        "alt": "Portfolio Moment 16",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980704701.jpg",
-        "title": "Portfolio Moment 17",
-        "alt": "Portfolio Moment 17",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980705397.jpg",
-        "title": "Portfolio Moment 18",
-        "alt": "Portfolio Moment 18",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980706125.jpg",
-        "title": "Portfolio Moment 19",
-        "alt": "Portfolio Moment 19",
-        "caption": "",
-        "category": "Moments"
+        "src": "assets/images/portfolio/thai-cultural-workshop-group-photo.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — Full Group Photo",
+        "titleTh": "ภาพหมู่ผู้เข้าร่วมงาน Thai Cultural Workshop",
+        "captionEn": "Full cohort group portrait celebrating the completion of the Thai Cultural Workshop.",
+        "captionTh": "ภาพถ่ายรวมผู้เข้าร่วมและทีมงานหลังจบกิจกรรมเวิร์กชอปวัฒนธรรมไทย"
     },
     {
         "src": "assets/images/portfolio/1749980711192.jpg",
-        "title": "Portfolio Moment 20",
-        "alt": "Portfolio Moment 20",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980711863.jpg",
-        "title": "Portfolio Moment 21",
-        "alt": "Portfolio Moment 21",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980712976.jpg",
-        "title": "Portfolio Moment 22",
-        "alt": "Portfolio Moment 22",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980713815.jpg",
-        "title": "Portfolio Moment 23",
-        "alt": "Portfolio Moment 23",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980714505.jpg",
-        "title": "Portfolio Moment 24",
-        "alt": "Portfolio Moment 24",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980715244.jpg",
-        "title": "Portfolio Moment 25",
-        "alt": "Portfolio Moment 25",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980716045.jpg",
-        "title": "Portfolio Moment 26",
-        "alt": "Portfolio Moment 26",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980716747.jpg",
-        "title": "Portfolio Moment 27",
-        "alt": "Portfolio Moment 27",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980721796.jpg",
-        "title": "Portfolio Moment 28",
-        "alt": "Portfolio Moment 28",
-        "caption": "",
-        "category": "Moments"
-    },
-    {
-        "src": "assets/images/portfolio/1749980734650.jpg",
-        "title": "Portfolio Moment 29",
-        "alt": "Portfolio Moment 29",
-        "caption": "",
-        "category": "Moments"
+        "category": "university",
+        "titleEn": "Singha Park Chiang Rai Excursion 01",
+        "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 01",
+        "captionEn": "Group photo in front of the Singha Park sign and yellow flower fields.",
+        "captionTh": "ถ่ายภาพหมู่หน้าป้ายสิงห์ปาร์ค เชียงราย ท่ามกลางทุ่งดอกไม้สีเหลือง"
     },
     {
         "src": "assets/images/portfolio/1749980745812.jpg",
-        "title": "Portfolio Moment 30",
-        "alt": "Portfolio Moment 30",
-        "caption": "",
-        "category": "Moments"
+        "category": "university",
+        "titleEn": "Wat Rong Khun (White Temple) Visit 01",
+        "titleTh": "เยี่ยมชมความงดงามวัดร่องขุ่น 01",
+        "captionEn": "Walking alongside international students admiring the intricate white spires of Wat Rong Khun.",
+        "captionTh": "นำนักศึกษาต่างชาติชมความวิจิตรงดงามของพระอุโบสถสีขาว วัดร่องขุ่น"
+    },
+    {
+        "src": "assets/images/portfolio/1749980678905.jpg",
+        "category": "university",
+        "titleEn": "Baan Dam Museum Cultural Tour 01",
+        "titleTh": "นำชมพิพิธภัณฑ์บ้านดำ เชียงราย 01",
+        "captionEn": "Group photo in front of the iconic dark Lanna pavilion at Baan Dam Museum (Black House) with international students.",
+        "captionTh": "ถ่ายภาพหมู่หน้าหอศิลป์สถาปัตยกรรมล้านนา พิพิธภัณฑ์บ้านดำ ร่วมกับนักศึกษาต่างชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/1749980701304.jpg",
+        "category": "university",
+        "titleEn": "Introducing Northern Thai Khao Soi",
+        "titleTh": "แนะนำเมนูข้าวซอย อาหารพื้นเมืองล้านนา",
+        "captionEn": "Presenting bowls of Northern Thai Khao Soi alongside fellow MFU student staff.",
+        "captionTh": "แนะนำและเสิร์ฟเมนูข้าวซอยเอกลักษณ์อาหารเหนือร่วมกับเพื่อนทีมสตาฟฟ์ มฟล."
+    },
+    {
+        "src": "assets/images/portfolio/aims-2022-participant.jpg",
+        "category": "awards",
+        "titleEn": "AIMS 2022 Virtual Workshop Certificate",
+        "titleTh": "เกียรติบัตรผู้เข้าร่วม AIMS Virtual Workshop 2022",
+        "captionEn": "Certificate of Participation from Mae Fah Luang University for 'Empowering Young Change-Makers on SDGs'.",
+        "captionTh": "เกียรติบัตรการเข้าร่วมโครงการนานาชาติ AIMS Student Virtual Workshop หัวข้อ SDGs"
+    },
+    {
+        "src": "assets/images/portfolio/ams-sdgs-05.png",
+        "category": "awards",
+        "titleEn": "AIMS SDGs Workshop — MFU Recognition Slide",
+        "titleTh": "ประกาศเกียรติคุณจากมหาวิทยาลัยแม่ฟ้าหลวง เวที AIMS SDGs",
+        "captionEn": "Official Mae Fah Luang University virtual recognition ceremony closing the AIMS SDGs workshop.",
+        "captionTh": "พิธีปิดและประกาศเกียรติบัตรออนไลน์ในโครงการ AIMS Student Virtual Workshop"
+    },
+    {
+        "src": "assets/images/portfolio/being-a-liaison-for-paccon-2023.jpg",
+        "category": "workshops",
+        "titleEn": "Liaison Officer — PACCON 2023 Conference",
+        "titleTh": "เจ้าหน้าที่ประสานงานนานาชาติ (Liaison) งาน PACCON 2023",
+        "captionEn": "Serving as liaison officer assisting distinguished international guests at PACCON 2023.",
+        "captionTh": "ดูแลและประสานงานต้อนรับแขกผู้ทรงคุณวุฒินานาชาติในงานประชุมวิชาการ PACCON 2023"
+    },
+    {
+        "src": "assets/images/portfolio/being-a-staff-at-signing-activity-01.jpg",
+        "category": "university",
+        "titleEn": "University MOU Signing Ceremony Staff 01",
+        "titleTh": "สตาฟฟ์พิธีลงนามความร่วมมือทางวิชาการ 01",
+        "captionEn": "Assisting executive protocol at an official university MOU signing ceremony with university leadership.",
+        "captionTh": "ปฏิบัติหน้าที่ต้อนรับและดูแลความเรียบร้อยในพิธีลงนามความร่วมมือร่วมกับคณะผู้บริหารมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/being-a-staff-at-signing-activity-02-with-the-president-and-vice-president.jpg",
+        "category": "university",
+        "titleEn": "University MOU Signing Ceremony Staff ",
+        "titleTh": "สตาฟฟ์พิธีลงนามความร่วมมือทางวิชาการ ",
+        "captionEn": "Assisting executive protocol at an official university MOU signing ceremony with university leadership.",
+        "captionTh": "ปฏิบัติหน้าที่ต้อนรับและดูแลความเรียบร้อยในพิธีลงนามความร่วมมือร่วมกับคณะผู้บริหารมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/being-a-thai-eng-buddy.jpg",
+        "category": "university",
+        "titleEn": "Thai–English Student Buddy Program",
+        "titleTh": "โครงการบัดดี้แลกเปลี่ยนภาษา ไทย–อังกฤษ",
+        "captionEn": "Mentoring and befriending international students through the campus Thai–English Buddy program.",
+        "captionTh": "เป็นบัดดี้ช่วยเหลือนักศึกษาต่างชาติในการปรับตัวและแลกเปลี่ยนภาษาในรั้วมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/being-a-thai-eng-mc-for-an-international-students-activities.jpg",
+        "category": "workshops",
+        "titleEn": "Bilingual Thai–English MC — International Student Event",
+        "titleTh": "พิธีกรสองภาษา ไทย–อังกฤษ กิจกรรมนักศึกษานานาชาติ",
+        "captionEn": "Emceeing in both Thai and English to bridge local and international university students.",
+        "captionTh": "ทำหน้าที่พิธีกรสองภาษา ไทย–อังกฤษ เชื่อมโยงบรรยากาศระหว่างนักศึกษาไทยและต่างชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/being-a-volunteer01.jpg",
+        "category": "university",
+        "titleEn": "Campus Activity Volunteer",
+        "titleTh": "อาสาสมัครกิจกรรมมหาวิทยาลัย",
+        "captionEn": "Volunteering behind the scenes to support student community events on campus.",
+        "captionTh": "ร่วมเป็นอาสาสมัครสนับสนุนการจัดกิจกรรมเพื่อสังคมและนักศึกษาภายในมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/being-an-english-mc-for-aa-map.jpg",
+        "category": "workshops",
+        "titleEn": "English MC — AA-MAP Networking Space (Networking Space Group)",
+        "titleTh": "พิธีกรภาษาอังกฤษงาน AA-MAP Networking Space (ภาพรวมกิจกรรม)",
+        "captionEn": "Serving as bilingual English Master of Ceremonies for the Australia Awards / AA-MAP Networking Space.",
+        "captionTh": "ทำหน้าที่พิธีกรดำเนินรายการภาษาอังกฤษในงาน AA-MAP Networking Space ร่วมกับเครือข่ายนานาชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/chiangrai-discovery-2024.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Discovery Cultural Tour 2024",
+        "titleTh": "สตาฟฟ์นำเที่ยววัฒนธรรม Chiang Rai Discovery 2024",
+        "captionEn": "Guiding international exchange students through Chiang Rai landmarks and cultural sites.",
+        "captionTh": "นำคณะนักศึกษาแลกเปลี่ยนนานาชาติท่องเที่ยวเรียนรู้วัฒนธรรมในจังหวัดเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc01.jpg",
+        "category": "workshops",
+        "titleEn": "Dormitory Committee — English MC 01",
+        "titleTh": "พิธีกรภาษาอังกฤษ คณะกรรมการหอพัก 01",
+        "captionEn": "Hosting evening university dormitory activities as English Master of Ceremonies.",
+        "captionTh": "ดำเนินรายการภาคภาษาอังกฤษในกิจกรรมนักศึกษาหอพักของมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc02.jpg",
+        "category": "workshops",
+        "titleEn": "Dormitory Committee — English MC 02",
+        "titleTh": "พิธีกรภาษาอังกฤษ คณะกรรมการหอพัก 02",
+        "captionEn": "Hosting evening university dormitory activities as English Master of Ceremonies.",
+        "captionTh": "ดำเนินรายการภาคภาษาอังกฤษในกิจกรรมนักศึกษาหอพักของมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc03.jpg",
+        "category": "workshops",
+        "titleEn": "Dormitory Committee — English MC 03",
+        "titleTh": "พิธีกรภาษาอังกฤษ คณะกรรมการหอพัก 03",
+        "captionEn": "Hosting evening university dormitory activities as English Master of Ceremonies.",
+        "captionTh": "ดำเนินรายการภาคภาษาอังกฤษในกิจกรรมนักศึกษาหอพักของมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/dorm-commitee-ceritifcate.jpg",
+        "category": "awards",
+        "titleEn": "Dormitory Committee Certificate",
+        "titleTh": "เกียรติบัตรคณะกรรมการหอพักนักศึกษา",
+        "captionEn": "Recognized for service and student community leadership as part of the university Dormitory Committee.",
+        "captionTh": "เกียรติบัตรการปฏิบัติหน้าที่คณะกรรมการหอพักและดูแลกิจกรรมนักศึกษาในมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/interpreter-doi-tung-2.jpg",
+        "category": "workshops",
+        "titleEn": "Official Roundtable Interpreter — Doi Tung 02",
+        "titleTh": "ล่ามแปลภาษาในการประชุม ณ ดอยตุง 02",
+        "captionEn": "Providing Thai–English consecutive interpretation during an official roundtable conference at Doi Tung.",
+        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาไทย–อังกฤษในการประชุมหารืออย่างเป็นทางการ ณ ดอยตุง"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students01.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 01",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 01",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students02.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 02",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 02",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students03.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 03",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 03",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students04.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 04",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 04",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students05.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 05",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 05",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students06.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 06",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 06",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-international-students07.jpg",
+        "category": "university",
+        "titleEn": "International Students Airport Pick-Up 07",
+        "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 07",
+        "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-taiwanese-students01.jpg",
+        "category": "university",
+        "titleEn": "Taiwanese Exchange Students Host Staff 01",
+        "titleTh": "สตาฟฟ์ต้อนรับและดูแลนักศึกษาแลกเปลี่ยนจากไต้หวัน 01",
+        "captionEn": "Welcoming and hosting visiting Taiwanese university students during their exchange in Chiang Rai.",
+        "captionTh": "ให้การต้อนรับและดูแลคณะนักศึกษาแลกเปลี่ยนจากไต้หวันตลอดระยะเวลาโครงการ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-taiwanese-students02.jpg",
+        "category": "university",
+        "titleEn": "Taiwanese Exchange Students Host Staff 02",
+        "titleTh": "สตาฟฟ์ต้อนรับและดูแลนักศึกษาแลกเปลี่ยนจากไต้หวัน 02",
+        "captionEn": "Welcoming and hosting visiting Taiwanese university students during their exchange in Chiang Rai.",
+        "captionTh": "ให้การต้อนรับและดูแลคณะนักศึกษาแลกเปลี่ยนจากไต้หวันตลอดระยะเวลาโครงการ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-taiwanese-students03.jpg",
+        "category": "university",
+        "titleEn": "Taiwanese Exchange Students Host Staff 03",
+        "titleTh": "สตาฟฟ์ต้อนรับและดูแลนักศึกษาแลกเปลี่ยนจากไต้หวัน 03",
+        "captionEn": "Welcoming and hosting visiting Taiwanese university students during their exchange in Chiang Rai.",
+        "captionTh": "ให้การต้อนรับและดูแลคณะนักศึกษาแลกเปลี่ยนจากไต้หวันตลอดระยะเวลาโครงการ"
+    },
+    {
+        "src": "assets/images/portfolio/pick-up-taiwanese-students04.jpg",
+        "category": "university",
+        "titleEn": "Taiwanese Exchange Students Host Staff 04",
+        "titleTh": "สตาฟฟ์ต้อนรับและดูแลนักศึกษาแลกเปลี่ยนจากไต้หวัน 04",
+        "captionEn": "Welcoming and hosting visiting Taiwanese university students during their exchange in Chiang Rai.",
+        "captionTh": "ให้การต้อนรับและดูแลคณะนักศึกษาแลกเปลี่ยนจากไต้หวันตลอดระยะเวลาโครงการ"
+    },
+    {
+        "src": "assets/images/portfolio/staff-chiangrai-discovery-2025-01.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Discovery Cultural Tour 2025 01",
+        "titleTh": "สตาฟฟ์นำเที่ยววัฒนธรรม Chiang Rai Discovery 2025 01",
+        "captionEn": "Guiding international exchange students through Chiang Rai landmarks and cultural sites.",
+        "captionTh": "นำคณะนักศึกษาแลกเปลี่ยนนานาชาติท่องเที่ยวเรียนรู้วัฒนธรรมในจังหวัดเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-chiangrai-discovery-international-students-being-a-tour-guide-chiang-rai-tour-01.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Discovery Cultural Tour 01",
+        "titleTh": "สตาฟฟ์นำเที่ยววัฒนธรรม Chiang Rai Discovery 01",
+        "captionEn": "Guiding international exchange students through Chiang Rai landmarks and cultural sites.",
+        "captionTh": "นำคณะนักศึกษาแลกเปลี่ยนนานาชาติท่องเที่ยวเรียนรู้วัฒนธรรมในจังหวัดเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-chiangrai-discovery-international-students-being-a-tour-guide-chiang-rai-tour-02.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Discovery Cultural Tour 02",
+        "titleTh": "สตาฟฟ์นำเที่ยววัฒนธรรม Chiang Rai Discovery 02",
+        "captionEn": "Guiding international exchange students through Chiang Rai landmarks and cultural sites.",
+        "captionTh": "นำคณะนักศึกษาแลกเปลี่ยนนานาชาติท่องเที่ยวเรียนรู้วัฒนธรรมในจังหวัดเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-chiangrai-tour-2024-01.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Discovery Cultural Tour 2024 01",
+        "titleTh": "สตาฟฟ์นำเที่ยววัฒนธรรม Chiang Rai Discovery 2024 01",
+        "captionEn": "Guiding international exchange students through Chiang Rai landmarks and cultural sites.",
+        "captionTh": "นำคณะนักศึกษาแลกเปลี่ยนนานาชาติท่องเที่ยวเรียนรู้วัฒนธรรมในจังหวัดเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-christmas-2023.jpg",
+        "category": "university",
+        "titleEn": "Campus Christmas Celebration Staff 2023",
+        "titleTh": "สตาฟฟ์จัดงานคริสต์มาสนานาชาติ 2023",
+        "captionEn": "Organizing festive cross-cultural Christmas activities for university students.",
+        "captionTh": "ร่วมจัดกิจกรรมเฉลิมฉลองเทศกาลคริสต์มาสสร้างสีสันแก่นักศึกษาไทยและต่างชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour01.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 01",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 01",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour02.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 02",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 02",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour03.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 03",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 03",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour04.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 04",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 04",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour05.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 05",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 05",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour06.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 06",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 06",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour07.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 07",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 07",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour08.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 08",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 08",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour09.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 09",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 09",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour10.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 10",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 10",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour11.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 11",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 11",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour12.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 12",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 12",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour14.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 14",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 14",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour15.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 15",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 15",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour16.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 16",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 16",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour17.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 17",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 17",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour18.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 18",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 18",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-female-ambassador-campus-tour19.jpg",
+        "category": "university",
+        "titleEn": "Ambassador Campus Tour Staff 19",
+        "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 19",
+        "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/staff-food-exchange-01.jpg",
+        "category": "university",
+        "titleEn": "International Cultural Food Exchange Staff",
+        "titleTh": "สตาฟฟ์กิจกรรมแลกเปลี่ยนวัฒนธรรมอาหารนานาชาติ",
+        "captionEn": "Supporting student food booths celebrating culinary traditions from around the world.",
+        "captionTh": "สนับสนุนกิจกรรมแลกเปลี่ยนวัฒนธรรมผ่านเมนูอาหารจากหลากหลายประเทศ"
+    },
+    {
+        "src": "assets/images/portfolio/staff-holloween-both-2023.jpg",
+        "category": "university",
+        "titleEn": "Halloween Activity Booth Staff 2023",
+        "titleTh": "สตาฟฟ์บูธกิจกรรมฮาโลวีน 2023",
+        "captionEn": "Running an interactive themed booth during the university Halloween festival.",
+        "captionTh": "ดูแลและจัดกิจกรรมประจำบูธในงานเทศกาลฮาโลวีนของมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-human-trafficing-being-an-eng-interpreter01.jpg",
+        "category": "workshops",
+        "titleEn": "Anti-Human Trafficking Session — English Interpreter 01",
+        "titleTh": "ล่ามภาษาอังกฤษโครงการอบรมต่อต้านการค้ามนุษย์ 01",
+        "captionEn": "Supporting cross-language communication as English interpreter during an awareness seminar.",
+        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาอังกฤษเพื่อสนับสนุนการสื่อสารในกิจกรรมอบรมและเสวนา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-human-trafficing-being-an-eng-interpreter02-2.jpg",
+        "category": "workshops",
+        "titleEn": "Anti-Human Trafficking Session — English Interpreter 02 (Alt)",
+        "titleTh": "ล่ามภาษาอังกฤษโครงการอบรมต่อต้านการค้ามนุษย์ 02 (มุมเพิ่มเติม)",
+        "captionEn": "Supporting cross-language communication as English interpreter during an awareness seminar.",
+        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาอังกฤษเพื่อสนับสนุนการสื่อสารในกิจกรรมอบรมและเสวนา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-human-trafficing-being-an-eng-interpreter02.jpg",
+        "category": "workshops",
+        "titleEn": "Anti-Human Trafficking Session — English Interpreter 02",
+        "titleTh": "ล่ามภาษาอังกฤษโครงการอบรมต่อต้านการค้ามนุษย์ 02",
+        "captionEn": "Supporting cross-language communication as English interpreter during an awareness seminar.",
+        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาอังกฤษเพื่อสนับสนุนการสื่อสารในกิจกรรมอบรมและเสวนา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-international-students-mahidol-being-a-tour-guide.jpg",
+        "category": "university",
+        "titleEn": "Mahidol International Students Visit — Campus Tour Guide",
+        "titleTh": "ต้อนรับนักศึกษานานาชาติ ม.มหิดล — ผู้นำชมวิทยาเขต",
+        "captionEn": "Hosting visiting international students from Mahidol University as tour guide and interpreter.",
+        "captionTh": "ต้อนรับคณะนักศึกษานานาชาติจากมหาวิทยาลัยมหิดลในฐานะผู้นำชมและล่ามแปลภาษา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-international-students-mahidol-being-an-interpreter01.jpg",
+        "category": "workshops",
+        "titleEn": "Mahidol International Students Visit — Interpreter 01",
+        "titleTh": "ต้อนรับนักศึกษานานาชาติ ม.มหิดล — ล่ามแปลภาษา 01",
+        "captionEn": "Hosting visiting international students from Mahidol University as tour guide and interpreter.",
+        "captionTh": "ต้อนรับคณะนักศึกษานานาชาติจากมหาวิทยาลัยมหิดลในฐานะผู้นำชมและล่ามแปลภาษา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-international-students-mahidol-being-an-interpreter02.jpg",
+        "category": "workshops",
+        "titleEn": "Mahidol International Students Visit — Interpreter 02",
+        "titleTh": "ต้อนรับนักศึกษานานาชาติ ม.มหิดล — ล่ามแปลภาษา 02",
+        "captionEn": "Hosting visiting international students from Mahidol University as tour guide and interpreter.",
+        "captionTh": "ต้อนรับคณะนักศึกษานานาชาติจากมหาวิทยาลัยมหิดลในฐานะผู้นำชมและล่ามแปลภาษา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-members-international-students-mahidol.jpg",
+        "category": "university",
+        "titleEn": "Mahidol International Students Visit — Staff Team",
+        "titleTh": "ต้อนรับนักศึกษานานาชาติ ม.มหิดล — ทีมสตาฟฟ์ต้อนรับ",
+        "captionEn": "Hosting visiting international students from Mahidol University as tour guide and interpreter.",
+        "captionTh": "ต้อนรับคณะนักศึกษานานาชาติจากมหาวิทยาลัยมหิดลในฐานะผู้นำชมและล่ามแปลภาษา"
+    },
+    {
+        "src": "assets/images/portfolio/staff-orientation-international-students-being-a-tour-guide-campus-tour.jpg",
+        "category": "university",
+        "titleEn": "International Student Orientation — Campus Tour Guide",
+        "titleTh": "ผู้นำชมวิทยาเขต งานปฐมนิเทศนักศึกษาต่างชาติ",
+        "captionEn": "Leading orientation campus tours to introduce new international students to university life.",
+        "captionTh": "นำชมสถานที่สำคัญและแนะนำการใช้ชีวิตในมหาวิทยาลัยแก่นักศึกษาต่างชาติรุ่นใหม่"
+    },
+    {
+        "src": "assets/images/portfolio/staff-taiwanese-students-being-a-staff-taking-care-of-them.jpg",
+        "category": "university",
+        "titleEn": "Taiwanese Exchange Students Host Staff",
+        "titleTh": "สตาฟฟ์ต้อนรับและดูแลนักศึกษาแลกเปลี่ยนจากไต้หวัน",
+        "captionEn": "Welcoming and hosting visiting Taiwanese university students during their exchange in Chiang Rai.",
+        "captionTh": "ให้การต้อนรับและดูแลคณะนักศึกษาแลกเปลี่ยนจากไต้หวันตลอดระยะเวลาโครงการ"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-01.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — English MC & Organizer 01",
+        "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 01",
+        "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-02.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — English MC & Organizer 02",
+        "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 02",
+        "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-03.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — English MC & Organizer 03",
+        "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 03",
+        "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-04.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — English MC & Organizer 04",
+        "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 04",
+        "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-05.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — English MC & Organizer 05",
+        "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 05",
+        "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-06.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — English MC & Organizer 06",
+        "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 06",
+        "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-cultural-workshop-tag.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — Organizer Badge",
+        "titleTh": "บัตรสตาฟฟ์ผู้จัดงาน Thai Cultural Workshop",
+        "captionEn": "Official organizer pass from the university Thai Cultural Workshop.",
+        "captionTh": "บัตรประจำตัวทีมงานผู้จัดกิจกรรม Thai Cultural Workshop"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-lanna-02.jpg",
+        "category": "university",
+        "titleEn": "Thai Lanna Cultural Showcase Staff 02",
+        "titleTh": "สตาฟฟ์กิจกรรมสืบสานวัฒนธรรมล้านนา 02",
+        "captionEn": "Representing Northern Thai Lanna heritage during a campus cultural showcase.",
+        "captionTh": "ร่วมจัดแสดงและเผยแพร่อัตลักษณ์วัฒนธรรมไทยล้านนาในกิจกรรมมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/staff-thai-lanna.webp",
+        "category": "university",
+        "titleEn": "Thai Lanna Cultural Showcase Staff",
+        "titleTh": "สตาฟฟ์กิจกรรมสืบสานวัฒนธรรมล้านนา",
+        "captionEn": "Representing Northern Thai Lanna heritage during a campus cultural showcase.",
+        "captionTh": "ร่วมจัดแสดงและเผยแพร่อัตลักษณ์วัฒนธรรมไทยล้านนาในกิจกรรมมหาวิทยาลัย"
+    },
+    {
+        "src": "assets/images/portfolio/teaching-english-02.jpg",
+        "category": "workshops",
+        "titleEn": "Elementary School Volunteer English Teaching 02",
+        "titleTh": "อาสาสมัครสอนภาษาอังกฤษโรงเรียนประถม 02",
+        "captionEn": "Designing and leading interactive classroom English games and lessons for elementary school students.",
+        "captionTh": "ออกแบบและจัดกิจกรรมสอนภาษาอังกฤษแบบมีส่วนร่วมให้แก่นักเรียนระดับประถมศึกษา"
+    },
+    {
+        "src": "assets/images/portfolio/thai-cultural-workshop-surroudning.jpg",
+        "category": "workshops",
+        "titleEn": "Thai Cultural Workshop — Venue & Atmosphere",
+        "titleTh": "บรรยากาศภายในงาน Thai Cultural Workshop",
+        "captionEn": "Behind-the-scenes setup and cultural activity stations prepared for international guests.",
+        "captionTh": "บรรยากาศการจัดเตรียมสถานที่และฐานกิจกรรมวัฒนธรรมไทยสำหรับผู้เข้าร่วมนานาชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop01.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 01",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 01",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop02.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 02",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 02",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop03.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 03",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 03",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop04.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 04",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 04",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop05.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 05",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 05",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop06.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 06",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 06",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop07.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 07",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 07",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop08-2.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 08 (Alt)",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 08 (มุมเพิ่มเติม)",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop08.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 08",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 08",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/young-ambassador-workshop09.jpg",
+        "category": "workshops",
+        "titleEn": "Young Ambassador Workshop 09",
+        "titleTh": "เวิร์กชอปทูตเยาวชน 09",
+        "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+    },
+    {
+        "src": "assets/images/portfolio/1700063617837.jpg",
+        "category": "university",
+        "titleEn": "International Students Cafe Meetup",
+        "titleTh": "พบปะต้อนรับนักศึกษาต่างชาติที่คาเฟ่",
+        "captionEn": "Hosting international exchange students over a casual welcome meetup in Chiang Rai.",
+        "captionTh": "ต้อนรับและพูดคุยแลกเปลี่ยนวัฒนธรรมกับนักศึกษาต่างชาติในบรรยากาศเป็นกันเองที่เชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1700063647345.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Airport Arrival Welcome 01",
+        "titleTh": "ต้อนรับนักศึกษาต่างชาติ ณ สนามบินเชียงราย 01",
+        "captionEn": "Greeting arriving international exchange students with a welcome sign at Chiang Rai International Airport.",
+        "captionTh": "ถือป้ายต้อนรับนักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาถึงท่าอากาศยานแม่ฟ้าหลวง เชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1700063650345.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Airport Arrival Welcome 02",
+        "titleTh": "ต้อนรับนักศึกษาต่างชาติ ณ สนามบินเชียงราย 02",
+        "captionEn": "Group photo with newly arrived international students and MFU student hosts at the airport.",
+        "captionTh": "ถ่ายภาพร่วมกับกลุ่มนักศึกษาแลกเปลี่ยนนานาชาติและทีมสตาฟฟ์ต้อนรับที่สนามบิน"
+    },
+    {
+        "src": "assets/images/portfolio/1749980679854.jpg",
+        "category": "university",
+        "titleEn": "Baan Dam Museum Cultural Tour 02",
+        "titleTh": "นำชมพิพิธภัณฑ์บ้านดำ เชียงราย 02",
+        "captionEn": "Guiding exchange students through Chiang Rai's Baan Dam Museum as MFU cultural tour staff.",
+        "captionTh": "ปฏิบัติหน้าที่สตาฟฟ์นำชมและแลกเปลี่ยนเรื่องราวศิลปะล้านนา ณ พิพิธภัณฑ์บ้านดำ"
+    },
+    {
+        "src": "assets/images/portfolio/1749980686129.jpg",
+        "category": "university",
+        "titleEn": "Baan Dam Museum — Main Hall Guide 01",
+        "titleTh": "นำชมโถงจัดแสดงหลัก พิพิธภัณฑ์บ้านดำ 01",
+        "captionEn": "Leading international students inside the grand wooden exhibition hall of Baan Dam Museum.",
+        "captionTh": "นำนักศึกษาต่างชาติชมงานศิลปะและประติมากรรมภายในวิหารไม้หลัก พิพิธภัณฑ์บ้านดำ"
+    },
+    {
+        "src": "assets/images/portfolio/1749980687294.jpg",
+        "category": "university",
+        "titleEn": "Baan Dam Museum — Main Hall Guide 02",
+        "titleTh": "นำชมโถงจัดแสดงหลัก พิพิธภัณฑ์บ้านดำ 02",
+        "captionEn": "Sharing Northern Thai art history and cultural stories inside Baan Dam Museum.",
+        "captionTh": "บรรยายและดูแลคณะนักศึกษาต่างชาติระหว่างเยี่ยมชมโถงจัดแสดง พิพิธภัณฑ์บ้านดำ"
+    },
+    {
+        "src": "assets/images/portfolio/1749980688010.jpg",
+        "category": "university",
+        "titleEn": "Baan Dam Museum — Main Hall Guide 03",
+        "titleTh": "นำชมโถงจัดแสดงหลัก พิพิธภัณฑ์บ้านดำ 03",
+        "captionEn": "MFU student tour staff escorting international guests through the museum gallery.",
+        "captionTh": "ทีมสตาฟฟ์นักศึกษามหาวิทยาลัยแม่ฟ้าหลวงดูแลคณะนักศึกษาแลกเปลี่ยนภายในพิพิธภัณฑ์"
+    },
+    {
+        "src": "assets/images/portfolio/1749980693399.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Cultural Dining Meetup 01",
+        "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 01",
+        "captionEn": "Celebrating Northern Thai cuisine together with exchange students and MFU red-vest staff.",
+        "captionTh": "ถ่ายภาพหมู่กับนักศึกษาต่างชาติและทีมสตาฟฟ์เสื้อกั๊กแดงระหว่างมื้ออาหารพื้นเมืองเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980694055.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Cultural Dining Meetup 02",
+        "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 02",
+        "captionEn": "Cross-cultural lunch gathering during the Chiang Rai Discovery student trip.",
+        "captionTh": "บรรยากาศความประทับใจมื้อกลางวันในทริปเรียนรู้วัฒนธรรมเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980695107.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Cultural Dining Meetup 03",
+        "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 03",
+        "captionEn": "Sharing smiles and local dishes with international peers.",
+        "captionTh": "แลกเปลี่ยนวัฒนธรรมการกินและรอยยิ้มร่วมกับเพื่อนนักศึกษาต่างชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/1749980695767.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Cultural Dining Meetup 04",
+        "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 04",
+        "captionEn": "Group snapshot with MFU student hosts and international visitors.",
+        "captionTh": "ภาพความทรงจำร่วมกับคณะนักศึกษาต่างชาติและทีมงานดูแล"
+    },
+    {
+        "src": "assets/images/portfolio/1749980696513.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Cultural Dining Meetup 05",
+        "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 05",
+        "captionEn": "Wrapping up lunch before continuing the Chiang Rai cultural itinerary.",
+        "captionTh": "ปิดท้ายมื้ออาหารพื้นเมืองก่อนออกเดินทางไปยังสถานที่ท่องเที่ยวเชิงวัฒนธรรมถัดไป"
+    },
+    {
+        "src": "assets/images/portfolio/1749980702950.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Tea Tasting Experience 01",
+        "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 01",
+        "captionEn": "Hosting international students around a scenic wooden tasting table in Chiang Rai.",
+        "captionTh": "ต้อนรับนักศึกษาต่างชาติร่วมชิมชาท้องถิ่นท่ามกลางบรรยากาศธรรมชาติเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980704019.jpg",
+        "category": "university",
+        "titleEn": "Garden Cafe Cultural Exchange",
+        "titleTh": "แลกเปลี่ยนวัฒนธรรม ณ คาเฟ่กลางสวน",
+        "captionEn": "Relaxed outdoor group conversation with international students and MFU staff.",
+        "captionTh": "พูดคุยแลกเปลี่ยนมุมมองกับนักศึกษาต่างชาติในบรรยากาศกลางแจ้งร่มรื่น"
+    },
+    {
+        "src": "assets/images/portfolio/1749980704701.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Tea Tasting Experience 02",
+        "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 02",
+        "captionEn": "Raising tea cups together during the Chiang Rai tea plantation cafe visit.",
+        "captionTh": "ยกแก้วชาเชียร์ร่วมกันระหว่างทริปเยี่ยมชมไร่ชาและคาเฟ่เชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980705397.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Tea Tasting Experience 03",
+        "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 03",
+        "captionEn": "Sampling signature Chiang Rai teas with exchange students.",
+        "captionTh": "ลิ้มรสชาขึ้นชื่อของจังหวัดเชียงรายร่วมกับคณะนักศึกษาแลกเปลี่ยน"
+    },
+    {
+        "src": "assets/images/portfolio/1749980706125.jpg",
+        "category": "university",
+        "titleEn": "Chiang Rai Tea Tasting Experience 04",
+        "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 04",
+        "captionEn": "Group moment at the tea tasting counter in Chiang Rai.",
+        "captionTh": "ภาพหมู่เป็นที่ระลึก ณ โต๊ะชิมชาเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980711863.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Chiang Rai Excursion 02",
+        "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 02",
+        "captionEn": "Exchange students and MFU hosts enjoying the open hills of Singha Park.",
+        "captionTh": "บรรยากาศความสนุกสนานของนักศึกษาแลกเปลี่ยนและทีมสตาฟฟ์ที่สิงห์ปาร์ค"
+    },
+    {
+        "src": "assets/images/portfolio/1749980712976.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Chiang Rai Excursion 03",
+        "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 03",
+        "captionEn": "Capturing team spirit during the Chiang Rai cultural sightseeing day.",
+        "captionTh": "เก็บภาพความประทับใจร่วมกันในวันทัศนศึกษาจังหวัดเชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980713815.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Chiang Rai Excursion 04",
+        "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 04",
+        "captionEn": "Group celebration at Singha Park with international student friends.",
+        "captionTh": "ถ่ายภาพหมู่ร่วมกับเพื่อนนักศึกษาต่างชาติ ณ สิงห์ปาร์ค เชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980714505.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Chiang Rai Excursion 05",
+        "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 05",
+        "captionEn": "All smiles with the Chiang Rai Discovery tour group at Singha Park.",
+        "captionTh": "รอยยิ้มของคณะทริป Chiang Rai Discovery ณ สิงห์ปาร์ค"
+    },
+    {
+        "src": "assets/images/portfolio/1749980715244.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Farm Tour Tram 01",
+        "titleTh": "นั่งรถรางชมธรรมชาติ สิงห์ปาร์ค 01",
+        "captionEn": "Riding the open-air tour tram across Singha Park with international students.",
+        "captionTh": "นั่งรถรางชมวิวทิวทัศน์รอบไร่สิงห์ปาร์คร่วมกับกลุ่มนักศึกษาต่างชาติ"
+    },
+    {
+        "src": "assets/images/portfolio/1749980716045.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Farm Tour Tram 02",
+        "titleTh": "นั่งรถรางชมธรรมชาติ สิงห์ปาร์ค 02",
+        "captionEn": "Guiding students along the scenic farm tram loop.",
+        "captionTh": "ดูแลและแนะนำจุดชมวิวต่าง ๆ ระหว่างนั่งรถรางชมสวน"
+    },
+    {
+        "src": "assets/images/portfolio/1749980716747.jpg",
+        "category": "university",
+        "titleEn": "Singha Park Farm Tour Tram 03",
+        "titleTh": "นั่งรถรางชมธรรมชาติ สิงห์ปาร์ค 03",
+        "captionEn": "On-board group selfie during the Singha Park farm tour.",
+        "captionTh": "เซลฟี่หมู่บนรถรางนำเที่ยวสิงห์ปาร์ค เชียงราย"
+    },
+    {
+        "src": "assets/images/portfolio/1749980721796.jpg",
+        "category": "university",
+        "titleEn": "Wat Rong Khun (White Temple) Briefing",
+        "titleTh": "นำชมและบรรยายหน้าวัดร่องขุ่น เชียงราย",
+        "captionEn": "Introducing the architectural symbolism of Wat Rong Khun before entering the temple grounds.",
+        "captionTh": "บรรยายประวัติและสถาปัตยกรรมวัดร่องขุ่นให้นักศึกษาต่างชาติก่อนเข้าชม"
+    },
+    {
+        "src": "assets/images/portfolio/1749980734650.jpg",
+        "category": "university",
+        "titleEn": "Wat Rong Khun — Group Orientation",
+        "titleTh": "แนะนำเส้นทางเข้าชมวัดร่องขุ่น",
+        "captionEn": "Coordinating the international student tour group at Wat Rong Khun.",
+        "captionTh": "ดูแลและประสานงานคณะนักศึกษาต่างชาติบริเวณหน้าวัดร่องขุ่น"
     },
     {
         "src": "assets/images/portfolio/1749980746563.jpg",
-        "title": "Portfolio Moment 31",
-        "alt": "Portfolio Moment 31",
-        "caption": "",
-        "category": "Moments"
+        "category": "university",
+        "titleEn": "Wat Rong Khun (White Temple) Visit 02",
+        "titleTh": "เยี่ยมชมความงดงามวัดร่องขุ่น 02",
+        "captionEn": "Sharing Thai contemporary art insights at Chiang Rai's iconic White Temple.",
+        "captionTh": "แลกเปลี่ยนมุมมองศิลปะร่วมสมัยไทย ณ วัดร่องขุ่น แลนด์มาร์กสำคัญของเชียงราย"
     },
     {
         "src": "assets/images/portfolio/1749980793128.jpg",
-        "title": "Portfolio Moment 32",
-        "alt": "Portfolio Moment 32",
-        "caption": "",
-        "category": "Moments"
+        "category": "university",
+        "titleEn": "Chiang Rai Nature & Campus Walk",
+        "titleTh": "เดินชมธรรมชาติและวัฒนธรรมเชียงราย",
+        "captionEn": "Escorting international students along a scenic tree-lined trail in Chiang Rai.",
+        "captionTh": "เดินนำคณะนักศึกษาต่างชาติชมเส้นทางธรรมชาติอันร่มรื่นในจังหวัดเชียงราย"
     }
 ];
 
   /* =========================================================================
-     2. Theme Controller (Dark / Light Mode)
+     Shared App State
+     ========================================================================= */
+  var currentLang = "en";
+
+  function t(key) {
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    return dict[key] || TRANSLATIONS.en[key] || key;
+  }
+
+  /* =========================================================================
+     3. Toast Feedback Helper
+     ========================================================================= */
+  var Toast = (function () {
+    var el = null;
+    var timer = null;
+
+    function show(message) {
+      if (!el) el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("is-visible");
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        el.classList.remove("is-visible");
+      }, 2600);
+    }
+
+    return { show: show };
+  })();
+
+  /* =========================================================================
+     4. Theme Controller (Dark Default)
      ========================================================================= */
   var Theme = (function () {
     var STORAGE_KEY = "portfolio-theme";
     var toggleButton = null;
 
     function getCurrentTheme() {
-      return document.documentElement.getAttribute("data-theme") === "dark"
-        ? "dark"
-        : "light";
+      return document.documentElement.getAttribute("data-theme") === "light"
+        ? "light"
+        : "dark";
     }
 
     function applyTheme(theme, persist) {
-      var normalized = theme === "dark" ? "dark" : "light";
+      var normalized = theme === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", normalized);
 
       if (toggleButton) {
@@ -928,9 +1356,7 @@
       if (persist) {
         try {
           localStorage.setItem(STORAGE_KEY, normalized);
-        } catch (e) {
-          // Ignore storage errors (e.g., private browsing restrictions)
-        }
+        } catch (e) {}
       }
     }
 
@@ -944,30 +1370,13 @@
           applyTheme(nextTheme, true);
         });
       }
-
-      if (window.matchMedia) {
-        var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-        var onMediaChange = function (event) {
-          try {
-            if (!localStorage.getItem(STORAGE_KEY)) {
-              applyTheme(event.matches ? "dark" : "light", false);
-            }
-          } catch (e) {
-            applyTheme(event.matches ? "dark" : "light", false);
-          }
-        };
-
-        if (typeof mediaQuery.addEventListener === "function") {
-          mediaQuery.addEventListener("change", onMediaChange);
-        }
-      }
     }
 
     return { init: init };
   })();
 
   /* =========================================================================
-     3. Navigation Controller
+     5. Navigation Controller
      ========================================================================= */
   var Navigation = (function () {
     var header = null;
@@ -977,7 +1386,6 @@
 
     function setMenuOpen(isOpen) {
       if (!menuButton || !mobileNav) return;
-
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.setAttribute(
         "aria-label",
@@ -1073,13 +1481,14 @@
   })();
 
   /* =========================================================================
-     4. Responsive Masonry Gallery, Category Filter & Lightbox Modal
+     6. Smart Visual Gallery, Bilingual Filters & Lightbox Modal
      ========================================================================= */
   var Gallery = (function () {
     var allItems = GALLERY_ITEMS;
-    var activeCategory = "All";
+    var activeCategory = "all";
     var visibleLimit = INITIAL_VISIBLE_COUNT;
     var filteredItems = allItems.slice();
+    var lightboxItems = allItems.slice();
     var activeIndex = -1;
     var lastFocusedElement = null;
     var touchStartX = null;
@@ -1098,29 +1507,28 @@
     var prevBtnEl = null;
     var nextBtnEl = null;
 
-    function resolveImagePath(src) {
-      if (!src) return "";
-      var normalized =
-        src.indexOf("/") !== -1 || src.indexOf("http") === 0
-          ? src
-          : GALLERY_FOLDER + src;
-      return encodeURI(normalized);
+    function getItemTitle(item) {
+      return currentLang === "th"
+        ? item.titleTh || item.titleEn || ""
+        : item.titleEn || item.titleTh || "";
     }
 
-    function getCategories() {
-      var counts = { All: allItems.length };
-      var order = ["All"];
-      allItems.forEach(function (item) {
-        var cat = item.category || "Other";
-        if (!counts[cat]) {
-          counts[cat] = 0;
-          order.push(cat);
-        }
-        counts[cat] += 1;
-      });
-      return order.map(function (name) {
-        return { name: name, count: counts[name] };
-      });
+    function getItemCaption(item) {
+      return currentLang === "th"
+        ? item.captionTh || item.captionEn || ""
+        : item.captionEn || item.captionTh || "";
+    }
+
+    function getCategoryLabel(catKey) {
+      var entry = CATEGORY_META[catKey] || CATEGORY_META.all;
+      return currentLang === "th" ? entry.th : entry.en;
+    }
+
+    function countByCategory(catKey) {
+      if (catKey === "all") return allItems.length;
+      return allItems.filter(function (item) {
+        return item.category === catKey;
+      }).length;
     }
 
     function createZoomBadge() {
@@ -1137,35 +1545,42 @@
       return badge;
     }
 
+    function updateFilteredItems() {
+      if (activeCategory === "all") {
+        filteredItems = allItems.slice();
+      } else {
+        filteredItems = allItems.filter(function (item) {
+          return item.category === activeCategory;
+        });
+      }
+    }
+
     function renderFilters() {
       if (!filtersEl) return;
       filtersEl.innerHTML = "";
 
-      var categories = getCategories();
-      if (categories.length <= 2) return;
-
       var fragment = document.createDocumentFragment();
-      categories.forEach(function (cat) {
+      CATEGORY_ORDER.forEach(function (catKey) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className =
-          "gallery-filter-btn" + (cat.name === activeCategory ? " is-active" : "");
+          "gallery-filter-btn" + (catKey === activeCategory ? " is-active" : "");
         btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", String(cat.name === activeCategory));
+        btn.setAttribute("aria-selected", String(catKey === activeCategory));
 
         var labelSpan = document.createElement("span");
-        labelSpan.textContent = cat.name;
+        labelSpan.textContent = getCategoryLabel(catKey);
 
         var countSpan = document.createElement("span");
         countSpan.className = "gallery-filter-count";
-        countSpan.textContent = String(cat.count);
+        countSpan.textContent = String(countByCategory(catKey));
 
         btn.appendChild(labelSpan);
         btn.appendChild(countSpan);
 
         btn.addEventListener("click", function () {
-          if (activeCategory === cat.name) return;
-          activeCategory = cat.name;
+          if (activeCategory === catKey) return;
+          activeCategory = catKey;
           visibleLimit = INITIAL_VISIBLE_COUNT;
           updateFilteredItems();
           renderFilters();
@@ -1176,16 +1591,6 @@
       });
 
       filtersEl.appendChild(fragment);
-    }
-
-    function updateFilteredItems() {
-      if (activeCategory === "All") {
-        filteredItems = allItems.slice();
-      } else {
-        filteredItems = allItems.filter(function (item) {
-          return item.category === activeCategory;
-        });
-      }
     }
 
     function renderControls(shownCount, totalCount) {
@@ -1202,7 +1607,9 @@
       var progress = document.createElement("p");
       progress.className = "gallery-progress";
       progress.textContent =
-        "Showing " + shownCount + " of " + totalCount + " photographs";
+        currentLang === "th"
+          ? "แสดง " + shownCount + " จากทั้งหมด " + totalCount + " ภาพ"
+          : "Showing " + shownCount + " of " + totalCount + " photographs";
 
       var remaining = totalCount - shownCount;
       var nextBatch = Math.min(LOAD_MORE_STEP, remaining);
@@ -1210,7 +1617,10 @@
       var loadMoreBtn = document.createElement("button");
       loadMoreBtn.type = "button";
       loadMoreBtn.className = "button button-primary";
-      loadMoreBtn.textContent = "Load " + nextBatch + " More";
+      loadMoreBtn.textContent =
+        currentLang === "th"
+          ? "โหลดเพิ่มอีก " + nextBatch + " ภาพ"
+          : "Load " + nextBatch + " More";
       loadMoreBtn.addEventListener("click", function () {
         visibleLimit += LOAD_MORE_STEP;
         renderGallery();
@@ -1219,7 +1629,10 @@
       var showAllBtn = document.createElement("button");
       showAllBtn.type = "button";
       showAllBtn.className = "button button-ghost";
-      showAllBtn.textContent = "Show All (" + totalCount + ")";
+      showAllBtn.textContent =
+        currentLang === "th"
+          ? "แสดงทั้งหมด (" + totalCount + ")"
+          : "Show All (" + totalCount + ")";
       showAllBtn.addEventListener("click", function () {
         visibleLimit = totalCount;
         renderGallery();
@@ -1239,14 +1652,20 @@
 
       if (countEl) {
         countEl.textContent =
-          total === 1 ? "1 Photograph" : total + " Photographs";
+          currentLang === "th"
+            ? total + " ภาพ"
+            : total === 1
+              ? "1 Photograph"
+              : total + " Photographs";
       }
 
       var fragment = document.createDocumentFragment();
 
       slice.forEach(function (item, index) {
-        var resolvedSrc = resolveImagePath(item.src);
-        var displayTitle = item.caption || item.title || item.alt || "Photograph " + (index + 1);
+        var resolvedSrc = encodeURI(item.src);
+        var title = getItemTitle(item);
+        var caption = getItemCaption(item);
+        var catLabel = getCategoryLabel(item.category);
 
         var figure = document.createElement("figure");
         figure.className =
@@ -1256,7 +1675,7 @@
         var button = document.createElement("button");
         button.type = "button";
         button.className = "gallery-trigger";
-        button.setAttribute("aria-label", "Enlarge image: " + displayTitle);
+        button.setAttribute("aria-label", title);
 
         var mediaWrap = document.createElement("span");
         mediaWrap.className = "gallery-media";
@@ -1264,7 +1683,7 @@
         var img = document.createElement("img");
         img.className = "gallery-image";
         img.src = resolvedSrc;
-        img.alt = item.alt || displayTitle;
+        img.alt = title;
         img.loading = "lazy";
         img.decoding = "async";
 
@@ -1272,63 +1691,53 @@
           mediaWrap.textContent = "";
           var fallback = document.createElement("span");
           fallback.className = "gallery-fallback";
-
-          var title = document.createElement("span");
-          title.className = "gallery-fallback-title";
-          title.textContent = "Image unavailable";
-
-          var pathNote = document.createElement("span");
-          pathNote.className = "gallery-fallback-path";
-          pathNote.textContent = item.src;
-
-          fallback.appendChild(title);
-          fallback.appendChild(pathNote);
+          fallback.textContent = item.src;
           mediaWrap.appendChild(fallback);
         });
 
         mediaWrap.appendChild(img);
 
         if (item.featured) {
-          var featuredBadge = document.createElement("span");
-          featuredBadge.className = "gallery-badge-featured";
-          featuredBadge.textContent = "Featured";
-          mediaWrap.appendChild(featuredBadge);
+          var badge = document.createElement("span");
+          badge.className = "gallery-badge-featured";
+          badge.textContent = currentLang === "th" ? "ภาพเด่น" : "Featured";
+          mediaWrap.appendChild(badge);
         }
 
         mediaWrap.appendChild(createZoomBadge());
         button.appendChild(mediaWrap);
 
         button.addEventListener("click", function () {
-          openLightbox(index, button);
+          openLightboxFromList(filteredItems, index, button);
         });
 
         figure.appendChild(button);
 
-        if (displayTitle || item.category) {
-          var captionWrap = document.createElement("figcaption");
-          captionWrap.className = "gallery-caption-wrap";
+        var captionWrap = document.createElement("figcaption");
+        captionWrap.className = "gallery-caption-wrap";
 
-          if (displayTitle) {
-            var captionText = document.createElement("p");
-            captionText.className = "gallery-caption";
-            captionText.textContent = displayTitle;
-            captionWrap.appendChild(captionText);
-          }
+        var titleEl = document.createElement("p");
+        titleEl.className = "gallery-caption";
+        titleEl.textContent = title;
+        captionWrap.appendChild(titleEl);
 
-          if (item.category) {
-            var metaText = document.createElement("p");
-            metaText.className = "gallery-meta";
-            metaText.textContent = item.category;
-            captionWrap.appendChild(metaText);
-          }
-
-          captionWrap.addEventListener("click", function () {
-            openLightbox(index, button);
-          });
-
-          figure.appendChild(captionWrap);
+        if (caption) {
+          var descEl = document.createElement("p");
+          descEl.className = "gallery-desc";
+          descEl.textContent = caption;
+          captionWrap.appendChild(descEl);
         }
 
+        var metaEl = document.createElement("p");
+        metaEl.className = "gallery-meta";
+        metaEl.textContent = catLabel;
+        captionWrap.appendChild(metaEl);
+
+        captionWrap.addEventListener("click", function () {
+          openLightboxFromList(filteredItems, index, button);
+        });
+
+        figure.appendChild(captionWrap);
         fragment.appendChild(figure);
       });
 
@@ -1337,32 +1746,34 @@
     }
 
     function updateLightboxView() {
-      if (activeIndex < 0 || activeIndex >= filteredItems.length) return;
+      if (activeIndex < 0 || activeIndex >= lightboxItems.length) return;
 
-      var item = filteredItems[activeIndex];
-      var resolvedSrc = resolveImagePath(item.src);
-      var primaryCaption = item.caption || item.title || "";
-      var secondaryMeta = item.caption && item.title
-        ? item.title + (item.category ? " · " + item.category : "")
-        : item.category || "";
+      var item = lightboxItems[activeIndex];
+      var title = getItemTitle(item);
+      var caption = getItemCaption(item);
+      var catLabel = getCategoryLabel(item.category);
 
-      lightboxImageEl.src = resolvedSrc;
-      lightboxImageEl.alt = item.alt || primaryCaption || "Enlarged gallery photograph";
+      lightboxImageEl.src = encodeURI(item.src);
+      lightboxImageEl.alt = title || "Portfolio photograph";
 
-      lightboxCaptionEl.textContent = primaryCaption;
-      lightboxMetaEl.textContent = secondaryMeta;
-      lightboxCaptionWrapEl.hidden = !primaryCaption && !secondaryMeta;
+      lightboxCaptionEl.textContent = title;
+      lightboxMetaEl.textContent = caption
+        ? caption + " — " + catLabel
+        : catLabel;
+      lightboxCaptionWrapEl.hidden = !title && !caption;
 
-      lightboxCounterEl.textContent = activeIndex + 1 + " / " + filteredItems.length;
+      lightboxCounterEl.textContent =
+        activeIndex + 1 + " / " + lightboxItems.length;
 
-      var showNav = filteredItems.length > 1;
+      var showNav = lightboxItems.length > 1;
       prevBtnEl.hidden = !showNav;
       nextBtnEl.hidden = !showNav;
     }
 
-    function openLightbox(index, triggerEl) {
-      if (!lightboxEl || !filteredItems.length) return;
+    function openLightboxFromList(list, index, triggerEl) {
+      if (!lightboxEl || !list.length) return;
 
+      lightboxItems = list;
       activeIndex = index;
       lastFocusedElement = triggerEl || document.activeElement;
 
@@ -1377,6 +1788,15 @@
 
       if (closeBtnEl) {
         closeBtnEl.focus();
+      }
+    }
+
+    function openBySrc(src, triggerEl) {
+      var idx = allItems.findIndex(function (item) {
+        return item.src === src;
+      });
+      if (idx !== -1) {
+        openLightboxFromList(allItems, idx, triggerEl);
       }
     }
 
@@ -1398,12 +1818,21 @@
     }
 
     function showRelative(delta) {
-      if (filteredItems.length < 2 || activeIndex === -1) return;
-      activeIndex = (activeIndex + delta + filteredItems.length) % filteredItems.length;
+      if (lightboxItems.length < 2 || activeIndex === -1) return;
+      activeIndex =
+        (activeIndex + delta + lightboxItems.length) % lightboxItems.length;
       updateLightboxView();
     }
 
-    function bindLightboxEvents() {
+    function bindEvents() {
+      // Wire Featured Project buttons to open their exact photo in the lightbox
+      document.querySelectorAll("[data-open-lightbox-src]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var src = el.getAttribute("data-open-lightbox-src");
+          if (src) openBySrc(src, el);
+        });
+      });
+
       if (!lightboxEl) return;
 
       lightboxEl.querySelectorAll("[data-lightbox-close]").forEach(function (el) {
@@ -1424,7 +1853,6 @@
 
       document.addEventListener("keydown", function (event) {
         if (lightboxEl.hidden) return;
-
         if (event.key === "Escape") {
           event.preventDefault();
           closeLightbox();
@@ -1459,13 +1887,20 @@
           }
           var deltaX = event.changedTouches[0].clientX - touchStartX;
           touchStartX = null;
-
           if (Math.abs(deltaX) > 48) {
             showRelative(deltaX < 0 ? 1 : -1);
           }
         },
         { passive: true }
       );
+    }
+
+    function refreshLanguage() {
+      renderFilters();
+      renderGallery();
+      if (lightboxEl && !lightboxEl.hidden && activeIndex !== -1) {
+        updateLightboxView();
+      }
     }
 
     function init() {
@@ -1486,19 +1921,138 @@
       updateFilteredItems();
       renderFilters();
       renderGallery();
-      bindLightboxEvents();
+      bindEvents();
+    }
+
+    return {
+      init: init,
+      refreshLanguage: refreshLanguage,
+    };
+  })();
+
+  /* =========================================================================
+     7. Language Controller (EN | TH Toggle Persisted in localStorage)
+     ========================================================================= */
+  var I18n = (function () {
+    var STORAGE_KEY = "portfolio-lang";
+
+    function applyLanguage(lang, persist) {
+      currentLang = lang === "th" ? "th" : "en";
+      document.documentElement.setAttribute("lang", currentLang);
+      document.title = t("page.title");
+
+      // Translate all static [data-i18n] nodes in DOM
+      document.querySelectorAll("[data-i18n]").forEach(function (node) {
+        var key = node.getAttribute("data-i18n");
+        if (key) {
+          node.textContent = t(key);
+        }
+      });
+
+      // Update active state on EN | TH toggle buttons
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        var isMatch = btn.getAttribute("data-lang-btn") === currentLang;
+        btn.classList.toggle("is-active", isMatch);
+        btn.setAttribute("aria-pressed", String(isMatch));
+      });
+
+      // Re-render bilingual gallery cards, filter tabs & lightbox
+      Gallery.refreshLanguage();
+
+      if (persist) {
+        try {
+          localStorage.setItem(STORAGE_KEY, currentLang);
+        } catch (e) {}
+      }
+    }
+
+    function init() {
+      var initial = "en";
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "th" || saved === "en") initial = saved;
+      } catch (e) {}
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetLang = btn.getAttribute("data-lang-btn");
+          if (targetLang && targetLang !== currentLang) {
+            applyLanguage(targetLang, true);
+          }
+        });
+      });
+
+      applyLanguage(initial, false);
     }
 
     return { init: init };
   })();
 
   /* =========================================================================
-     5. Bootstrap
+     8. One-Click Copy Email Button + Toast Feedback
+     ========================================================================= */
+  var CopyEmail = (function () {
+    var resetTimer = null;
+
+    function fallbackCopy(text) {
+      var textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function init() {
+      var btn = document.getElementById("copy-email-btn");
+      if (!btn) return;
+
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-email") || "Kachapoom1155@gmail.com";
+        var labelEl = btn.querySelector("[data-i18n]");
+
+        var onSuccess = function () {
+          if (labelEl) {
+            labelEl.textContent = t("contact.copied");
+          }
+          Toast.show(t("contact.copiedToast"));
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function () {
+            if (labelEl) {
+              labelEl.textContent = t("contact.copyBtn");
+            }
+          }, 2200);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(email).then(onSuccess, function () {
+            fallbackCopy(email);
+            onSuccess();
+          });
+        } else {
+          fallbackCopy(email);
+          onSuccess();
+        }
+      });
+    }
+
+    return { init: init };
+  })();
+
+  /* =========================================================================
+     9. Bootstrap
      ========================================================================= */
   function initApp() {
     Theme.init();
     Navigation.init();
     Gallery.init();
+    I18n.init();
+    CopyEmail.init();
 
     var yearEl = document.getElementById("current-year");
     if (yearEl) {
