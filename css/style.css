@@ -776,6 +776,18 @@ html[lang="th"] h3 {
   background-color: var(--surface-hover);
 }
 
+.button-subtle {
+  border-color: rgba(56, 189, 248, 0.28);
+  background-color: var(--accent-soft);
+  color: var(--accent-cyan);
+}
+
+.button-subtle:hover {
+  border-color: var(--accent-cyan);
+  background-color: rgba(56, 189, 248, 0.18);
+  transform: translateY(-1px);
+}
+
 /* --------------------------------------------------------------------------
    6. About Me & 3 Core Skill Cards
    -------------------------------------------------------------------------- */
@@ -1050,6 +1062,13 @@ html[lang="th"] h3 {
   border-top: 1px solid var(--border);
 }
 
+.project-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .project-action-btn {
   display: inline-flex;
   align-items: center;
@@ -1063,6 +1082,115 @@ html[lang="th"] h3 {
 
 .project-action-btn:hover {
   opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   8b. Freelance Services Section (#services)
+   -------------------------------------------------------------------------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.service-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  opacity: 0.65;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.service-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: var(--accent-soft);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+}
+
+.service-badge--indigo {
+  color: var(--accent-indigo);
+  background: var(--accent-indigo-soft);
+  border-color: rgba(129, 140, 248, 0.28);
+}
+
+.service-title {
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+
+.service-desc {
+  font-size: var(--text-sm);
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.service-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.service-highlights li {
+  position: relative;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.service-highlights li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-cyan);
+}
+
+.service-footer {
+  padding-top: var(--space-2);
+}
+
+.service-cta {
+  width: 100%;
 }
 
 /* --------------------------------------------------------------------------
@@ -1292,6 +1420,46 @@ html[lang="th"] h3 {
     var(--hero-glow-indigo),
     transparent 65%
   );
+}
+
+.contact-shell.is-highlighted {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-md), 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+.inquiry-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: var(--space-4);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.inquiry-banner[hidden] {
+  display: none;
+}
+
+.inquiry-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.18);
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.inquiry-clear-btn:hover {
+  background: rgba(56, 189, 248, 0.32);
 }
 
 .status-badge {
@@ -1714,15 +1882,172 @@ html[lang="th"] h3 {
 
 @media (min-width: 1024px) {
   .nav-list {
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
-  .skills-grid {
+  .skills-grid,
+  .services-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .gallery-masonry {
     column-count: 3;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Printable / Save-as-PDF A4 CV & Portfolio Summary
+   -------------------------------------------------------------------------- */
+.print-cv {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 13mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skip-link,
+  .site-header,
+  main,
+  .site-footer,
+  .toast,
+  .lightbox {
+    display: none !important;
+  }
+
+  .print-cv {
+    display: block !important;
+    color: #111827 !important;
+    background: #ffffff !important;
+    max-width: 100%;
+  }
+
+  .print-cv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16pt;
+    padding-bottom: 10pt;
+    border-bottom: 1.5pt solid #111827;
+    margin-bottom: 12pt;
+  }
+
+  .print-cv-kicker {
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #0369a1;
+    margin-bottom: 3pt;
+  }
+
+  .print-cv-name {
+    font-family: var(--font-display);
+    font-size: 20pt;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .print-cv-role {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 3pt;
+  }
+
+  .print-cv-contact {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 5pt;
+  }
+
+  .print-cv-photo {
+    width: 62pt;
+    height: 62pt;
+    border-radius: 10pt;
+    object-fit: cover;
+    object-position: center top;
+    border: 1pt solid #cbd5e1;
+    flex-shrink: 0;
+  }
+
+  .print-cv-section {
+    margin-bottom: 11pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-cv-heading {
+    font-family: var(--font-display);
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0369a1;
+    border-bottom: 0.75pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+
+  .print-cv-text {
+    font-size: 9.5pt;
+    color: #1f2937;
+    margin-bottom: 5pt;
+  }
+
+  .print-cv-meta {
+    font-size: 9pt;
+    color: #334155;
+  }
+
+  .print-cv-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10pt;
+  }
+
+  .print-cv-subheading {
+    font-family: var(--font-display);
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2pt;
+  }
+
+  .print-cv-small {
+    font-size: 8.8pt;
+    color: #374151;
+    line-height: 1.45;
+  }
+
+  .print-cv-list {
+    margin: 0;
+    padding-left: 13pt;
+    list-style: disc;
+  }
+
+  .print-cv-list li {
+    margin-bottom: 4.5pt;
+    font-size: 9.2pt;
+    color: #1f2937;
+  }
+
+  .print-cv-list strong {
+    color: #0f172a;
   }
 }
 

@@ -2,20 +2,223 @@
  * Kachapoom Personal Hub — Main Script
  * ---------------------------------------------------------------------------
  * Modules:
- *   1. Bilingual EN / TH Translation Dictionary
- *   2. Curated 125-Photo Bilingual Gallery Manifest
- *   3. Language Controller (EN | TH persisted in localStorage)
- *   4. Theme Controller (Dark default, persisted in localStorage)
- *   5. Navigation Controller (sticky header, mobile drawer, active link)
- *   6. Smart Visual Gallery, Category Filters & Click-to-Enlarge Lightbox
- *   7. One-Click Copy Email with Toast Feedback
+ *   1. Easy-Edit Config (CHANNEL_LINKS & GALLERY_OVERRIDES)
+ *   2. Bilingual EN / TH Translation Dictionary
+ *   3. Curated Photo Gallery Manifest (125 files on disk; burst duplicates hidden)
+ *   4. Theme, Navigation, Smart Gallery & Lightbox, Service Inquiry, CV Print
  */
 
 (function () {
   "use strict";
 
   /* =========================================================================
-     1. Bilingual Translation Dictionary (EN / TH)
+     1. Easy-Edit Configuration
+     ========================================================================= */
+
+  /**
+   * Update with your direct TikTok / Lemon8 profile URLs anytime.
+   */
+  var CHANNEL_LINKS = {
+    englishWithPoom: "https://www.tiktok.com/search?q=EnglishWithPoom",
+    animeTrivia: "https://www.tiktok.com/search?q=%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%B0",
+  };
+
+  /**
+   * GALLERY_OVERRIDES — Quick per-photo curation without digging through the full list.
+   * Keyed by filename inside `assets/images/portfolio/`.
+   *
+   * Supported fields per photo:
+   *   - hidden        (boolean) Set true to hide from the gallery (or false to unhide)
+   *   - featuredOrder (number)  Lower numbers pin to the very top of the gallery (1, 2, 3...)
+   *   - titleEn       (string)  Custom English title
+   *   - titleTh       (string)  Custom Thai title
+   *   - captionEn     (string)  Custom English caption
+   *   - captionTh     (string)  Custom Thai caption
+   */
+  var GALLERY_OVERRIDES = {
+    "young-ambassador-workshop10.jpg": {
+        "featuredOrder": 1,
+        "titleEn": "Young Ambassador Workshop",
+        "titleTh": "เวิร์กชอปทูตเยาวชน (Young Ambassador Workshop)"
+    },
+    "ams-sdgs-02.jpg": {
+        "featuredOrder": 2
+    },
+    "aims-the-most-active-2022.jpg": {
+        "featuredOrder": 3
+    },
+    "mc-for-aa-map.jpg": {
+        "featuredOrder": 4
+    },
+    "thailand-biennale-certificate.jpg": {
+        "featuredOrder": 5
+    },
+    "interpreter-doi-tung-1.jpg": {
+        "featuredOrder": 6
+    },
+    "mfu-young-ambassador-2023.jpg": {
+        "featuredOrder": 7
+    },
+    "teaching-english-01.jpg": {
+        "featuredOrder": 8
+    },
+    "dorm-comittee-being-an-english-mc03.jpg": {
+        "featuredOrder": 9
+    },
+    "staff-the-1st-nsu-net-presidents-forum.jpg": {
+        "featuredOrder": 10
+    },
+    "candidate-thai-yunnan-virtual-exchange-2022.png": {
+        "featuredOrder": 11
+    },
+    "thai-cultural-workshop-group-photo.jpg": {
+        "featuredOrder": 12
+    },
+    "1749980711192.jpg": {
+        "featuredOrder": 13
+    },
+    "1749980745812.jpg": {
+        "featuredOrder": 14
+    },
+    "1749980678905.jpg": {
+        "featuredOrder": 15
+    },
+    "1749980701304.jpg": {
+        "featuredOrder": 16
+    },
+    "young-ambassador-certification.jpg": {
+        "hidden": true
+    },
+    "1700063617837.jpg": {
+        "hidden": true
+    },
+    "1700063647345.jpg": {
+        "hidden": true
+    },
+    "1700063650345.jpg": {
+        "hidden": true
+    },
+    "aims-2022-participant.jpg": {
+        "hidden": true
+    },
+    "1749980679854.jpg": {
+        "hidden": true
+    },
+    "1749980687294.jpg": {
+        "hidden": true
+    },
+    "1749980688010.jpg": {
+        "hidden": true
+    },
+    "1749980693399.jpg": {
+        "hidden": true
+    },
+    "1749980694055.jpg": {
+        "hidden": true
+    },
+    "1749980695767.jpg": {
+        "hidden": true
+    },
+    "1749980696513.jpg": {
+        "hidden": true
+    },
+    "1749980704701.jpg": {
+        "hidden": true
+    },
+    "1749980705397.jpg": {
+        "hidden": true
+    },
+    "1749980706125.jpg": {
+        "hidden": true
+    },
+    "1749980711863.jpg": {
+        "hidden": true
+    },
+    "1749980712976.jpg": {
+        "hidden": true
+    },
+    "1749980713815.jpg": {
+        "hidden": true
+    },
+    "1749980714505.jpg": {
+        "hidden": true
+    },
+    "1749980715244.jpg": {
+        "hidden": true
+    },
+    "1749980716045.jpg": {
+        "hidden": true
+    },
+    "1749980746563.jpg": {
+        "hidden": true
+    },
+    "staff-thai-cultural-workshop-being-an-english-mc-organizer-04.jpg": {
+        "hidden": true
+    },
+    "staff-thai-cultural-workshop-being-an-english-mc-organizer-05.jpg": {
+        "hidden": true
+    },
+    "staff-thai-cultural-workshop-being-an-english-mc-organizer-06.jpg": {
+        "hidden": true
+    },
+    "interpreter-doi-tung-2.jpg": {
+        "hidden": true
+    },
+    "dorm-comittee-being-an-english-mc02.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour02.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour05.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour06.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour09.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour10.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour15.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour16.jpg": {
+        "hidden": true
+    },
+    "staff-female-ambassador-campus-tour18.jpg": {
+        "hidden": true
+    },
+    "young-ambassador-workshop03.jpg": {
+        "hidden": true
+    },
+    "young-ambassador-workshop07.jpg": {
+        "hidden": true
+    },
+    "young-ambassador-workshop08-2.jpg": {
+        "hidden": true
+    },
+    "pick-up-international-students01.jpg": {
+        "hidden": true
+    },
+    "pick-up-international-students02.jpg": {
+        "hidden": true
+    },
+    "pick-up-international-students05.jpg": {
+        "hidden": true
+    },
+    "pick-up-international-students07.jpg": {
+        "hidden": true
+    },
+    "being-a-staff-at-signing-activity-01.jpg": {
+        "hidden": true
+    }
+};
+
+  /* =========================================================================
+     2. Bilingual Translation Dictionary (EN / TH)
      ========================================================================= */
   var TRANSLATIONS = {
     en: {
@@ -26,6 +229,7 @@
       "nav.about": "About",
       "nav.experience": "Experience & Activities",
       "nav.projects": "Projects",
+      "nav.services": "Services",
       "nav.gallery": "Gallery",
       "nav.contact": "Contact",
 
@@ -40,7 +244,16 @@
       "hero.statFollowers": "Combined Followers",
       "hero.statLanguages": "Multilingual Focus",
       "hero.statTeaching": "Volunteer Teaching",
-      "hero.statArchive": "Visual Archive Photos",
+      "hero.statArchive": "Curated Archive Photos",
+
+      "cv.downloadBtn": "Save CV / Portfolio PDF",
+      "cv.kicker": "CURRICULUM VITAE & PORTFOLIO SUMMARY",
+      "cv.secProfile": "Profile & Academic Background",
+      "cv.educationLabel": "Academic Path:",
+      "cv.secSkills": "Core Skills",
+      "cv.secExperience": "Channels, Experience & Activities",
+      "cv.secAwards": "Selected Awards & Highlights",
+      "cv.secServices": "Freelance Services & Availability",
 
       "about.kicker": "01 // About & Skills",
       "about.title": "About Me & Core Skills",
@@ -93,53 +306,84 @@
       "exp.m4.kind": "Leadership & Awards",
       "exp.m4.title": "Young Ambassador Workshop & Student Leadership",
       "exp.m4.desc":
-        "Active participant in youth ambassador workshops, university activities, bilingual MC & interpreting roles, and award programs.",
+        "Active participant in MFU Young Ambassador workshops, bilingual MC & interpreting roles, university activities, and international award programs.",
 
       "projects.kicker": "03 // Featured Highlights",
       "projects.title": "Featured Projects & Awards",
       "projects.subtitle":
         "Concrete leadership milestones, international awards, and educational media & web builds.",
       "proj.inspect": "Inspect Photo ↗",
+      "proj.viewCert": "Certificate ↗",
 
-      "proj.p1.title": "MFU Young Ambassador & Youth Workshops",
+      "proj.p1.title": "MFU Young Ambassador & Youth Leadership",
       "proj.p1.desc":
-        "Certified Mae Fah Luang University Young Ambassador leading youth workshops, international campus tours, and cross-cultural student exchange programs.",
+        "Selected and certified as a Mae Fah Luang University Young Ambassador (2023)—facilitating peer workshops, leading international campus tours, and representing MFU in cross-cultural exchanges.",
       "proj.p1.tag1": "Leadership",
       "proj.p1.tag2": "Workshop",
 
       "proj.p2.title": "AIMS SDGs Workshop — Most Active Participant",
       "proj.p2.desc":
-        "Represented MFU at the international AIMS Virtual Workshop ('Empowering Young Change-Makers on SDGs'), earning the Most Active Participant certificate.",
+        "Represented MFU at the international AIMS Virtual Workshop ('Empowering Young Change-Makers on SDGs'), pitching sustainability ideas and earning the Most Active Participant award.",
       "proj.p2.tag1": "Award",
       "proj.p2.tag2": "SDGs & Global",
 
-      "proj.p3.title": "Bilingual MC, Interpreting & Thailand Biennale",
+      "proj.p3.title": "Bilingual MC, Official Interpreting & Thailand Biennale",
       "proj.p3.desc":
-        "Hosted international stages including AA-MAP Networking Space, interpreted at Doi Tung & university forums, and received Thailand Biennale recognition.",
+        "Hosted international events including AA-MAP Networking Space in English, provided consecutive interpretation at Doi Tung & PACCON 2023, and earned Thailand Biennale Chiang Rai certification.",
       "proj.p3.tag1": "English MC",
       "proj.p3.tag2": "Interpreting",
 
-      "proj.p4.title": "Educational Media Channels & Personal Web Hub",
+      "proj.p4.title": "Educational Short-Form Channels & Web Hub",
       "proj.p4.desc":
-        "Combining classroom volunteer teaching with 47.5K+ followers across EnglishWithPoom and รู้หรือไม่อนิเมะ, plus custom static web builds deployed on Cloudflare Pages.",
-      "proj.p4.tag1": "Edutainment",
+        "Scaled EnglishWithPoom (~14.5K) and รู้หรือไม่อนิเมะ (~33K) across TikTok & Lemon8 alongside 2× elementary volunteer teaching and custom static web builds on Cloudflare.",
+      "proj.p4.tag1": "TikTok / Lemon8",
       "proj.p4.tag2": "Web Dev",
 
-      "gallery.kicker": "04 // Visual Archive",
+      "services.kicker": "04 // Freelance Services",
+      "services.title": "Freelance Services",
+      "services.subtitle":
+        "Tailored language coaching, bilingual translation & stage hosting, and high-retention educational content.",
+      "srv.cta": "Book / Inquire",
+
+      "srv.s1.badge": "Sun–Fri • 9:00–17:00 ICT",
+      "srv.s1.title": "1-on-1 English Speaking & Coaching Sessions",
+      "srv.s1.desc":
+        "Practical conversational fluency, pronunciation confidence, and real-world communication coaching tailored to learners' goals (available Sun–Fri, 9:00 AM – 5:00 PM ICT).",
+      "srv.s1.b1": "Personalized conversation & pronunciation feedback",
+      "srv.s1.b2": "Interview, presentation & everyday fluency prep",
+      "srv.s1.b3": "Flexible online scheduling (Sun–Fri, 9 AM – 5 PM ICT)",
+
+      "srv.s2.badge": "EN ↔ TH Bilingual",
+      "srv.s2.title": "EN ↔ TH Translation & Bilingual MC / Interpreting",
+      "srv.s2.desc":
+        "Accurate English-to-Thai and Thai-to-English script/content translation, localization, and bilingual event hosting or liaison interpreting.",
+      "srv.s2.b1": "Natural EN ↔ TH script, article & subtitle localization",
+      "srv.s2.b2": "Bilingual stage MC for international & campus events",
+      "srv.s2.b3": "Consecutive & liaison interpreting for workshops and guests",
+
+      "srv.s3.badge": "47.5K+ Audience Proven",
+      "srv.s3.title": "Educational Short-Form Content Creation",
+      "srv.s3.desc":
+        "High-retention educational storytelling, scriptwriting, and short-form video production for TikTok, Lemon8, and YouTube Shorts (backed by 47,500+ combined followers across channels).",
+      "srv.s3.b1": "Hook-first scriptwriting & concise educational pacing",
+      "srv.s3.b2": "Short-form video production for TikTok, Lemon8 & Shorts",
+      "srv.s3.b3": "Brand collaborations & edutainment campaign concepts",
+
+      "gallery.kicker": "05 // Curated Visual Archive",
       "gallery.title": "Smart Visual Gallery",
       "gallery.subtitle":
-        "Browse workshops, campus leadership, awards, and cross-cultural moments. Click any photo to enlarge.",
+        "Curated highlights from workshops, campus leadership, awards, and cultural exchanges. Click any photo to enlarge.",
 
-      "contact.kicker": "05 // Contact & Collabs",
+      "contact.kicker": "06 // Contact & Collabs",
       "contact.title": "Contact & Freelance Availability",
       "contact.status": "Freelancer — Available for Projects",
       "contact.headline": "Let's build something meaningful together.",
       "contact.note":
-        "Open for bilingual content creation, English/Thai MC & interpreting, educational collaborations, and modern web projects.",
+        "Open for 1-on-1 English coaching, EN ↔ TH translation & bilingual MC/interpreting, educational short-form content, and modern web projects.",
       "contact.copyBtn": "Copy Email",
       "contact.copied": "Copied!",
       "contact.copiedToast": "Email copied to clipboard: Kachapoom1155@gmail.com",
-      "contact.ch1Meta": "~14,500 Followers • English Edutainment",
+      "contact.ch1Meta": "~14,500 Followers • TikTok & Lemon8",
       "contact.ch2Meta": "~33,000 Followers • Anime Trivia",
       "contact.ch3Title": "Direct Email",
 
@@ -155,6 +399,7 @@
       "nav.about": "เกี่ยวกับฉัน",
       "nav.experience": "ประสบการณ์และกิจกรรม",
       "nav.projects": "ผลงานเด่น",
+      "nav.services": "บริการฟรีแลนซ์",
       "nav.gallery": "แกลเลอรี",
       "nav.contact": "ติดต่อ",
 
@@ -169,7 +414,16 @@
       "hero.statFollowers": "ผู้ติดตามรวมทุกช่องทาง",
       "hero.statLanguages": "ทักษะหลายภาษา",
       "hero.statTeaching": "จิตอาสาสอนโรงเรียนประถม",
-      "hero.statArchive": "คลังภาพกิจกรรมและผลงาน",
+      "hero.statArchive": "ภาพผลงานคัดสรร",
+
+      "cv.downloadBtn": "ดาวน์โหลดเรซูเม่ (PDF)",
+      "cv.kicker": "ประวัติย่อและสรุปพอร์ตโฟลิโอ (CV & PORTFOLIO)",
+      "cv.secProfile": "ประวัติและเส้นทางการศึกษา",
+      "cv.educationLabel": "เส้นทางการเรียน:",
+      "cv.secSkills": "ทักษะหลัก",
+      "cv.secExperience": "ช่องทาง ประสบการณ์ และกิจกรรม",
+      "cv.secAwards": "รางวัลและผลงานเด่น",
+      "cv.secServices": "บริการฟรีแลนซ์และเวลาที่สะดวก",
 
       "about.kicker": "01 // เกี่ยวกับฉันและทักษะหลัก",
       "about.title": "เรื่องราวและทักษะหลัก",
@@ -229,46 +483,77 @@
       "projects.subtitle":
         "ผลงานจริงจากโครงการผู้นำ รางวัลระดับนานาชาติ ช่องสื่อการศึกษา และโปรเจกต์เว็บไซต์",
       "proj.inspect": "ดูภาพขยาย ↗",
+      "proj.viewCert": "ดูเกียรติบัตร ↗",
 
-      "proj.p1.title": "ทูตเยาวชน มฟล. (MFU Young Ambassador) และเวิร์กชอป",
+      "proj.p1.title": "ทูตเยาวชน มฟล. (MFU Young Ambassador) และภาวะผู้นำ",
       "proj.p1.desc":
-        "ทูตเยาวชนมหาวิทยาลัยแม่ฟ้าหลวง ร่วมจัดเวิร์กชอปพัฒนาศักยภาพ นำชมวิทยาเขต และต้อนรับคณะนักศึกษาแลกเปลี่ยนนานาชาติ",
+        "ได้รับคัดเลือกและรับประกาศนียบัตรทูตเยาวชนมหาวิทยาลัยแม่ฟ้าหลวง (2023) ร่วมจัดเวิร์กชอป นำชมวิทยาเขต และเป็นตัวแทนแลกเปลี่ยนวัฒนธรรมนานาชาติ",
       "proj.p1.tag1": "ภาวะผู้นำ",
       "proj.p1.tag2": "เวิร์กชอป",
 
       "proj.p2.title": "AIMS SDGs Workshop — รางวัลผู้เข้าร่วมกิจกรรมยอดเยี่ยม",
       "proj.p2.desc":
-        "ตัวแทนมหาวิทยาลัยแม่ฟ้าหลวงในเวทีนานาชาติ AIMS Student Virtual Workshop หัวข้อ SDGs พร้อมรับเกียรติบัตร Most Active Participant",
+        "ตัวแทนมหาวิทยาลัยแม่ฟ้าหลวงในเวทีนานาชาติ AIMS Student Virtual Workshop หัวข้อ SDGs นำเสนอแนวคิดความยั่งยืนพร้อมรับรางวัล Most Active Participant",
       "proj.p2.tag1": "รางวัลนานาชาติ",
       "proj.p2.tag2": "SDGs",
 
       "proj.p3.title": "พิธีกรสองภาษา งานล่าม และเกียรติบัตร Thailand Biennale",
       "proj.p3.desc":
-        "ทำหน้าที่พิธีกรภาษาอังกฤษบนเวที AA-MAP Networking Space ปฏิบัติหน้าที่ล่าม ณ ดอยตุง และได้รับเกียรติบัตรจากงาน Thailand Biennale เชียงราย",
+        "ทำหน้าที่พิธีกรภาษาอังกฤษบนเวที AA-MAP Networking Space ปฏิบัติหน้าที่ล่าม ณ ดอยตุง และ PACCON 2023 พร้อมรับเกียรติบัตรงาน Thailand Biennale เชียงราย",
       "proj.p3.tag1": "พิธีกรภาษาอังกฤษ",
       "proj.p3.tag2": "งานล่าม",
 
-      "proj.p4.title": "สื่อการศึกษาออนไลน์และเว็บไซต์พอร์ตโฟลิโอ",
+      "proj.p4.title": "ช่องสื่อการศึกษาออนไลน์และเว็บไซต์พอร์ตโฟลิโอ",
       "proj.p4.desc":
-        "ต่อยอดประสบการณ์สอนจิตอาสาสู่ช่อง EnglishWithPoom และ รู้หรือไม่อนิเมะ ที่มีผู้ติดตามรวมกว่า 47.5K พร้อมพัฒนาเว็บส่วนตัวบน Cloudflare Pages",
-      "proj.p4.tag1": "สื่อการศึกษา",
+        "ต่อยอดประสบการณ์สอนจิตอาสาสู่ช่อง EnglishWithPoom (~14.5K) และ รู้หรือไม่อนิเมะ (~33K) บน TikTok & Lemon8 พร้อมพัฒนาเว็บไซต์ส่วนตัวบน Cloudflare",
+      "proj.p4.tag1": "TikTok / Lemon8",
       "proj.p4.tag2": "พัฒนาเว็บ",
 
-      "gallery.kicker": "04 // คลังภาพผลงาน",
+      "services.kicker": "04 // บริการฟรีแลนซ์",
+      "services.title": "บริการฟรีแลนซ์ที่เปิดรับ",
+      "services.subtitle":
+        "โค้ชชิ่งฝึกพูดภาษาอังกฤษตัวต่อตัว งานแปลและพิธีกร/ล่ามสองภาษา และผลิตคอนเทนต์วิดีโอสั้นเพื่อการศึกษา",
+      "srv.cta": "สอบถามรายละเอียด",
+
+      "srv.s1.badge": "อาทิตย์–ศุกร์ • 09:00–17:00 น.",
+      "srv.s1.title": "ฝึกพูดภาษาอังกฤษตัวต่อตัว",
+      "srv.s1.desc":
+        "โค้ชชิ่งฝึกสนทนาภาษาอังกฤษที่ใช้ได้จริง เสริมความมั่นใจด้านการออกเสียงและการสื่อสารตามเป้าหมายของผู้เรียน (เปิดสอนวันอาทิตย์–ศุกร์ เวลา 09:00 – 17:00 น.)",
+      "srv.s1.b1": "ฝึกพูดโต้ตอบและให้ฟีดแบ็กการออกเสียงแบบรายบุคคล",
+      "srv.s1.b2": "เตรียมความพร้อมสัมภาษณ์งาน พรีเซนต์ และการสื่อสารในชีวิตจริง",
+      "srv.s1.b3": "จัดตารางเรียนออนไลน์ยืดหยุ่น (อาทิตย์–ศุกร์ 09:00–17:00 น.)",
+
+      "srv.s2.badge": "สองภาษา EN ↔ TH",
+      "srv.s2.title": "แปลภาษาอังกฤษ-ไทย และพิธีกร/ล่ามสองภาษา",
+      "srv.s2.desc":
+        "รับแปลสคริปต์ บทความ และคอนเทนต์อังกฤษ–ไทย / ไทย–อังกฤษอย่างเป็นธรรมชาติ รวมถึงรับงานพิธีกรสองภาษาและล่ามประสานงานอีเวนต์",
+      "srv.s2.b1": "แปลและปรับสำนวนสคริปต์ บทความ และซับไตเติล EN ↔ TH",
+      "srv.s2.b2": "พิธีกรดำเนินรายการสองภาษาสำหรับงานอีเวนต์และเวทีนานาชาติ",
+      "srv.s2.b3": "ล่ามแปลภาษาและประสานงานต้อนรับแขกต่างชาติในเวิร์กชอป",
+
+      "srv.s3.badge": "ฐานผู้ติดตาม 47.5K+",
+      "srv.s3.title": "สร้างคอนเทนต์วิดีโอสั้นเพื่อการศึกษา",
+      "srv.s3.desc":
+        "วางโครงเรื่อง เขียนสคริปต์ และผลิตวิดีโอสั้นแนวให้ความรู้ที่ดึงดูดผู้ชมจนจบคลิป สำหรับ TikTok, Lemon8 และ YouTube Shorts (การันตีด้วยฐานผู้ติดตามรวมกว่า 47,500 คน)",
+      "srv.s3.b1": "เขียนสคริปต์เปิดคลิปให้หยุดนิ้ว (Hook-first) และเล่าเรื่องกระชับ",
+      "srv.s3.b2": "ผลิตวิดีโอสั้นเพื่อการศึกษาสำหรับ TikTok, Lemon8 และ Shorts",
+      "srv.s3.b3": "รับงานรีวิว/โปรโมตแบรนด์และวางคอนเซปต์แคมเปญแนว Edutainment",
+
+      "gallery.kicker": "05 // คลังภาพคัดสรร",
       "gallery.title": "แกลเลอรีภาพกิจกรรมและผลงาน",
       "gallery.subtitle":
-        "เลือกดูภาพเวิร์กชอป กิจกรรมมหาวิทยาลัย รางวัล และผลงานตามหมวดหมู่ คลิกที่ภาพเพื่อขยายเต็มจอ",
+        "คัดสรรภาพเด่นจากเวิร์กชอป กิจกรรมมหาวิทยาลัย รางวัล และงานแลกเปลี่ยนวัฒนธรรม คลิกที่ภาพเพื่อขยายเต็มจอ",
 
-      "contact.kicker": "05 // ติดต่องานและร่วมงาน",
+      "contact.kicker": "06 // ติดต่องานและร่วมงาน",
       "contact.title": "ติดต่องานและสถานะฟรีแลนซ์",
       "contact.status": "ฟรีแลนซ์ — พร้อมรับงาน",
       "contact.headline": "มาร่วมสร้างสรรค์ผลงานที่มีคุณค่าไปด้วยกัน",
       "contact.note":
-        "เปิดรับงานสร้างคอนเทนต์สองภาษา พิธีกร/ล่ามภาษาอังกฤษ–ไทย โปรเจกต์ด้านการศึกษา และพัฒนาเว็บไซต์สมัยใหม่",
+        "เปิดรับงานสอนพูดภาษาอังกฤษตัวต่อตัว แปลภาษาและพิธีกร/ล่ามสองภาษา ผลิตคอนเทนต์วิดีโอสั้นเพื่อการศึกษา และพัฒนาเว็บไซต์สมัยใหม่",
       "contact.copyBtn": "คัดลอกอีเมล",
       "contact.copied": "คัดลอกแล้ว!",
       "contact.copiedToast": "คัดลอกอีเมลแล้ว: Kachapoom1155@gmail.com",
-      "contact.ch1Meta": "ผู้ติดตาม ~14,500 คน • สอนภาษาอังกฤษ",
+      "contact.ch1Meta": "ผู้ติดตาม ~14,500 คน • TikTok & Lemon8",
       "contact.ch2Meta": "ผู้ติดตาม ~33,000 คน • เกร็ดความรู้อนิเมะ",
       "contact.ch3Title": "ส่งอีเมลโดยตรง",
 
@@ -286,13 +571,34 @@
 
   var CATEGORY_ORDER = ["all", "workshops", "university", "awards"];
 
+  var SERVICE_INQUIRY_META = {
+    coaching: {
+      enLabel: "1-on-1 English Speaking & Coaching Sessions",
+      thLabel: "ฝึกพูดภาษาอังกฤษตัวต่อตัว",
+      enSubject: "Inquiry: 1-on-1 English Speaking & Coaching Sessions",
+      thSubject: "สอบถามบริการ: ฝึกพูดภาษาอังกฤษตัวต่อตัว",
+    },
+    translation: {
+      enLabel: "EN ↔ TH Translation & Bilingual MC / Interpreting",
+      thLabel: "แปลภาษาอังกฤษ-ไทย และพิธีกร/ล่ามสองภาษา",
+      enSubject: "Inquiry: EN ↔ TH Translation / Bilingual MC & Interpreting",
+      thSubject: "สอบถามบริการ: แปลภาษาอังกฤษ-ไทย และพิธีกร/ล่ามสองภาษา",
+    },
+    content: {
+      enLabel: "Educational Short-Form Content Creation",
+      thLabel: "สร้างคอนเทนต์วิดีโอสั้นเพื่อการศึกษา",
+      enSubject: "Inquiry: Educational Short-Form Content Creation",
+      thSubject: "สอบถามบริการ: สร้างคอนเทนต์วิดีโอสั้นเพื่อการศึกษา",
+    },
+  };
+
   /* =========================================================================
-     2. Curated 125-Photo Bilingual Gallery Manifest
+     3. Curated Gallery Manifest (125 files on disk; burst duplicates flagged)
      ========================================================================= */
   var INITIAL_VISIBLE_COUNT = 24;
   var LOAD_MORE_STEP = 24;
 
-  var GALLERY_ITEMS = [
+  var galleryItems = [
     {
         "src": "assets/images/portfolio/young-ambassador-workshop10.jpg",
         "category": "workshops",
@@ -380,7 +686,8 @@
         "titleEn": "Young Ambassador Certification Ceremony",
         "titleTh": "พิธีรับประกาศนียบัตรทูตเยาวชน",
         "captionEn": "Awarded the MFU Young Ambassador certificate for leadership and university representation.",
-        "captionTh": "รับมอบประกาศนียบัตรทูตเยาวชน มหาวิทยาลัยแม่ฟ้าหลวง จากการมีส่วนร่วมด้านผู้นำและกิจกรรมนักศึกษา"
+        "captionTh": "รับมอบประกาศนียบัตรทูตเยาวชน มหาวิทยาลัยแม่ฟ้าหลวง จากการมีส่วนร่วมด้านผู้นำและกิจกรรมนักศึกษา",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/thai-cultural-workshop-group-photo.jpg",
@@ -428,7 +735,8 @@
         "titleEn": "AIMS 2022 Virtual Workshop Certificate",
         "titleTh": "เกียรติบัตรผู้เข้าร่วม AIMS Virtual Workshop 2022",
         "captionEn": "Certificate of Participation from Mae Fah Luang University for 'Empowering Young Change-Makers on SDGs'.",
-        "captionTh": "เกียรติบัตรการเข้าร่วมโครงการนานาชาติ AIMS Student Virtual Workshop หัวข้อ SDGs"
+        "captionTh": "เกียรติบัตรการเข้าร่วมโครงการนานาชาติ AIMS Student Virtual Workshop หัวข้อ SDGs",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/ams-sdgs-05.png",
@@ -452,7 +760,8 @@
         "titleEn": "University MOU Signing Ceremony Staff 01",
         "titleTh": "สตาฟฟ์พิธีลงนามความร่วมมือทางวิชาการ 01",
         "captionEn": "Assisting executive protocol at an official university MOU signing ceremony with university leadership.",
-        "captionTh": "ปฏิบัติหน้าที่ต้อนรับและดูแลความเรียบร้อยในพิธีลงนามความร่วมมือร่วมกับคณะผู้บริหารมหาวิทยาลัย"
+        "captionTh": "ปฏิบัติหน้าที่ต้อนรับและดูแลความเรียบร้อยในพิธีลงนามความร่วมมือร่วมกับคณะผู้บริหารมหาวิทยาลัย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/being-a-staff-at-signing-activity-02-with-the-president-and-vice-president.jpg",
@@ -516,7 +825,8 @@
         "titleEn": "Dormitory Committee — English MC 02",
         "titleTh": "พิธีกรภาษาอังกฤษ คณะกรรมการหอพัก 02",
         "captionEn": "Hosting evening university dormitory activities as English Master of Ceremonies.",
-        "captionTh": "ดำเนินรายการภาคภาษาอังกฤษในกิจกรรมนักศึกษาหอพักของมหาวิทยาลัย"
+        "captionTh": "ดำเนินรายการภาคภาษาอังกฤษในกิจกรรมนักศึกษาหอพักของมหาวิทยาลัย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/dorm-comittee-being-an-english-mc03.jpg",
@@ -540,7 +850,8 @@
         "titleEn": "Official Roundtable Interpreter — Doi Tung 02",
         "titleTh": "ล่ามแปลภาษาในการประชุม ณ ดอยตุง 02",
         "captionEn": "Providing Thai–English consecutive interpretation during an official roundtable conference at Doi Tung.",
-        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาไทย–อังกฤษในการประชุมหารืออย่างเป็นทางการ ณ ดอยตุง"
+        "captionTh": "ปฏิบัติหน้าที่ล่ามแปลภาษาไทย–อังกฤษในการประชุมหารืออย่างเป็นทางการ ณ ดอยตุง",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/pick-up-international-students01.jpg",
@@ -548,7 +859,8 @@
         "titleEn": "International Students Airport Pick-Up 01",
         "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 01",
         "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
-        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/pick-up-international-students02.jpg",
@@ -556,7 +868,8 @@
         "titleEn": "International Students Airport Pick-Up 02",
         "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 02",
         "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
-        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/pick-up-international-students03.jpg",
@@ -580,7 +893,8 @@
         "titleEn": "International Students Airport Pick-Up 05",
         "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 05",
         "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
-        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/pick-up-international-students06.jpg",
@@ -596,7 +910,8 @@
         "titleEn": "International Students Airport Pick-Up 07",
         "titleTh": "ทีมต้อนรับนักศึกษาต่างชาติที่สนามบิน 07",
         "captionEn": "Welcoming arriving international exchange students and helping them settle in at MFU.",
-        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ"
+        "captionTh": "รับส่งและอำนวยความสะดวกแก่นักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาศึกษาต่อ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/pick-up-taiwanese-students01.jpg",
@@ -684,7 +999,8 @@
         "titleEn": "Ambassador Campus Tour Staff 02",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 02",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour03.jpg",
@@ -708,7 +1024,8 @@
         "titleEn": "Ambassador Campus Tour Staff 05",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 05",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour06.jpg",
@@ -716,7 +1033,8 @@
         "titleEn": "Ambassador Campus Tour Staff 06",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 06",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour07.jpg",
@@ -740,7 +1058,8 @@
         "titleEn": "Ambassador Campus Tour Staff 09",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 09",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour10.jpg",
@@ -748,7 +1067,8 @@
         "titleEn": "Ambassador Campus Tour Staff 10",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 10",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour11.jpg",
@@ -780,7 +1100,8 @@
         "titleEn": "Ambassador Campus Tour Staff 15",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 15",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour16.jpg",
@@ -788,7 +1109,8 @@
         "titleEn": "Ambassador Campus Tour Staff 16",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 16",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour17.jpg",
@@ -804,7 +1126,8 @@
         "titleEn": "Ambassador Campus Tour Staff 18",
         "titleTh": "สตาฟฟ์นำชมวิทยาเขต โครงการทูตเยาวชน 18",
         "captionEn": "Coordinating campus tour stops and hosting ambassadors around Mae Fah Luang University.",
-        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน"
+        "captionTh": "ดูแลและนำชมจุดสำคัญรอบมหาวิทยาลัยแม่ฟ้าหลวงในกิจกรรมทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-female-ambassador-campus-tour19.jpg",
@@ -932,7 +1255,8 @@
         "titleEn": "Thai Cultural Workshop — English MC & Organizer 04",
         "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 04",
         "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
-        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-05.jpg",
@@ -940,7 +1264,8 @@
         "titleEn": "Thai Cultural Workshop — English MC & Organizer 05",
         "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 05",
         "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
-        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-thai-cultural-workshop-being-an-english-mc-organizer-06.jpg",
@@ -948,7 +1273,8 @@
         "titleEn": "Thai Cultural Workshop — English MC & Organizer 06",
         "titleTh": "พิธีกรภาษาอังกฤษและผู้จัดเวิร์กชอปวัฒนธรรมไทย 06",
         "captionEn": "Organizing and hosting the Thai Cultural Workshop in English for international participants.",
-        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย"
+        "captionTh": "รับหน้าที่พิธีกรภาษาอังกฤษและทีมผู้จัดกิจกรรมเวิร์กชอปแลกเปลี่ยนวัฒนธรรมไทย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/staff-thai-cultural-workshop-tag.jpg",
@@ -1012,7 +1338,8 @@
         "titleEn": "Young Ambassador Workshop 03",
         "titleTh": "เวิร์กชอปทูตเยาวชน 03",
         "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
-        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/young-ambassador-workshop04.jpg",
@@ -1044,7 +1371,8 @@
         "titleEn": "Young Ambassador Workshop 07",
         "titleTh": "เวิร์กชอปทูตเยาวชน 07",
         "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
-        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/young-ambassador-workshop08-2.jpg",
@@ -1052,7 +1380,8 @@
         "titleEn": "Young Ambassador Workshop 08 (Alt)",
         "titleTh": "เวิร์กชอปทูตเยาวชน 08 (มุมเพิ่มเติม)",
         "captionEn": "Collaborative leadership training and communication exercises during the Young Ambassador Workshop.",
-        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน"
+        "captionTh": "กิจกรรมกลุ่มและการฝึกทักษะภาวะผู้นำและการสื่อสารในเวิร์กชอปทูตเยาวชน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/young-ambassador-workshop08.jpg",
@@ -1076,7 +1405,8 @@
         "titleEn": "International Students Cafe Meetup",
         "titleTh": "พบปะต้อนรับนักศึกษาต่างชาติที่คาเฟ่",
         "captionEn": "Hosting international exchange students over a casual welcome meetup in Chiang Rai.",
-        "captionTh": "ต้อนรับและพูดคุยแลกเปลี่ยนวัฒนธรรมกับนักศึกษาต่างชาติในบรรยากาศเป็นกันเองที่เชียงราย"
+        "captionTh": "ต้อนรับและพูดคุยแลกเปลี่ยนวัฒนธรรมกับนักศึกษาต่างชาติในบรรยากาศเป็นกันเองที่เชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1700063647345.jpg",
@@ -1084,7 +1414,8 @@
         "titleEn": "Chiang Rai Airport Arrival Welcome 01",
         "titleTh": "ต้อนรับนักศึกษาต่างชาติ ณ สนามบินเชียงราย 01",
         "captionEn": "Greeting arriving international exchange students with a welcome sign at Chiang Rai International Airport.",
-        "captionTh": "ถือป้ายต้อนรับนักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาถึงท่าอากาศยานแม่ฟ้าหลวง เชียงราย"
+        "captionTh": "ถือป้ายต้อนรับนักศึกษาแลกเปลี่ยนนานาชาติที่เดินทางมาถึงท่าอากาศยานแม่ฟ้าหลวง เชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1700063650345.jpg",
@@ -1092,7 +1423,8 @@
         "titleEn": "Chiang Rai Airport Arrival Welcome 02",
         "titleTh": "ต้อนรับนักศึกษาต่างชาติ ณ สนามบินเชียงราย 02",
         "captionEn": "Group photo with newly arrived international students and MFU student hosts at the airport.",
-        "captionTh": "ถ่ายภาพร่วมกับกลุ่มนักศึกษาแลกเปลี่ยนนานาชาติและทีมสตาฟฟ์ต้อนรับที่สนามบิน"
+        "captionTh": "ถ่ายภาพร่วมกับกลุ่มนักศึกษาแลกเปลี่ยนนานาชาติและทีมสตาฟฟ์ต้อนรับที่สนามบิน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980679854.jpg",
@@ -1100,7 +1432,8 @@
         "titleEn": "Baan Dam Museum Cultural Tour 02",
         "titleTh": "นำชมพิพิธภัณฑ์บ้านดำ เชียงราย 02",
         "captionEn": "Guiding exchange students through Chiang Rai's Baan Dam Museum as MFU cultural tour staff.",
-        "captionTh": "ปฏิบัติหน้าที่สตาฟฟ์นำชมและแลกเปลี่ยนเรื่องราวศิลปะล้านนา ณ พิพิธภัณฑ์บ้านดำ"
+        "captionTh": "ปฏิบัติหน้าที่สตาฟฟ์นำชมและแลกเปลี่ยนเรื่องราวศิลปะล้านนา ณ พิพิธภัณฑ์บ้านดำ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980686129.jpg",
@@ -1116,7 +1449,8 @@
         "titleEn": "Baan Dam Museum — Main Hall Guide 02",
         "titleTh": "นำชมโถงจัดแสดงหลัก พิพิธภัณฑ์บ้านดำ 02",
         "captionEn": "Sharing Northern Thai art history and cultural stories inside Baan Dam Museum.",
-        "captionTh": "บรรยายและดูแลคณะนักศึกษาต่างชาติระหว่างเยี่ยมชมโถงจัดแสดง พิพิธภัณฑ์บ้านดำ"
+        "captionTh": "บรรยายและดูแลคณะนักศึกษาต่างชาติระหว่างเยี่ยมชมโถงจัดแสดง พิพิธภัณฑ์บ้านดำ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980688010.jpg",
@@ -1124,7 +1458,8 @@
         "titleEn": "Baan Dam Museum — Main Hall Guide 03",
         "titleTh": "นำชมโถงจัดแสดงหลัก พิพิธภัณฑ์บ้านดำ 03",
         "captionEn": "MFU student tour staff escorting international guests through the museum gallery.",
-        "captionTh": "ทีมสตาฟฟ์นักศึกษามหาวิทยาลัยแม่ฟ้าหลวงดูแลคณะนักศึกษาแลกเปลี่ยนภายในพิพิธภัณฑ์"
+        "captionTh": "ทีมสตาฟฟ์นักศึกษามหาวิทยาลัยแม่ฟ้าหลวงดูแลคณะนักศึกษาแลกเปลี่ยนภายในพิพิธภัณฑ์",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980693399.jpg",
@@ -1132,7 +1467,8 @@
         "titleEn": "Chiang Rai Cultural Dining Meetup 01",
         "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 01",
         "captionEn": "Celebrating Northern Thai cuisine together with exchange students and MFU red-vest staff.",
-        "captionTh": "ถ่ายภาพหมู่กับนักศึกษาต่างชาติและทีมสตาฟฟ์เสื้อกั๊กแดงระหว่างมื้ออาหารพื้นเมืองเชียงราย"
+        "captionTh": "ถ่ายภาพหมู่กับนักศึกษาต่างชาติและทีมสตาฟฟ์เสื้อกั๊กแดงระหว่างมื้ออาหารพื้นเมืองเชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980694055.jpg",
@@ -1140,7 +1476,8 @@
         "titleEn": "Chiang Rai Cultural Dining Meetup 02",
         "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 02",
         "captionEn": "Cross-cultural lunch gathering during the Chiang Rai Discovery student trip.",
-        "captionTh": "บรรยากาศความประทับใจมื้อกลางวันในทริปเรียนรู้วัฒนธรรมเชียงราย"
+        "captionTh": "บรรยากาศความประทับใจมื้อกลางวันในทริปเรียนรู้วัฒนธรรมเชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980695107.jpg",
@@ -1156,7 +1493,8 @@
         "titleEn": "Chiang Rai Cultural Dining Meetup 04",
         "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 04",
         "captionEn": "Group snapshot with MFU student hosts and international visitors.",
-        "captionTh": "ภาพความทรงจำร่วมกับคณะนักศึกษาต่างชาติและทีมงานดูแล"
+        "captionTh": "ภาพความทรงจำร่วมกับคณะนักศึกษาต่างชาติและทีมงานดูแล",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980696513.jpg",
@@ -1164,7 +1502,8 @@
         "titleEn": "Chiang Rai Cultural Dining Meetup 05",
         "titleTh": "รับประทานอาหารพื้นเมืองเชียงรายร่วมกัน 05",
         "captionEn": "Wrapping up lunch before continuing the Chiang Rai cultural itinerary.",
-        "captionTh": "ปิดท้ายมื้ออาหารพื้นเมืองก่อนออกเดินทางไปยังสถานที่ท่องเที่ยวเชิงวัฒนธรรมถัดไป"
+        "captionTh": "ปิดท้ายมื้ออาหารพื้นเมืองก่อนออกเดินทางไปยังสถานที่ท่องเที่ยวเชิงวัฒนธรรมถัดไป",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980702950.jpg",
@@ -1188,7 +1527,8 @@
         "titleEn": "Chiang Rai Tea Tasting Experience 02",
         "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 02",
         "captionEn": "Raising tea cups together during the Chiang Rai tea plantation cafe visit.",
-        "captionTh": "ยกแก้วชาเชียร์ร่วมกันระหว่างทริปเยี่ยมชมไร่ชาและคาเฟ่เชียงราย"
+        "captionTh": "ยกแก้วชาเชียร์ร่วมกันระหว่างทริปเยี่ยมชมไร่ชาและคาเฟ่เชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980705397.jpg",
@@ -1196,7 +1536,8 @@
         "titleEn": "Chiang Rai Tea Tasting Experience 03",
         "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 03",
         "captionEn": "Sampling signature Chiang Rai teas with exchange students.",
-        "captionTh": "ลิ้มรสชาขึ้นชื่อของจังหวัดเชียงรายร่วมกับคณะนักศึกษาแลกเปลี่ยน"
+        "captionTh": "ลิ้มรสชาขึ้นชื่อของจังหวัดเชียงรายร่วมกับคณะนักศึกษาแลกเปลี่ยน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980706125.jpg",
@@ -1204,7 +1545,8 @@
         "titleEn": "Chiang Rai Tea Tasting Experience 04",
         "titleTh": "กิจกรรมชิมชาและเรียนรู้วัฒนธรรมชาเชียงราย 04",
         "captionEn": "Group moment at the tea tasting counter in Chiang Rai.",
-        "captionTh": "ภาพหมู่เป็นที่ระลึก ณ โต๊ะชิมชาเชียงราย"
+        "captionTh": "ภาพหมู่เป็นที่ระลึก ณ โต๊ะชิมชาเชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980711863.jpg",
@@ -1212,7 +1554,8 @@
         "titleEn": "Singha Park Chiang Rai Excursion 02",
         "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 02",
         "captionEn": "Exchange students and MFU hosts enjoying the open hills of Singha Park.",
-        "captionTh": "บรรยากาศความสนุกสนานของนักศึกษาแลกเปลี่ยนและทีมสตาฟฟ์ที่สิงห์ปาร์ค"
+        "captionTh": "บรรยากาศความสนุกสนานของนักศึกษาแลกเปลี่ยนและทีมสตาฟฟ์ที่สิงห์ปาร์ค",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980712976.jpg",
@@ -1220,7 +1563,8 @@
         "titleEn": "Singha Park Chiang Rai Excursion 03",
         "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 03",
         "captionEn": "Capturing team spirit during the Chiang Rai cultural sightseeing day.",
-        "captionTh": "เก็บภาพความประทับใจร่วมกันในวันทัศนศึกษาจังหวัดเชียงราย"
+        "captionTh": "เก็บภาพความประทับใจร่วมกันในวันทัศนศึกษาจังหวัดเชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980713815.jpg",
@@ -1228,7 +1572,8 @@
         "titleEn": "Singha Park Chiang Rai Excursion 04",
         "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 04",
         "captionEn": "Group celebration at Singha Park with international student friends.",
-        "captionTh": "ถ่ายภาพหมู่ร่วมกับเพื่อนนักศึกษาต่างชาติ ณ สิงห์ปาร์ค เชียงราย"
+        "captionTh": "ถ่ายภาพหมู่ร่วมกับเพื่อนนักศึกษาต่างชาติ ณ สิงห์ปาร์ค เชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980714505.jpg",
@@ -1236,7 +1581,8 @@
         "titleEn": "Singha Park Chiang Rai Excursion 05",
         "titleTh": "นำเที่ยวสิงห์ปาร์ค เชียงราย 05",
         "captionEn": "All smiles with the Chiang Rai Discovery tour group at Singha Park.",
-        "captionTh": "รอยยิ้มของคณะทริป Chiang Rai Discovery ณ สิงห์ปาร์ค"
+        "captionTh": "รอยยิ้มของคณะทริป Chiang Rai Discovery ณ สิงห์ปาร์ค",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980715244.jpg",
@@ -1244,7 +1590,8 @@
         "titleEn": "Singha Park Farm Tour Tram 01",
         "titleTh": "นั่งรถรางชมธรรมชาติ สิงห์ปาร์ค 01",
         "captionEn": "Riding the open-air tour tram across Singha Park with international students.",
-        "captionTh": "นั่งรถรางชมวิวทิวทัศน์รอบไร่สิงห์ปาร์คร่วมกับกลุ่มนักศึกษาต่างชาติ"
+        "captionTh": "นั่งรถรางชมวิวทิวทัศน์รอบไร่สิงห์ปาร์คร่วมกับกลุ่มนักศึกษาต่างชาติ",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980716045.jpg",
@@ -1252,7 +1599,8 @@
         "titleEn": "Singha Park Farm Tour Tram 02",
         "titleTh": "นั่งรถรางชมธรรมชาติ สิงห์ปาร์ค 02",
         "captionEn": "Guiding students along the scenic farm tram loop.",
-        "captionTh": "ดูแลและแนะนำจุดชมวิวต่าง ๆ ระหว่างนั่งรถรางชมสวน"
+        "captionTh": "ดูแลและแนะนำจุดชมวิวต่าง ๆ ระหว่างนั่งรถรางชมสวน",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980716747.jpg",
@@ -1284,7 +1632,8 @@
         "titleEn": "Wat Rong Khun (White Temple) Visit 02",
         "titleTh": "เยี่ยมชมความงดงามวัดร่องขุ่น 02",
         "captionEn": "Sharing Thai contemporary art insights at Chiang Rai's iconic White Temple.",
-        "captionTh": "แลกเปลี่ยนมุมมองศิลปะร่วมสมัยไทย ณ วัดร่องขุ่น แลนด์มาร์กสำคัญของเชียงราย"
+        "captionTh": "แลกเปลี่ยนมุมมองศิลปะร่วมสมัยไทย ณ วัดร่องขุ่น แลนด์มาร์กสำคัญของเชียงราย",
+        "hidden": true
     },
     {
         "src": "assets/images/portfolio/1749980793128.jpg",
@@ -1297,17 +1646,64 @@
 ];
 
   /* =========================================================================
-     Shared App State
+     Shared State & Helpers
      ========================================================================= */
   var currentLang = "en";
+  var selectedServiceKey = null;
 
   function t(key) {
     var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
     return dict[key] || TRANSLATIONS.en[key] || key;
   }
 
+  function getFilename(src) {
+    if (!src) return "";
+    var parts = src.split("/");
+    return parts[parts.length - 1];
+  }
+
+  /**
+   * Merges base galleryItems with GALLERY_OVERRIDES so hiding, pinning
+   * (featuredOrder), or customizing EN/TH titles/captions takes one edit.
+   */
+  function buildResolvedGalleryItems() {
+    return galleryItems
+      .map(function (item, originalIdx) {
+        var filename = getFilename(item.src);
+        var override = GALLERY_OVERRIDES[filename] || null;
+        var merged = {
+          src: item.src,
+          category: item.category,
+          titleEn: (override && override.titleEn) || item.titleEn,
+          titleTh: (override && override.titleTh) || item.titleTh,
+          captionEn: (override && override.captionEn) || item.captionEn,
+          captionTh: (override && override.captionTh) || item.captionTh,
+          featured: Boolean(item.featured),
+          hidden:
+            override && typeof override.hidden === "boolean"
+              ? override.hidden
+              : Boolean(item.hidden),
+          featuredOrder:
+            override && typeof override.featuredOrder === "number"
+              ? override.featuredOrder
+              : Infinity,
+          _originalIdx: originalIdx,
+        };
+        if (merged.featuredOrder === 1) {
+          merged.featured = true;
+        }
+        return merged;
+      })
+      .sort(function (a, b) {
+        if (a.featuredOrder !== b.featuredOrder) {
+          return a.featuredOrder - b.featuredOrder;
+        }
+        return a._originalIdx - b._originalIdx;
+      });
+  }
+
   /* =========================================================================
-     3. Toast Feedback Helper
+     4. Toast Feedback Helper
      ========================================================================= */
   var Toast = (function () {
     var el = null;
@@ -1328,7 +1724,7 @@
   })();
 
   /* =========================================================================
-     4. Theme Controller (Dark Default)
+     5. Theme Controller (Dark Default)
      ========================================================================= */
   var Theme = (function () {
     var STORAGE_KEY = "portfolio-theme";
@@ -1376,7 +1772,7 @@
   })();
 
   /* =========================================================================
-     5. Navigation Controller
+     6. Navigation Controller
      ========================================================================= */
   var Navigation = (function () {
     var header = null;
@@ -1481,20 +1877,22 @@
   })();
 
   /* =========================================================================
-     6. Smart Visual Gallery, Bilingual Filters & Lightbox Modal
+     7. Curated Visual Gallery, Bilingual Filters & Lightbox Modal
      ========================================================================= */
   var Gallery = (function () {
-    var allItems = GALLERY_ITEMS;
+    var allResolvedItems = [];
+    var visiblePool = [];
     var activeCategory = "all";
     var visibleLimit = INITIAL_VISIBLE_COUNT;
-    var filteredItems = allItems.slice();
-    var lightboxItems = allItems.slice();
+    var filteredItems = [];
+    var lightboxItems = [];
     var activeIndex = -1;
     var lastFocusedElement = null;
     var touchStartX = null;
 
     var gridEl = null;
     var countEl = null;
+    var heroCountEl = null;
     var filtersEl = null;
     var controlsEl = null;
     var lightboxEl = null;
@@ -1525,8 +1923,8 @@
     }
 
     function countByCategory(catKey) {
-      if (catKey === "all") return allItems.length;
-      return allItems.filter(function (item) {
+      if (catKey === "all") return visiblePool.length;
+      return visiblePool.filter(function (item) {
         return item.category === catKey;
       }).length;
     }
@@ -1547,9 +1945,9 @@
 
     function updateFilteredItems() {
       if (activeCategory === "all") {
-        filteredItems = allItems.slice();
+        filteredItems = visiblePool.slice();
       } else {
-        filteredItems = allItems.filter(function (item) {
+        filteredItems = visiblePool.filter(function (item) {
           return item.category === activeCategory;
         });
       }
@@ -1608,8 +2006,8 @@
       progress.className = "gallery-progress";
       progress.textContent =
         currentLang === "th"
-          ? "แสดง " + shownCount + " จากทั้งหมด " + totalCount + " ภาพ"
-          : "Showing " + shownCount + " of " + totalCount + " photographs";
+          ? "แสดง " + shownCount + " จากทั้งหมด " + totalCount + " ภาพที่คัดสรร"
+          : "Showing " + shownCount + " of " + totalCount + " curated photographs";
 
       var remaining = totalCount - shownCount;
       var nextBatch = Math.min(LOAD_MORE_STEP, remaining);
@@ -1653,10 +2051,14 @@
       if (countEl) {
         countEl.textContent =
           currentLang === "th"
-            ? total + " ภาพ"
+            ? total + " ภาพคัดสรร"
             : total === 1
-              ? "1 Photograph"
-              : total + " Photographs";
+              ? "1 Curated Photo"
+              : total + " Curated Photos";
+      }
+
+      if (heroCountEl) {
+        heroCountEl.textContent = String(visiblePool.length);
       }
 
       var fragment = document.createDocumentFragment();
@@ -1669,7 +2071,8 @@
 
         var figure = document.createElement("figure");
         figure.className =
-          "gallery-item gallery-card" + (item.featured ? " gallery-card--featured" : "");
+          "gallery-item gallery-card" +
+          (item.featured ? " gallery-card--featured" : "");
         figure.setAttribute("role", "listitem");
 
         var button = document.createElement("button");
@@ -1792,11 +2195,18 @@
     }
 
     function openBySrc(src, triggerEl) {
-      var idx = allItems.findIndex(function (item) {
+      var idxVisible = visiblePool.findIndex(function (item) {
         return item.src === src;
       });
-      if (idx !== -1) {
-        openLightboxFromList(allItems, idx, triggerEl);
+      if (idxVisible !== -1) {
+        openLightboxFromList(visiblePool, idxVisible, triggerEl);
+        return;
+      }
+      var idxAll = allResolvedItems.findIndex(function (item) {
+        return item.src === src;
+      });
+      if (idxAll !== -1) {
+        openLightboxFromList(allResolvedItems, idxAll, triggerEl);
       }
     }
 
@@ -1825,7 +2235,6 @@
     }
 
     function bindEvents() {
-      // Wire Featured Project buttons to open their exact photo in the lightbox
       document.querySelectorAll("[data-open-lightbox-src]").forEach(function (el) {
         el.addEventListener("click", function () {
           var src = el.getAttribute("data-open-lightbox-src");
@@ -1906,6 +2315,7 @@
     function init() {
       gridEl = document.getElementById("gallery-grid");
       countEl = document.getElementById("gallery-count");
+      heroCountEl = document.getElementById("hero-curated-count");
       filtersEl = document.getElementById("gallery-filters");
       controlsEl = document.getElementById("gallery-controls");
       lightboxEl = document.getElementById("lightbox");
@@ -1917,6 +2327,11 @@
       closeBtnEl = document.getElementById("lightbox-close");
       prevBtnEl = document.getElementById("lightbox-prev");
       nextBtnEl = document.getElementById("lightbox-next");
+
+      allResolvedItems = buildResolvedGalleryItems();
+      visiblePool = allResolvedItems.filter(function (item) {
+        return !item.hidden;
+      });
 
       updateFilteredItems();
       renderFilters();
@@ -1931,7 +2346,95 @@
   })();
 
   /* =========================================================================
-     7. Language Controller (EN | TH Toggle Persisted in localStorage)
+     8. Freelance Service Inquiry Flow (Pre-fills Contact Email & Highlights)
+     ========================================================================= */
+  var ServiceInquiry = (function () {
+    var bannerEl = null;
+    var bannerTextEl = null;
+    var clearBtnEl = null;
+    var mailtoEl = null;
+    var contactCardEl = null;
+    var highlightTimer = null;
+
+    function renderInquiryState() {
+      if (!bannerEl || !bannerTextEl || !mailtoEl) return;
+
+      if (!selectedServiceKey || !SERVICE_INQUIRY_META[selectedServiceKey]) {
+        bannerEl.hidden = true;
+        mailtoEl.href = "mailto:Kachapoom1155@gmail.com";
+        return;
+      }
+
+      var meta = SERVICE_INQUIRY_META[selectedServiceKey];
+      var prefix = currentLang === "th" ? "บริการที่สนใจ: " : "Selected Service: ";
+      var label = currentLang === "th" ? meta.thLabel : meta.enLabel;
+      var subject = currentLang === "th" ? meta.thSubject : meta.enSubject;
+
+      bannerTextEl.textContent = prefix + label;
+      bannerEl.hidden = false;
+      mailtoEl.href =
+        "mailto:Kachapoom1155@gmail.com?subject=" + encodeURIComponent(subject);
+    }
+
+    function selectService(serviceKey) {
+      selectedServiceKey = serviceKey;
+      renderInquiryState();
+
+      var contactSection = document.getElementById("contact");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      if (contactCardEl) {
+        contactCardEl.classList.add("is-highlighted");
+        if (highlightTimer) window.clearTimeout(highlightTimer);
+        highlightTimer = window.setTimeout(function () {
+          contactCardEl.classList.remove("is-highlighted");
+        }, 2400);
+      }
+
+      var meta = SERVICE_INQUIRY_META[serviceKey];
+      if (meta) {
+        Toast.show(
+          currentLang === "th"
+            ? "เลือกบริการแล้ว: " + meta.thLabel
+            : "Inquiry ready: " + meta.enLabel
+        );
+      }
+    }
+
+    function init() {
+      bannerEl = document.getElementById("inquiry-banner");
+      bannerTextEl = document.getElementById("inquiry-banner-text");
+      clearBtnEl = document.getElementById("inquiry-clear-btn");
+      mailtoEl = document.getElementById("contact-mailto-link");
+      contactCardEl = document.getElementById("contact-card");
+
+      document.querySelectorAll("[data-service-inquiry]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-service-inquiry");
+          if (key) selectService(key);
+        });
+      });
+
+      if (clearBtnEl) {
+        clearBtnEl.addEventListener("click", function () {
+          selectedServiceKey = null;
+          renderInquiryState();
+        });
+      }
+
+      renderInquiryState();
+    }
+
+    return {
+      init: init,
+      refreshLanguage: renderInquiryState,
+    };
+  })();
+
+  /* =========================================================================
+     9. Language Controller (EN | TH Toggle Persisted in localStorage)
      ========================================================================= */
   var I18n = (function () {
     var STORAGE_KEY = "portfolio-lang";
@@ -1941,7 +2444,6 @@
       document.documentElement.setAttribute("lang", currentLang);
       document.title = t("page.title");
 
-      // Translate all static [data-i18n] nodes in DOM
       document.querySelectorAll("[data-i18n]").forEach(function (node) {
         var key = node.getAttribute("data-i18n");
         if (key) {
@@ -1949,15 +2451,14 @@
         }
       });
 
-      // Update active state on EN | TH toggle buttons
       document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
         var isMatch = btn.getAttribute("data-lang-btn") === currentLang;
         btn.classList.toggle("is-active", isMatch);
         btn.setAttribute("aria-pressed", String(isMatch));
       });
 
-      // Re-render bilingual gallery cards, filter tabs & lightbox
       Gallery.refreshLanguage();
+      ServiceInquiry.refreshLanguage();
 
       if (persist) {
         try {
@@ -1989,7 +2490,7 @@
   })();
 
   /* =========================================================================
-     8. One-Click Copy Email Button + Toast Feedback
+     10. One-Click Copy Email, Channel Links & Printable CV / PDF Trigger
      ========================================================================= */
   var CopyEmail = (function () {
     var resetTimer = null;
@@ -2044,15 +2545,34 @@
     return { init: init };
   })();
 
+  function initPrintAndChannels() {
+    // Sync channel links from CHANNEL_LINKS config
+    document.querySelectorAll("[data-channel-link]").forEach(function (link) {
+      var key = link.getAttribute("data-channel-link");
+      if (key && CHANNEL_LINKS[key]) {
+        link.setAttribute("href", CHANNEL_LINKS[key]);
+      }
+    });
+
+    // Trigger clean white A4 CV / Portfolio print-to-PDF dialog
+    document.querySelectorAll("[data-print-cv]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.print();
+      });
+    });
+  }
+
   /* =========================================================================
-     9. Bootstrap
+     11. Bootstrap
      ========================================================================= */
   function initApp() {
     Theme.init();
     Navigation.init();
     Gallery.init();
+    ServiceInquiry.init();
     I18n.init();
     CopyEmail.init();
+    initPrintAndChannels();
 
     var yearEl = document.getElementById("current-year");
     if (yearEl) {

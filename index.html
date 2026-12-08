@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Kachapoom — Content Creator bridging languages, education, and technology."
+    content="Kachapoom — Content Creator, Educator & Bilingual Communicator bridging languages, education, and technology."
   />
   <title>Kachapoom — Content Creator | Languages • Education • Tech</title>
 
@@ -55,12 +55,13 @@
           <li><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
           <li><a class="nav-link" href="#experience" data-i18n="nav.experience">Experience &amp; Activities</a></li>
           <li><a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="nav-link" href="#services" data-i18n="nav.services">Services</a></li>
           <li><a class="nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
           <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
-      <!-- Utility Controls: Prominent EN | TH Switcher + Subtle Theme Toggle + Mobile Menu -->
+      <!-- Utility Controls: EN | TH Switcher + Theme Toggle + Mobile Menu -->
       <div class="header-actions">
         <div
           class="lang-toggle"
@@ -180,6 +181,7 @@
           <li><a class="mobile-nav-link" href="#about" data-i18n="nav.about">About</a></li>
           <li><a class="mobile-nav-link" href="#experience" data-i18n="nav.experience">Experience &amp; Activities</a></li>
           <li><a class="mobile-nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="mobile-nav-link" href="#services" data-i18n="nav.services">Services</a></li>
           <li><a class="mobile-nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
           <li><a class="mobile-nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
@@ -223,6 +225,18 @@
               <a href="#contact" class="button button-ghost" data-i18n="hero.ctaSecondary">
                 Get in Touch
               </a>
+              <button
+                type="button"
+                class="button button-subtle"
+                data-print-cv
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="cv.downloadBtn">Save CV / Portfolio PDF</span>
+              </button>
             </div>
           </div>
 
@@ -259,8 +273,8 @@
             <span class="hero-stat-label" data-i18n="hero.statTeaching">Volunteer Teaching</span>
           </div>
           <div class="hero-stat">
-            <span class="hero-stat-value">125+</span>
-            <span class="hero-stat-label" data-i18n="hero.statArchive">Visual Archive Photos</span>
+            <span class="hero-stat-value" id="hero-curated-count">80+</span>
+            <span class="hero-stat-label" data-i18n="hero.statArchive">Curated Archive Photos</span>
           </div>
         </div>
       </div>
@@ -303,7 +317,6 @@
 
         <!-- 3 Core Skill Cards -->
         <div class="skills-grid">
-          <!-- Skill Card 1 -->
           <article class="glass-card skill-card">
             <div class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -327,7 +340,6 @@
             </ul>
           </article>
 
-          <!-- Skill Card 2 -->
           <article class="glass-card skill-card">
             <div class="skill-icon skill-icon--indigo" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -345,7 +357,6 @@
             </ul>
           </article>
 
-          <!-- Skill Card 3 -->
           <article class="glass-card skill-card">
             <div class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -382,7 +393,6 @@
         </div>
 
         <div class="milestones-grid">
-          <!-- Milestone 1 -->
           <article class="glass-card milestone-card">
             <div class="milestone-top">
               <span class="milestone-metric" data-i18n="exp.m1.metric">~14,500 Followers</span>
@@ -394,7 +404,6 @@
             </p>
           </article>
 
-          <!-- Milestone 2 -->
           <article class="glass-card milestone-card">
             <div class="milestone-top">
               <span class="milestone-metric milestone-metric--indigo" data-i18n="exp.m2.metric">~33,000 Followers</span>
@@ -406,7 +415,6 @@
             </p>
           </article>
 
-          <!-- Milestone 3 -->
           <article class="glass-card milestone-card">
             <div class="milestone-top">
               <span class="milestone-metric" data-i18n="exp.m3.metric">2&times; Outreach</span>
@@ -420,7 +428,6 @@
             </p>
           </article>
 
-          <!-- Milestone 4 -->
           <article class="glass-card milestone-card">
             <div class="milestone-top">
               <span class="milestone-metric milestone-metric--indigo" data-i18n="exp.m4.metric">Youth Ambassador</span>
@@ -472,24 +479,26 @@
             </button>
             <div class="project-card-body">
               <h3 class="project-title" data-i18n="proj.p1.title">
-                MFU Young Ambassador &amp; Youth Workshops
+                MFU Young Ambassador &amp; Youth Leadership
               </h3>
               <p class="project-summary" data-i18n="proj.p1.desc">
-                Certified Mae Fah Luang University Young Ambassador leading youth workshops, international campus tours, and cross-cultural student exchange programs.
+                Selected and certified as a Mae Fah Luang University Young Ambassador (2023)—facilitating peer workshops, leading international campus tours, and representing MFU in cross-cultural exchanges.
               </p>
               <div class="project-footer">
                 <ul class="skill-tags">
                   <li class="tag tag--accent" data-i18n="proj.p1.tag1">Leadership</li>
                   <li class="tag" data-i18n="proj.p1.tag2">Workshop</li>
                 </ul>
-                <button
-                  type="button"
-                  class="project-action-btn"
-                  data-open-lightbox-src="assets/images/portfolio/young-ambassador-workshop10.jpg"
-                  data-i18n="proj.inspect"
-                >
-                  Inspect Photo &nearr;
-                </button>
+                <div class="project-links">
+                  <button
+                    type="button"
+                    class="project-action-btn"
+                    data-open-lightbox-src="assets/images/portfolio/young-ambassador-workshop10.jpg"
+                    data-i18n="proj.inspect"
+                  >
+                    Inspect Photo &nearr;
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -509,28 +518,38 @@
                 loading="lazy"
                 decoding="async"
               />
-              <span class="project-index-badge">02 &bull; 2022</span>
+              <span class="project-index-badge">02 &bull; Award</span>
             </button>
             <div class="project-card-body">
               <h3 class="project-title" data-i18n="proj.p2.title">
                 AIMS SDGs Workshop &mdash; Most Active Participant
               </h3>
               <p class="project-summary" data-i18n="proj.p2.desc">
-                Represented MFU at the international AIMS Virtual Workshop (&ldquo;Empowering Young Change-Makers on SDGs&rdquo;), earning the Most Active Participant certificate.
+                Represented MFU at the international AIMS Virtual Workshop (&ldquo;Empowering Young Change-Makers on SDGs&rdquo;), pitching sustainability ideas and earning the Most Active Participant award.
               </p>
               <div class="project-footer">
                 <ul class="skill-tags">
                   <li class="tag tag--indigo" data-i18n="proj.p2.tag1">Award</li>
                   <li class="tag" data-i18n="proj.p2.tag2">SDGs &amp; Global</li>
                 </ul>
-                <button
-                  type="button"
-                  class="project-action-btn"
-                  data-open-lightbox-src="assets/images/portfolio/ams-sdgs-02.jpg"
-                  data-i18n="proj.inspect"
-                >
-                  Inspect Photo &nearr;
-                </button>
+                <div class="project-links">
+                  <button
+                    type="button"
+                    class="project-action-btn"
+                    data-open-lightbox-src="assets/images/portfolio/aims-the-most-active-2022.jpg"
+                    data-i18n="proj.viewCert"
+                  >
+                    Certificate &nearr;
+                  </button>
+                  <button
+                    type="button"
+                    class="project-action-btn"
+                    data-open-lightbox-src="assets/images/portfolio/ams-sdgs-02.jpg"
+                    data-i18n="proj.inspect"
+                  >
+                    Inspect Photo &nearr;
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -554,24 +573,34 @@
             </button>
             <div class="project-card-body">
               <h3 class="project-title" data-i18n="proj.p3.title">
-                Bilingual MC, Interpreting &amp; Thailand Biennale
+                Bilingual MC, Official Interpreting &amp; Thailand Biennale
               </h3>
               <p class="project-summary" data-i18n="proj.p3.desc">
-                Hosted international stages including AA-MAP Networking Space, interpreted at Doi Tung &amp; university forums, and received Thailand Biennale recognition.
+                Hosted international events including AA-MAP Networking Space in English, provided consecutive interpretation at Doi Tung &amp; PACCON 2023, and earned Thailand Biennale Chiang Rai certification.
               </p>
               <div class="project-footer">
                 <ul class="skill-tags">
                   <li class="tag tag--accent" data-i18n="proj.p3.tag1">English MC</li>
                   <li class="tag" data-i18n="proj.p3.tag2">Interpreting</li>
                 </ul>
-                <button
-                  type="button"
-                  class="project-action-btn"
-                  data-open-lightbox-src="assets/images/portfolio/mc-for-aa-map.jpg"
-                  data-i18n="proj.inspect"
-                >
-                  Inspect Photo &nearr;
-                </button>
+                <div class="project-links">
+                  <button
+                    type="button"
+                    class="project-action-btn"
+                    data-open-lightbox-src="assets/images/portfolio/thailand-biennale-certificate.jpg"
+                    data-i18n="proj.viewCert"
+                  >
+                    Certificate &nearr;
+                  </button>
+                  <button
+                    type="button"
+                    class="project-action-btn"
+                    data-open-lightbox-src="assets/images/portfolio/mc-for-aa-map.jpg"
+                    data-i18n="proj.inspect"
+                  >
+                    Inspect Photo &nearr;
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -591,28 +620,39 @@
                 loading="lazy"
                 decoding="async"
               />
-              <span class="project-index-badge">04 &bull; Media &amp; Web</span>
+              <span class="project-index-badge">04 &bull; 47.5K+</span>
             </button>
             <div class="project-card-body">
               <h3 class="project-title" data-i18n="proj.p4.title">
-                Educational Media Channels &amp; Personal Web Hub
+                Educational Short-Form Channels &amp; Web Hub
               </h3>
               <p class="project-summary" data-i18n="proj.p4.desc">
-                Combining classroom volunteer teaching with 47.5K+ followers across EnglishWithPoom and รู้หรือไม่อนิเมะ, plus custom static web builds deployed on Cloudflare Pages.
+                Scaled EnglishWithPoom (~14.5K) and รู้หรือไม่อนิเมะ (~33K) across TikTok &amp; Lemon8 alongside 2&times; elementary volunteer teaching and custom static web builds on Cloudflare.
               </p>
               <div class="project-footer">
                 <ul class="skill-tags">
-                  <li class="tag tag--indigo" data-i18n="proj.p4.tag1">Edutainment</li>
+                  <li class="tag tag--indigo" data-i18n="proj.p4.tag1">TikTok / Lemon8</li>
                   <li class="tag" data-i18n="proj.p4.tag2">Web Dev</li>
                 </ul>
-                <button
-                  type="button"
-                  class="project-action-btn"
-                  data-open-lightbox-src="assets/images/portfolio/teaching-english-01.jpg"
-                  data-i18n="proj.inspect"
-                >
-                  Inspect Photo &nearr;
-                </button>
+                <div class="project-links">
+                  <a
+                    href="https://www.tiktok.com/search?q=EnglishWithPoom"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-btn"
+                    data-channel-link="englishWithPoom"
+                  >
+                    TikTok &nearr;
+                  </a>
+                  <button
+                    type="button"
+                    class="project-action-btn"
+                    data-open-lightbox-src="assets/images/portfolio/teaching-english-01.jpg"
+                    data-i18n="proj.inspect"
+                  >
+                    Inspect Photo &nearr;
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -621,18 +661,145 @@
     </section>
 
     <!-- =======================================================================
-         Section 04: Smart Visual Gallery (125 Categorized EN/TH Photos)
+         Section 04: Dedicated Freelance Services
+         ======================================================================= -->
+    <section id="services" class="section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="services.kicker">04 // Freelance Services</span>
+          <h2 id="services-heading" class="section-title" data-i18n="services.title">
+            Freelance Services
+          </h2>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Tailored language coaching, bilingual translation &amp; stage hosting, and high-retention educational content.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="glass-card service-card">
+            <div class="service-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+              </div>
+              <span class="service-badge" data-i18n="srv.s1.badge">Sun–Fri &bull; 9:00–17:00 ICT</span>
+            </div>
+            <h3 class="service-title" data-i18n="srv.s1.title">
+              1-on-1 English Speaking &amp; Coaching Sessions
+            </h3>
+            <p class="service-desc" data-i18n="srv.s1.desc">
+              Practical conversational fluency, pronunciation confidence, and real-world communication coaching tailored to learners&rsquo; goals (available Sun&ndash;Fri, 9:00 AM &ndash; 5:00 PM ICT).
+            </p>
+            <ul class="service-highlights">
+              <li data-i18n="srv.s1.b1">Personalized conversation &amp; pronunciation feedback</li>
+              <li data-i18n="srv.s1.b2">Interview, presentation &amp; everyday fluency prep</li>
+              <li data-i18n="srv.s1.b3">Flexible online scheduling (Sun&ndash;Fri, 9 AM &ndash; 5 PM ICT)</li>
+            </ul>
+            <div class="service-footer">
+              <button
+                type="button"
+                class="button button-primary service-cta"
+                data-service-inquiry="coaching"
+                data-i18n="srv.cta"
+              >
+                Book / Inquire
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="glass-card service-card">
+            <div class="service-top">
+              <div class="skill-icon skill-icon--indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 8 6 6"></path>
+                  <path d="m4 14 6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="m22 22-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+              </div>
+              <span class="service-badge service-badge--indigo" data-i18n="srv.s2.badge">EN &harr; TH Bilingual</span>
+            </div>
+            <h3 class="service-title" data-i18n="srv.s2.title">
+              EN &harr; TH Translation &amp; Bilingual MC / Interpreting
+            </h3>
+            <p class="service-desc" data-i18n="srv.s2.desc">
+              Accurate English-to-Thai and Thai-to-English script/content translation, localization, and bilingual event hosting or liaison interpreting.
+            </p>
+            <ul class="service-highlights">
+              <li data-i18n="srv.s2.b1">Natural EN &harr; TH script, article &amp; subtitle localization</li>
+              <li data-i18n="srv.s2.b2">Bilingual stage MC for international &amp; campus events</li>
+              <li data-i18n="srv.s2.b3">Consecutive &amp; liaison interpreting for workshops and guests</li>
+            </ul>
+            <div class="service-footer">
+              <button
+                type="button"
+                class="button button-primary service-cta"
+                data-service-inquiry="translation"
+                data-i18n="srv.cta"
+              >
+                Book / Inquire
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="glass-card service-card">
+            <div class="service-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+              </div>
+              <span class="service-badge" data-i18n="srv.s3.badge">47.5K+ Audience Proven</span>
+            </div>
+            <h3 class="service-title" data-i18n="srv.s3.title">
+              Educational Short-Form Content Creation
+            </h3>
+            <p class="service-desc" data-i18n="srv.s3.desc">
+              High-retention educational storytelling, scriptwriting, and short-form video production for TikTok, Lemon8, and YouTube Shorts (backed by 47,500+ combined followers across channels).
+            </p>
+            <ul class="service-highlights">
+              <li data-i18n="srv.s3.b1">Hook-first scriptwriting &amp; concise educational pacing</li>
+              <li data-i18n="srv.s3.b2">Short-form video production for TikTok, Lemon8 &amp; Shorts</li>
+              <li data-i18n="srv.s3.b3">Brand collaborations &amp; edutainment campaign concepts</li>
+            </ul>
+            <div class="service-footer">
+              <button
+                type="button"
+                class="button button-primary service-cta"
+                data-service-inquiry="content"
+                data-i18n="srv.cta"
+              >
+                Book / Inquire
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         Section 05: Curated Smart Visual Gallery
          ======================================================================= -->
     <section id="gallery" class="section" aria-labelledby="gallery-heading">
       <div class="container">
         <div class="section-header section-header--split">
           <div>
-            <span class="section-kicker" data-i18n="gallery.kicker">04 // Visual Archive</span>
+            <span class="section-kicker" data-i18n="gallery.kicker">05 // Curated Visual Archive</span>
             <h2 id="gallery-heading" class="section-title" data-i18n="gallery.title">
               Smart Visual Gallery
             </h2>
             <p class="section-subtitle" data-i18n="gallery.subtitle">
-              Browse workshops, campus leadership, awards, and cross-cultural moments. Click any photo to enlarge.
+              Curated highlights from workshops, campus leadership, awards, and cultural exchanges. Click any photo to enlarge.
             </p>
           </div>
           <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
@@ -661,18 +828,18 @@
     </section>
 
     <!-- =======================================================================
-         Section 05: Contact & Freelance Availability
+         Section 06: Contact & Freelance Availability
          ======================================================================= -->
     <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker" data-i18n="contact.kicker">05 // Contact &amp; Collabs</span>
+          <span class="section-kicker" data-i18n="contact.kicker">06 // Contact &amp; Collabs</span>
           <h2 id="contact-heading" class="section-title" data-i18n="contact.title">
             Contact &amp; Freelance Availability
           </h2>
         </div>
 
-        <div class="glass-card contact-shell">
+        <div class="glass-card contact-shell" id="contact-card">
           <p class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
             <span data-i18n="contact.status">Freelancer &mdash; Available for Projects</span>
@@ -683,14 +850,28 @@
           </h3>
 
           <p class="contact-note" data-i18n="contact.note">
-            Open for bilingual content creation, English/Thai MC &amp; interpreting, educational
-            collaborations, and modern web projects.
+            Open for 1-on-1 English coaching, EN &harr; TH translation &amp; bilingual MC/interpreting,
+            educational short-form content, and modern web projects.
           </p>
+
+          <!-- Selected Service Inquiry Context Chip (populated when clicking "Book / Inquire") -->
+          <div class="inquiry-banner" id="inquiry-banner" hidden>
+            <span class="inquiry-banner-label" id="inquiry-banner-text"></span>
+            <button
+              type="button"
+              class="inquiry-clear-btn"
+              id="inquiry-clear-btn"
+              aria-label="Clear selected service"
+            >
+              &times;
+            </button>
+          </div>
 
           <div class="email-action-row">
             <a
               href="mailto:Kachapoom1155@gmail.com"
               class="email-pill"
+              id="contact-mailto-link"
               aria-label="Send email to Kachapoom1155@gmail.com"
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -712,19 +893,44 @@
               </svg>
               <span data-i18n="contact.copyBtn">Copy Email</span>
             </button>
+
+            <button
+              type="button"
+              class="button button-ghost"
+              data-print-cv
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="cv.downloadBtn">Save CV / Portfolio PDF</span>
+            </button>
           </div>
 
           <!-- Channel & Direct Contact Cards -->
           <div class="channels-grid">
-            <a href="#experience" class="channel-card">
+            <a
+              href="https://www.tiktok.com/search?q=EnglishWithPoom"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-card"
+              data-channel-link="englishWithPoom"
+            >
               <div>
                 <p class="channel-name">EnglishWithPoom</p>
-                <p class="channel-meta" data-i18n="contact.ch1Meta">~14,500 Followers &bull; English Edutainment</p>
+                <p class="channel-meta" data-i18n="contact.ch1Meta">~14,500 Followers &bull; TikTok &amp; Lemon8</p>
               </div>
               <span class="channel-arrow" aria-hidden="true">&nearr;</span>
             </a>
 
-            <a href="#experience" class="channel-card">
+            <a
+              href="https://www.tiktok.com/search?q=%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%B0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-card"
+              data-channel-link="animeTrivia"
+            >
               <div>
                 <p class="channel-name">รู้หรือไม่อนิเมะ</p>
                 <p class="channel-meta" data-i18n="contact.ch2Meta">~33,000 Followers &bull; Anime Trivia</p>
@@ -757,6 +963,134 @@
       <a href="#top" class="footer-top-link" data-i18n="footer.top">Back to top &uarr;</a>
     </div>
   </footer>
+
+  <!-- =========================================================================
+       Printable / Save-as-PDF A4 CV & Portfolio Summary (Visible ONLY in @media print)
+       ========================================================================= -->
+  <article class="print-cv" id="print-cv" aria-label="Printable CV and Portfolio Summary">
+    <header class="print-cv-header">
+      <div class="print-cv-identity">
+        <p class="print-cv-kicker" data-i18n="cv.kicker">CURRICULUM VITAE &amp; PORTFOLIO SUMMARY</p>
+        <h1 class="print-cv-name" data-i18n="hero.name">Kachapoom</h1>
+        <p class="print-cv-role">
+          <span data-i18n="hero.headline">Content Creator</span> &mdash;
+          <span data-i18n="hero.pillars">Languages &bull; Education &bull; Tech</span>
+        </p>
+        <p class="print-cv-contact">
+          Email: Kachapoom1155@gmail.com &nbsp;|&nbsp;
+          Web: kachapoom-portfolio.kachapoom1155.workers.dev &nbsp;|&nbsp;
+          <span data-i18n="contact.status">Freelancer — Available for Projects</span>
+        </p>
+      </div>
+      <img
+        class="print-cv-photo"
+        src="./assets/images/profile-hero.jpg"
+        alt="Kachapoom portrait"
+      />
+    </header>
+
+    <section class="print-cv-section">
+      <h2 class="print-cv-heading" data-i18n="cv.secProfile">Profile &amp; Academic Background</h2>
+      <p class="print-cv-text" data-i18n="about.story"></p>
+      <p class="print-cv-meta">
+        <strong data-i18n="cv.educationLabel">Academic Path:</strong>
+        <span data-i18n="about.path1">English (Liberal Arts)</span> &rarr;
+        <span data-i18n="about.path2">Software Engineering</span> &rarr;
+        <span data-i18n="about.path3">English (Liberal Arts)</span>
+      </p>
+    </section>
+
+    <section class="print-cv-section">
+      <h2 class="print-cv-heading" data-i18n="cv.secSkills">Core Skills</h2>
+      <div class="print-cv-grid-3">
+        <div>
+          <h3 class="print-cv-subheading" data-i18n="skills.card1.title">Languages &amp; Communication</h3>
+          <p class="print-cv-small">
+            <span data-i18n="skills.card1.item1">English</span>,
+            <span data-i18n="skills.card1.item2">Thai</span>,
+            <span data-i18n="skills.card1.item3">Mandarin (Studying)</span>,
+            <span data-i18n="skills.card1.item4">Translation &amp; Interpretation</span>,
+            <span data-i18n="skills.card1.item5">Public Speaking</span>
+          </p>
+        </div>
+        <div>
+          <h3 class="print-cv-subheading" data-i18n="skills.card2.title">Education &amp; Content Creation</h3>
+          <p class="print-cv-small">
+            <span data-i18n="skills.card2.item1">Teaching &amp; Coaching</span>,
+            <span data-i18n="skills.card2.item2">Educational Short-Form Video</span>,
+            <span data-i18n="skills.card2.item3">Scriptwriting</span>
+          </p>
+        </div>
+        <div>
+          <h3 class="print-cv-subheading" data-i18n="skills.card3.title">Technical &amp; Creative</h3>
+          <p class="print-cv-small">
+            <span data-i18n="skills.card3.item1">Web Development</span>,
+            <span data-i18n="skills.card3.item2">Hardware &amp; Electronics</span>,
+            <span data-i18n="skills.card3.item3">Music &amp; Audio Production</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="print-cv-section">
+      <h2 class="print-cv-heading" data-i18n="cv.secExperience">Channels, Experience &amp; Activities</h2>
+      <ul class="print-cv-list">
+        <li>
+          <strong>EnglishWithPoom</strong> (<span data-i18n="exp.m1.metric">~14,500 Followers</span>) &mdash;
+          <span data-i18n="exp.m1.desc"></span>
+        </li>
+        <li>
+          <strong>รู้หรือไม่อนิเมะ</strong> (<span data-i18n="exp.m2.metric">~33,000 Followers</span>) &mdash;
+          <span data-i18n="exp.m2.desc"></span>
+        </li>
+        <li>
+          <strong data-i18n="exp.m3.title">Elementary School Volunteer Teaching (2x)</strong> &mdash;
+          <span data-i18n="exp.m3.desc"></span>
+        </li>
+        <li>
+          <strong data-i18n="exp.m4.title">Young Ambassador Workshop &amp; Student Leadership</strong> &mdash;
+          <span data-i18n="exp.m4.desc"></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="print-cv-section">
+      <h2 class="print-cv-heading" data-i18n="cv.secAwards">Selected Awards &amp; Highlights</h2>
+      <ul class="print-cv-list">
+        <li>
+          <strong data-i18n="proj.p1.title">MFU Young Ambassador &amp; Youth Leadership</strong> &mdash;
+          <span data-i18n="proj.p1.desc"></span>
+        </li>
+        <li>
+          <strong data-i18n="proj.p2.title">AIMS SDGs Workshop — Most Active Participant</strong> &mdash;
+          <span data-i18n="proj.p2.desc"></span>
+        </li>
+        <li>
+          <strong data-i18n="proj.p3.title">Bilingual MC, Official Interpreting &amp; Thailand Biennale</strong> &mdash;
+          <span data-i18n="proj.p3.desc"></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="print-cv-section">
+      <h2 class="print-cv-heading" data-i18n="cv.secServices">Freelance Services &amp; Availability</h2>
+      <ul class="print-cv-list">
+        <li>
+          <strong data-i18n="srv.s1.title">1-on-1 English Speaking &amp; Coaching Sessions</strong>
+          (<span data-i18n="srv.s1.badge">Sun–Fri · 9:00–17:00 ICT</span>) &mdash;
+          <span data-i18n="srv.s1.desc"></span>
+        </li>
+        <li>
+          <strong data-i18n="srv.s2.title">EN ↔ TH Translation &amp; Bilingual MC / Interpreting</strong> &mdash;
+          <span data-i18n="srv.s2.desc"></span>
+        </li>
+        <li>
+          <strong data-i18n="srv.s3.title">Educational Short-Form Content Creation</strong> &mdash;
+          <span data-i18n="srv.s3.desc"></span>
+        </li>
+      </ul>
+    </section>
+  </article>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
