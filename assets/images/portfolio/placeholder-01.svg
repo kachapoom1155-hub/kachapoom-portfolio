@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Placeholder landscape photograph 01">
-  <rect width="1200" height="800" fill="#ECEAE4"/>
-  <rect x="48" y="48" width="1104" height="704" fill="none" stroke="#D2CEC4" stroke-width="2"/>
-  <line x1="48" y1="48" x2="1152" y2="752" stroke="#DCD8CF" stroke-width="1.5"/>
-  <line x1="1152" y1="48" x2="48" y2="752" stroke="#DCD8CF" stroke-width="1.5"/>
-  <rect x="440" y="346" width="320" height="108" fill="#ECEAE4"/>
-  <text x="600" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#57534E" letter-spacing="1">Figure 01</text>
-  <text x="600" y="426" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#8C867D" letter-spacing="2">LANDSCAPE · 3:2 PLACEHOLDER</text>
-</svg>

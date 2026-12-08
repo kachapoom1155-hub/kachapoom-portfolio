@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Placeholder portrait photograph 02">
-  <rect width="900" height="1200" fill="#E6E3DC"/>
-  <rect x="48" y="48" width="804" height="1104" fill="none" stroke="#CCC7BC" stroke-width="2"/>
-  <circle cx="450" cy="600" r="220" fill="none" stroke="#D5D0C6" stroke-width="1.5"/>
-  <rect x="290" y="546" width="320" height="108" fill="#E6E3DC"/>
-  <text x="450" y="592" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#57534E" letter-spacing="1">Figure 02</text>
-  <text x="450" y="626" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#8C867D" letter-spacing="2">PORTRAIT · 3:4 PLACEHOLDER</text>
-</svg>

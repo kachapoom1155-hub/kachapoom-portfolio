@@ -451,11 +451,22 @@
           <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
         </div>
 
+        <!-- Editorial Category Filter Bar (Populated by js/main.js) -->
+        <div
+          class="gallery-filters"
+          id="gallery-filters"
+          role="tablist"
+          aria-label="Filter gallery by category"
+        ></div>
+
         <!--
           Responsive Masonry Gallery Grid
           Populated from js/main.js using images in assets/images/portfolio/
         -->
         <div class="gallery-masonry" id="gallery-grid" role="list"></div>
+
+        <!-- Progressive Load-More Controls (Populated by js/main.js) -->
+        <div class="gallery-controls" id="gallery-controls" hidden></div>
 
         <noscript>
           <p class="prose">

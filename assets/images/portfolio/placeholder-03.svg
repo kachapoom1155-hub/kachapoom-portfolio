@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Placeholder square photograph 03">
-  <rect width="1000" height="1000" fill="#EFECE6"/>
-  <rect x="48" y="48" width="904" height="904" fill="none" stroke="#D4CFC5" stroke-width="2"/>
-  <rect x="180" y="180" width="640" height="640" fill="none" stroke="#DEDAD1" stroke-width="1.5"/>
-  <rect x="340" y="446" width="320" height="108" fill="#EFECE6"/>
-  <text x="500" y="492" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#57534E" letter-spacing="1">Figure 03</text>
-  <text x="500" y="526" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#8C867D" letter-spacing="2">SQUARE · 1:1 PLACEHOLDER</text>
-</svg>
