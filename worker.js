@@ -107,7 +107,8 @@ async function callOpenRouter(apiKey, model, messages) {
       model,
       messages,
       temperature: 0.65,
-      max_tokens: 450,
+      max_tokens: 1600,
+      reasoning: { effort: "low" },
     }),
   });
 
