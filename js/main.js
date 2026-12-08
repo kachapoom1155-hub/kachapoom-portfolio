@@ -46,10 +46,10 @@
       "about.title": "About Me & Core Skills",
       "about.subtitle": "Thinking like a builder, communicating like a storyteller.",
       "about.story":
-        "My academic path took two major turns: I started in English Literature, switched to Software Engineering during the COVID-19 remote-work wave, and ultimately returned to English Literature when I realized the environment wasn't where I belonged. That journey taught me both how to think like a builder and how to communicate like a storyteller. To me, life is a journey toward an inevitable end—so what truly defines us is the knowledge, work, and impact we leave behind for future generations.",
-      "about.path1": "English Literature",
+        "My academic path took two major turns: I started in English (Liberal Arts), switched to Software Engineering during the COVID-19 remote-work wave, and ultimately returned to English (Liberal Arts) when I realized the environment wasn't where I belonged. That journey taught me both how to think like a builder and how to communicate like a storyteller. To me, life is a journey toward an inevitable end—so what truly defines us is the knowledge, work, and impact we leave behind for future generations.",
+      "about.path1": "English (Liberal Arts)",
       "about.path2": "Software Engineering",
-      "about.path3": "English Literature & Tech Creator",
+      "about.path3": "English (Liberal Arts)",
 
       "skills.card1.title": "Languages & Communication",
       "skills.card1.item1": "English",
@@ -175,10 +175,10 @@
       "about.title": "เรื่องราวและทักษะหลัก",
       "about.subtitle": "ผสานมุมมองของนักพัฒนากับศิลปะของนักสื่อสาร",
       "about.story":
-        "เส้นทางการเรียนของผมผ่านการเปลี่ยนสายมาถึง 2 ครั้ง จากเอกวรรณคดีอังกฤษ สู่สาขาวิศวกรรมซอฟต์แวร์ในช่วงกระแส Work from Home ยุคโควิด-19 ก่อนจะตัดสินใจกลับมาเรียนวรรณคดีอังกฤษอีกครั้งเมื่อพบว่าสภาพแวดล้อมเดิมไม่ใช่ตัวตนที่แท้จริง ประสบการณ์นี้ทำให้ผมมีทั้งมุมมองของนักพัฒนาและนักสื่อสาร สำหรับผม ชีวิตคือการเดินทางไปสู่จุดหมายปลายทางอย่างความตาย สิ่งที่มีความหมายที่สุดจึงไม่ใช่แค่จุดหมาย แต่คือผลงานและคุณค่าที่เราทิ้งไว้ให้คนรุ่นหลัง",
-      "about.path1": "วรรณคดีอังกฤษ",
+        "เส้นทางการเรียนของผมผ่านการเปลี่ยนสายมาถึง 2 ครั้ง จากสำนักวิชาศิลปศาสตร์ สาขาวิชาภาษาอังกฤษ สู่สาขาวิศวกรรมซอฟต์แวร์ในช่วงกระแส Work from Home ยุคโควิด-19 ก่อนจะตัดสินใจกลับมาเรียนศิลปศาสตร์ (ภาษาอังกฤษ) อีกครั้งเมื่อพบว่าสภาพแวดล้อมเดิมไม่ใช่ตัวตนที่แท้จริง ประสบการณ์นี้ทำให้ผมมีทั้งมุมมองของนักพัฒนาและนักสื่อสาร สำหรับผม ชีวิตคือการเดินทางไปสู่จุดหมายปลายทางอย่างความตาย สิ่งที่มีความหมายที่สุดจึงไม่ใช่แค่จุดหมาย แต่คือผลงานและคุณค่าที่เราทิ้งไว้ให้คนรุ่นหลัง",
+      "about.path1": "ศิลปศาสตร์ (ภาษาอังกฤษ)",
       "about.path2": "วิศวกรรมซอฟต์แวร์",
-      "about.path3": "วรรณคดีอังกฤษและครีเอเตอร์สายเทค",
+      "about.path3": "ศิลปศาสตร์ (ภาษาอังกฤษ)",
 
       "skills.card1.title": "ภาษาและการสื่อสาร",
       "skills.card1.item1": "ภาษาอังกฤษ",
