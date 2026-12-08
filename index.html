@@ -194,53 +194,73 @@
     <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-inner">
-          <p class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">Personal Hub</span>
-          </p>
+        <div class="hero-grid">
+          <!-- Left Column: Brand Intro & CTAs -->
+          <div class="hero-inner">
+            <p class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.eyebrow">Personal Hub</span>
+            </p>
 
-          <h1 id="hero-heading" class="hero-name gradient-text" data-i18n="hero.name">
-            Kachapoom
-          </h1>
+            <h1 id="hero-heading" class="hero-name gradient-text" data-i18n="hero.name">
+              Kachapoom
+            </h1>
 
-          <div class="hero-headline-row">
-            <p class="hero-role" data-i18n="hero.headline">Content Creator</p>
-            <span class="hero-pillars" data-i18n="hero.pillars">Languages &bull; Education &bull; Tech</span>
+            <div class="hero-headline-row">
+              <p class="hero-role" data-i18n="hero.headline">Content Creator</p>
+              <span class="hero-pillars" data-i18n="hero.pillars">Languages &bull; Education &bull; Tech</span>
+            </div>
+
+            <p class="hero-lead" data-i18n="hero.hook">
+              Bridging languages, education, and technology&mdash;building meaningful stories and
+              digital projects that outlast the moment.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="button button-primary" data-i18n="hero.ctaPrimary">
+                View My Work
+              </a>
+              <a href="#contact" class="button button-ghost" data-i18n="hero.ctaSecondary">
+                Get in Touch
+              </a>
+            </div>
           </div>
 
-          <p class="hero-lead" data-i18n="hero.hook">
-            Bridging languages, education, and technology&mdash;building meaningful stories and
-            digital projects that outlast the moment.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="button button-primary" data-i18n="hero.ctaPrimary">
-              View My Work
-            </a>
-            <a href="#contact" class="button button-ghost" data-i18n="hero.ctaSecondary">
-              Get in Touch
-            </a>
+          <!-- Right Column: Framed Portrait -->
+          <div class="hero-visual">
+            <div class="hero-portrait-frame">
+              <div class="hero-portrait-inner">
+                <img
+                  class="hero-portrait"
+                  src="./assets/images/profile-hero.jpg"
+                  alt="Kachapoom portrait"
+                  width="900"
+                  height="900"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
+        </div>
 
-          <!-- Quick Snapshot Metrics -->
-          <div class="hero-stats" aria-label="Key highlights">
-            <div class="hero-stat">
-              <span class="hero-stat-value">47.5K+</span>
-              <span class="hero-stat-label" data-i18n="hero.statFollowers">Combined Followers</span>
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-value">EN / TH / ZH</span>
-              <span class="hero-stat-label" data-i18n="hero.statLanguages">Multilingual Focus</span>
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-value">2&times;</span>
-              <span class="hero-stat-label" data-i18n="hero.statTeaching">Volunteer Teaching</span>
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-value">125+</span>
-              <span class="hero-stat-label" data-i18n="hero.statArchive">Visual Archive Photos</span>
-            </div>
+        <!-- Quick Snapshot Metrics -->
+        <div class="hero-stats" aria-label="Key highlights">
+          <div class="hero-stat">
+            <span class="hero-stat-value">47.5K+</span>
+            <span class="hero-stat-label" data-i18n="hero.statFollowers">Combined Followers</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">EN / TH / ZH</span>
+            <span class="hero-stat-label" data-i18n="hero.statLanguages">Multilingual Focus</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">2&times;</span>
+            <span class="hero-stat-label" data-i18n="hero.statTeaching">Volunteer Teaching</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">125+</span>
+            <span class="hero-stat-label" data-i18n="hero.statArchive">Visual Archive Photos</span>
           </div>
         </div>
       </div>
