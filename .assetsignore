@@ -5,6 +5,7 @@
 .dev.vars
 .dev.vars*
 *.txt
+*.pdf
 worker.js
 wrangler.jsonc
 .gitignore

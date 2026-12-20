@@ -31,7 +31,7 @@ VERIFIED FACTS ABOUT KACHAPOOM:
    - Personal philosophy: Life is a journey toward an inevitable end—so what truly defines us is the knowledge, work, and lasting impact we leave behind for future generations.
 
 2. Content Channels (~47,500+ combined followers):
-   - EnglishWithPoom (@englishwithpoom on TikTok & Lemon8, ~14,500 followers): Practical English education through engaging short-form videos.
+   - EnglishWithPoom (@englishwithpoom on Lemon8 only, ~14,500 followers): Practical English education through concise, engaging posts and lessons.
    - รู้หรือไม่อนิเมะ (@kaowmaowanimez on TikTok, ~33,000 followers): Anime trivia and "Did You Know?" educational entertainment.
 
 3. Core Skills:

@@ -19,7 +19,7 @@
    * Update with your direct TikTok / Lemon8 profile URLs anytime.
    */
   var CHANNEL_LINKS = {
-    englishWithPoom: "https://www.tiktok.com/@englishwithpoom",
+    englishWithPoom: "https://www.lemon8-app.com/@englishwithpoom",
     animeTrivia: "https://www.tiktok.com/@kaowmaowanimez",
   };
 
@@ -289,7 +289,7 @@
       "exp.m1.metric": "~14,500 Followers",
       "exp.m1.kind": "Content Channel",
       "exp.m1.desc":
-        "Educational English content channel teaching practical English through engaging short-form videos.",
+        "Educational English content channel on Lemon8 teaching practical English through concise, engaging lessons.",
 
       "exp.m2.metric": "~33,000 Followers",
       "exp.m2.kind": "Edutainment Channel",
@@ -383,7 +383,7 @@
       "contact.copyBtn": "Copy Email",
       "contact.copied": "Copied!",
       "contact.copiedToast": "Email copied to clipboard: Kachapoom1155@gmail.com",
-      "contact.ch1Meta": "~14,500 Followers • TikTok & Lemon8",
+      "contact.ch1Meta": "~14,500 Followers • Lemon8",
       "contact.ch2Meta": "~33,000 Followers • Anime Trivia",
       "contact.ch3Title": "Direct Email",
 
@@ -472,7 +472,7 @@
       "exp.m1.metric": "ผู้ติดตาม ~14,500 คน",
       "exp.m1.kind": "ช่องคอนเทนต์การศึกษา",
       "exp.m1.desc":
-        "ช่องให้ความรู้ภาษาอังกฤษที่สอนการใช้งานจริงผ่านวิดีโอสั้นที่เข้าใจง่ายและสนุกสนาน",
+        "ช่องให้ความรู้ภาษาอังกฤษบน Lemon8 ที่สอนการใช้งานจริงอย่างเข้าใจง่าย กระชับ และเป็นกันเอง",
 
       "exp.m2.metric": "ผู้ติดตาม ~33,000 คน",
       "exp.m2.kind": "ช่อง Edutainment",
@@ -566,7 +566,7 @@
       "contact.copyBtn": "คัดลอกอีเมล",
       "contact.copied": "คัดลอกแล้ว!",
       "contact.copiedToast": "คัดลอกอีเมลแล้ว: Kachapoom1155@gmail.com",
-      "contact.ch1Meta": "ผู้ติดตาม ~14,500 คน • TikTok & Lemon8",
+      "contact.ch1Meta": "ผู้ติดตาม ~14,500 คน • Lemon8",
       "contact.ch2Meta": "ผู้ติดตาม ~33,000 คน • เกร็ดความรู้อนิเมะ",
       "contact.ch3Title": "ส่งอีเมลโดยตรง",
 
